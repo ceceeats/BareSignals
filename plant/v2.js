@@ -129,7 +129,7 @@ window.buildTree=function(host,focus){
   node.x=d*DX;nodes.push(node);return node};
  walk(T,0,'#FFFFF4');
  const W=Math.max(...nodes.map(n=>n.x))+300,H=leaf*DY+40;
- const tw=s=>s.length*6.4+18;
+ const tw=s=>s.length*7.2+22;
  let g='';
  links.forEach(([a,b])=>{const x1=a.x+(a.id?40:tw(a.n||a.r)),y1=a.y,x2=b.x,y2=b.y,mx=(x1+x2)/2;g+=`<path d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" fill="none" stroke="${INK}" stroke-width="1.3" ${b.r?'stroke-dasharray="4 4" opacity=".6"':''}/>`});
  nodes.forEach(n=>{
