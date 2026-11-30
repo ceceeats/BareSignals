@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Plants v4 (30 Nov 2026, built on v3, kept): Monstera variegata card: your photo zoomed at the very top, all photos in one swipe row (yours, Pexels, flower and fruit), fact tiles with icons, size drawing with a 170 cm person, indoor/outdoor drawing, thermometer and humidity gauge, climates for any country (Bali as a note), every grower question with its own drawing or photo and always open, chunky mix close-up drawing, real photos of LECA, perlite, pumice, coir and sphagnum, LECA explained with a semi-hydro drawing, 4 pole types compared with stars and photos. Written for anyone, not only Bali. -->
 <!-- Plants v3 (30 Nov 2026, built on v2, kept): deep card test on Monstera variegata: name decoded (Latin, pronunciation, naming history) with animation, interior photo gallery (Pexels) plus your screenshots, fact box, growers' questions, rules, labelled anatomy drawing, new-leaf cycle animation, leaf shape by age, variegation genetics (L1/L2/L3, every pattern and why), room plan, Bali air, pot cross-section, growing media yes/no, climbing supports, propagation diagram, problems. Wrong photo removed from Monstera deliciosa. Other plants unchanged. -->
 <!-- Plants v2 (29 Nov 2026, built on v1, kept): picture first. Real photos from Wikimedia Commons (59, credited, IDs from species categories), lightbox, every care topic with its own icon and colour, finger-depth drawing per plant, 2-week watering calendars (dry and rainy season), water amount for the pot size, growth speed scale (cm a month, leaf rhythm, size in a year), what toxic means and why, family explainer with Indonesian relatives, related plants, varieties with drawing plus real photo, and a zoomable family tree tab. -->
 <!-- Plants v1 (29 Nov 2026): Cece's private plant notebook. Built from Bare Roots v1 (the claude.ai draft). Her own screenshots as photos (42 crops in /plant/img/), Know right away per plant, drawn varieties, diary of every sighting by seller with price and date, Care (light, soil, water, feed, pests) with three animations, Biology, Questions. Unlisted: not in the site nav, noindex. -->
@@ -213,6 +214,27 @@ summary{font-weight:700;cursor:pointer}
 .spr{animation:spr 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes spr{0%{transform:scaleY(.3)}60%,100%{transform:scaleY(1)}}
 .l2p{animation:l2 3s ease-in-out infinite}@keyframes l2{0%,100%{fill:#F6F4E8}50%{fill:#E9C7F0}}
 .lyr{animation:sway 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}}
+
+.hero4{position:relative;margin:8px 0 4px;border:1.5px solid var(--ink);overflow:hidden;aspect-ratio:1/1;max-height:62vh;background:#EEF5E6}
+.hero4 img{width:100%;height:100%;object-fit:cover;display:block}
+@media(prefers-reduced-motion:no-preference){.hero4 img{animation:kb 14s ease-in-out infinite alternate}}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.swp{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px;-webkit-overflow-scrolling:touch}
+.swp figure{flex:none;width:min(64vw,240px);margin:0;scroll-snap-align:start;border:1.5px solid var(--ink);background:var(--card);cursor:zoom-in}
+.swp img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#EEF5E6}
+.swp figcaption{font-size:12px;padding:5px 7px;line-height:1.35}.swp .mat figcaption b{display:block;font-size:13.5px}
+.dp .lab{padding:0 8px}
+.ft{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1.5px solid var(--ink)}@media(min-width:700px){.ft{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.ft div{display:flex;gap:7px;align-items:flex-start;padding:8px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.ft small{display:block;font:500 9px/1.2 "JetBrains Mono",monospace;text-transform:uppercase;color:var(--soft)}.ft b{font-size:13.5px;font-weight:600;line-height:1.3}
+.qa{display:grid;gap:6px}@media(min-width:700px){.qa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qc{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;border:1.5px solid var(--ink);padding:6px;background:#FFFFF4;align-items:start}
+.qc b{font-size:14.5px}.qc p{font-size:14px;margin:3px 0 0}.qi svg,.qph{display:block;width:90px;height:90px;object-fit:cover;border:1px solid var(--rule)}
+.clm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}@media(min-width:700px){.clm{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.clm div{border:1.5px solid var(--ink);padding:8px}.clm b{font-size:14px}.clm small{display:block;font-size:11.5px;color:var(--soft);margin:2px 0}.clm p{font-size:13px;margin:3px 0 0}
+.pol{display:grid;gap:6px;margin-top:6px}.pol div{border:1.5px solid var(--ink);padding:8px;background:#FFFFF4}.pol b{font-size:14px;margin-right:6px}.pol p{font-size:13.5px;margin:4px 0 0}
+@media(prefers-reduced-motion:no-preference){.mer{animation:mer 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes mer{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.8)}}
+.res{animation:res 6s ease-in-out infinite}@keyframes res{0%,100%{opacity:1}50%{opacity:.55}}
+.rin{stroke-dasharray:40;animation:rin 4s ease-in-out infinite}@keyframes rin{0%{stroke-dashoffset:40}60%,100%{stroke-dashoffset:0}}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0 3px 6.5em}.stack td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;font:500 9.5px/1.6 "JetBrains Mono",monospace;text-transform:uppercase;color:var(--soft)}.stack td:first-child{font-weight:700}h1{font-size:28px}}
 .rt{stroke-dasharray:60;stroke-dashoffset:60;animation:grow 6s ease-in-out infinite}
 .rt.d2{animation-delay:.6s}.rt.d3{animation-delay:1.2s}.rt.d4{animation-delay:1.8s}
@@ -232,7 +254,7 @@ summary{font-weight:700;cursor:pointer}
 </head>
 <body>
 <main class="wrap">
-<div class="head"><h1>Plants</h1><small>Notebook · version 3<br>29 Nov 2026</small></div>
+<div class="head"><h1>Plants</h1><small>Notebook · version 4<br>29 Nov 2026</small></div>
 <nav class="tabs" id="tabs"><a href="#plants">Plants</a><a href="#tree">Tree</a><a href="#diary">Diary</a><a href="#care">Care</a><a href="#biology">Biology</a><a href="#ask">Questions</a></nav>
 
 <section id="plants">
@@ -333,6 +355,7 @@ summary{font-weight:700;cursor:pointer}
 <script src="/plant/data.js"></script>
 <script src="more.js"></script>
 <script src="v2.js"></script>
+<script src="deep4.js"></script>
 <script src="deep.js"></script>
 <script>
 {
