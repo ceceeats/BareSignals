@@ -1,4 +1,4 @@
-/* Plants data v5 (2 Dec 2026): new cards for your Syngonium (maria, owned), Milk Confetti, Cercestis mirabilis, Anthurium Dorayaki; the 2 Dec Seller 1 order marked incoming (grp incoming, prn ordered) on crystal, albo, pinksplash, anderson, gloriosum, clari, ppp; Seller 5 (Bali nursery price list, anonymised) added with sightings; your 2 Dec photos as s0 sightings. v4 kept. Earlier: Plants data v4 (1 Dec 2026): Cece's nicknames added to aka (Gold, Marble I & II, Ivory, Jade, Stripe, Lemon, Velvet, Butterfly); Ivory close-up first on N'Joy. v3 kept. Earlier: Plants data v3 (30 Nov 2026): Cece's own plants added (bought 30 Nov 2026): Marble Queen, N'Joy, Lemon Lime, micans, purple shamrock as new cards; her photos first on pothos, heartleaf, Brasil; 'mine' tag; seller s0 = Yours; Jade pothos variety. v2 kept. Earlier: Plants data v2 (29 Nov 2026): Siam Aurora, Red Valentine, Pink Allusion, Imperial White varieties added (real photos exist). v1 kept. Earlier: Plants data v1 (29 Nov 2026): the master for the plant notebook. Add new plants and sightings here. */
+/* Plants data v6 (2 Dec 2026): COL colour fact for every plant; your Syngonium is from your own garden (not bought); your other plants came from the Bali nursery (Seller 5). Earlier: Plants data v5 (2 Dec 2026): new cards for your Syngonium (maria, owned), Milk Confetti, Cercestis mirabilis, Anthurium Dorayaki; the 2 Dec Seller 1 order marked incoming (grp incoming, prn ordered) on crystal, albo, pinksplash, anderson, gloriosum, clari, ppp; Seller 5 (Bali nursery price list, anonymised) added with sightings; your 2 Dec photos as s0 sightings. v4 kept. Earlier: Plants data v4 (1 Dec 2026): Cece's nicknames added to aka (Gold, Marble I & II, Ivory, Jade, Stripe, Lemon, Velvet, Butterfly); Ivory close-up first on N'Joy. v3 kept. Earlier: Plants data v3 (30 Nov 2026): Cece's own plants added (bought 30 Nov 2026): Marble Queen, N'Joy, Lemon Lime, micans, purple shamrock as new cards; her photos first on pothos, heartleaf, Brasil; 'mine' tag; seller s0 = Yours; Jade pothos variety. v2 kept. Earlier: Plants data v2 (29 Nov 2026): Siam Aurora, Red Valentine, Pink Allusion, Imperial White varieties added (real photos exist). v1 kept. Earlier: Plants data v1 (29 Nov 2026): the master for the plant notebook. Add new plants and sightings here. */
 window.PL=[
 {id:"monvar",n:"Monstera variegata",s:"Monstera deliciosa 'Albo Variegata'",aka:"Monvar, Monstera Albo, janda bolong variegata",fam:"Aroid",pr:"650 to 850rb",prn:"kode H, E, A",d:4,li:"Bright indirect",wa:"Soil, cuttings root in water",gr:"Medium",pet:"Toxic",grp:["aroid","variegated","climber"],
 o:"Wild species from rainforests of southern Mexico to Panama. The white variegation is a chimera (random cell mutation), first spread through Dutch and Asian tissue-culture and cutting trade.",
@@ -140,10 +140,10 @@ o:"Madagascar and nearby Indian Ocean islands.",st:"A relative of asparagus and 
 l:"Medium to bright; tolerates lower light well.",so:"Mix D or regular potting mix with drainage.",w:"Let top half dry. Fluoride and salts cause brown tips; use filtered or rain water.",
 f:"Quarter strength every 6 to 8 weeks.",r:"Monthly check; remove dead lower leaves (that's how the trunk forms).",pp:"Cut a cane top, root in water or soil; the stump resprouts.",sp:"Slow.",
 x:"Toxic to cats and dogs (saponins).",idn:"",idc:""},
-{id:"maria",n:"Syngonium (yours)",s:"Syngonium podophyllum (cultivar not confirmed)",aka:"Your new arrowhead · Arrowhead vine, goosefoot, Syngonium Maria (possible)",fam:"Aroid",pr:"30k seen (Seller 5, 'Syngonium Maria', pot 15)",d:1,li:"Medium to bright indirect",wa:"Soil or water",gr:"Fast",pet:"Toxic",grp:["mine","aroid","water","beginner"],
+{id:"maria",n:"Syngonium (yours)",s:"Syngonium podophyllum (cultivar not confirmed)",aka:"From your garden · Arrowhead vine, goosefoot",fam:"Aroid",pr:"From your garden (a similar Syngonium Maria is 30k at Seller 5)",d:1,li:"Medium to bright indirect",wa:"Soil or water",gr:"Fast",pet:"Toxic",grp:["mine","aroid","water","beginner"],
 o:"Wild Syngonium podophyllum grows from Mexico to Bolivia and Brazil, and has gone wild in many tropical places, Indonesia included.",
 st:"The leaves change shape with age: arrow-shaped when young, then split into 3, 5 or more fingers as the vine climbs. Growers keep the arrow look by cutting it back.",stc:"cv",
-l:"Medium to bright indirect. Pale-veined types keep their silver better in brighter light; harsh sun bleaches and burns.",so:"Mix A, or straight water.",w:"Keep lightly moist; it sulks (droops) fast when dry and perks up within hours.",f:"Quarter to half strength monthly while growing.",r:"Monthly: pinch long runners to keep it bushy. Check under leaves for mites.",pp:"Stem cuttings with a node root in water within 1 to 2 weeks. Division of the clump also works.",sp:"Fast: a new leaf every 1 to 2 weeks when warm.",x:"Long bare stems mean too little light. All-green new leaves on a pale-veined type: move brighter.",idn:"Yours: photographed 2 Dec 2026 beside your books, green leaves with pale silver-white midribs. The exact cultivar isn't confirmed; it looks closest to the 'Syngonium Maria' on Seller 5's list (30k, pot 15). Inferred.",idc:""},
+l:"Medium to bright indirect. Pale-veined types keep their silver better in brighter light; harsh sun bleaches and burns.",so:"Mix A, or straight water.",w:"Keep lightly moist; it sulks (droops) fast when dry and perks up within hours.",f:"Quarter to half strength monthly while growing.",r:"Monthly: pinch long runners to keep it bushy. Check under leaves for mites.",pp:"Stem cuttings with a node root in water within 1 to 2 weeks. Division of the clump also works.",sp:"Fast: a new leaf every 1 to 2 weeks when warm.",x:"Long bare stems mean too little light. All-green new leaves on a pale-veined type: move brighter.",idn:"Yours, from your own garden: photographed 2 Dec 2026 beside your books, green leaves with pale silver-white midribs. Cultivar not confirmed.",idc:""},
 {id:"milkconfetti",n:"Syngonium Milk Confetti",s:"Syngonium podophyllum 'Milk Confetti'",aka:"Milk con, Syngonium milk confetti",fam:"Aroid",pr:"69rb",prn:"ordered 2 Dec 2026",d:2,li:"Bright indirect",wa:"Soil or water",gr:"Medium",pet:"Toxic",grp:["aroid","pink","variegated","water","incoming"],
 o:"A cultivated variety of Syngonium podophyllum, whose wild parent grows from Mexico to South America.",
 st:"Not the same plant as the patented 'Confetti'. Confetti is pink splashes on light green; Milk Confetti is creamier and whiter overall, speckled pink and mint.",stc:"cr",
@@ -237,7 +237,7 @@ s0:["Yours","Your own plants, on your terrace in Canggu","Bought 30 Nov 2026"],
 s1:["Seller 1","Story highlight 'READY STOK 🪴' (handle not shown in the screenshots)","An account you follow"],
 s2:["Seller 2","Story highlight 'READY STOCK' (no plant emoji); reposts @jualmonsterajakarta","An account you follow"],
 s3:["Ready JBR","Story highlight 'Ready JBR'","Not followed yet"],
-s5:["Seller 5","A Bali nursery: price list sent in chat on 1 Dec 2026, pot sizes 10 to 20","Two plants picked from photos, which two not confirmed"],
+s5:["Seller 5","A Bali nursery: price list sent in chat on 1 Dec 2026, pot sizes 10 to 20","Where your plants came from, except the Syngonium and the large elephant ear (your garden)"],
 s4:["Nanem Taneman","@nanemtaneman, @nanemtanemancatalog · greenhouse in Meruya Selatan, Jakarta Barat · Mon to Sat 9 to 16","Ships from Jakarta (about 1,000 km to Bali)"]
 };
 /* [plant id, image, seller, when posted, price, note] (story dates are approximate: worked back from 'x days ago' on 29 Nov 2026) */
@@ -281,3 +281,40 @@ window.GEAR=[
 ["b1-liquinox","Vitamin B1 Liquinox Start","s4","1 Nov 2024","35rb","Label 0-2-0: a little phosphorus."],
 ["curacron","Curacron 500 EC","s4","1 Nov 2024","55rb","Farm organophosphate. Not for indoors."]
 ];
+
+/* v9: why each plant has its colour. [text, confidence] */
+window.COL={
+monvar:["A natural mutation in the growing tip: some cells can't make chlorophyll, so they grow white. It's unstable: shoots can go back to green or come out all white (and die). Not dyed, not invented; copied by cuttings.","cr"],
+monstera:["Plain green: the wild colour, chlorophyll only. The holes are its trick, not a colour.","cv"],
+adansonii:["Wild green. Its holes are natural; the white 'Albo' and cream 'Aurea' forms are mutations copied by cuttings.","cr"],
+epimarble:["The marbling is a natural mutation of Epipremnum pinnatum, kept alive by cuttings. Silver-grey forms like Cebu Blue are the same species with a different leaf surface.","ci"],
+pothos:["The gold streaks are its standard look: Golden is one of the four original pothos varieties (with Marble Queen, Jade and Neon). Not dyed, not new.","cv"],
+marblequeen:["White patches are cells without chlorophyll. Marble Queen is the mother of many newer pothos: Pearls and Jade, Jessenia, Snowy Stream and Green Isle all came from it, found as mutations or bred from it.","cv"],
+njoy:["A natural mutation spotted in a commercial greenhouse in India and patented in the USA under the name 'NJOY'. Found, not invented.","cv"],
+heartleaf:["Plain green: the wild colour.","cv"],
+brasil:["A natural stripe mutation of heartleaf. Plain green vines can come back; cut them off to keep the stripe.","cr"],
+lemonlime:["All chartreuse: a mutation that makes less chlorophyll in every leaf layer, so it stays the same colour (no patches to lose).","ci"],
+micans:["New leaves flush copper-red from anthocyanin, a red pigment many tropical young leaves make, then green up. The velvet shimmer is cell shape, not pigment.","cr"],
+ppp:["Pink patches are cells without chlorophyll where pink pigment shows through. A chimera: it can revert to green. Its lookalike 'Pink Congo' was chemically treated and turns green within months.","cr"],
+anderson:["Pink-cream marbling from the same kind of chimera as Pink Princess; it can revert.","ci"],
+burle:["The variegated form is a natural mutation of 'Burle Marx', copied by cuttings or tissue culture.","ci"],
+gloriosum:["Wild velvet green with pale veins: the species' own pattern.","cv"],
+clari:["Wild: the silver veins are the species' own pattern, not variegation.","cr"],
+crystal:["Wild: new leaves open bronze-purple (anthocyanin), then go dark velvet green with crystal-white veins.","cr"],
+amazonica:["A hybrid made by people: crossed by a Florida nursery in the 1950s. The silver veins come from its parents.","cr"],
+zebrina:["Wild species from the Philippines: the zebra stripes on the stalks are natural.","cv"],
+homalomena:["The red stems and backs come from anthocyanin; more light, deeper red.","ci"],
+siamjade:["Modern Aglaonema colours come mostly from breeders in Thailand and Indonesia crossing plants for decades. The variegated form is a mutation on top of that.","cr"],
+pinksplash:["Pink speckles from a selected cultivar, natural pigment. Low light fades them.","ci"],
+albo:["A chimera like Monstera Albo: white sectors can take over or vanish. Unstable, so every leaf is a surprise.","cr"],
+pixie:["A compact selection; colour natural.","ci"],
+hoya:["A natural variegated form of Hoya carnosa. Pink in the pale parts is anthocyanin, stronger in brighter light.","cr"],
+kribo:["Pink stripes are natural pigment; strongest in bright light, fading in shade.","ci"],
+saberna:["Pink tips from anthocyanin, deeper with more sun.","ci"],
+pegagan:["Wild green herb.","cv"],
+dracaena:["A natural variegated cultivar; the red edges brighten in more light.","ci"],
+maria:["Pale midribs are this Syngonium's own pattern; natural.","ci"],
+milkconfetti:["A selected cultivar; the cream, pink and mint speckles are natural pigment patterns.","cr"],
+cercestis:["The silver embossing is the species' own: natural.","cv"],
+dorayaki:["Made by people: bred in Indonesia from crystallinum lines. The silver veins come from its parents.","cr"],
+oxalis:["Purple from anthocyanin through the whole leaf, sitting over green chlorophyll. Wild colour.","cv"]};
