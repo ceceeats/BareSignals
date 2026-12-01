@@ -190,6 +190,10 @@ marblequeen:["Same plant as golden pothos with heavy white marble; slower, becau
 njoy:["A small-leaved pothos with clean white blocks, not speckles.", "White with tiny green flecks inside means Pearls and Jade instead. Same care.", "Keep it out of direct sun; the white burns first."],
 lemonlime:["A philodendron, not a pothos: look for the pink papery sheath on each new leaf.", "Same easy care as heartleaf; the colour stays brightest in medium to bright light.", "Cuttings root in water in about 1 to 2 weeks."],
 micans:["Velvet heartleaf: never wipe it, brush it.", "Long bare vines with tiny leaves mean it starved for light.", "Pin long vines onto the soil and the nodes root right there: a fuller pot without cutting."],
+maria:["Same easy care as your pothos: soil or water, bright indirect light.", "Arrow leaves now; it splits into fingers if it climbs. Pinch it to keep it bushy.", "The milky sap irritates skin and mouths: keep it from pets."],
+milkconfetti:["A whiter, creamier cousin of Pink Splash, not the patented Confetti.", "Bright indirect light keeps the pink; sun burns the pale parts.", "Grows happily in water like your other Syngonium."],
+cercestis:["An African climber that looks like a Syngonium. Give it a pole from day 1.", "Bright indirect light, water when a third to half of the pot is dry.", "Keep it above 15°C: no AC blast."],
+dorayaki:["Bred in Indonesia, named for its round leaves. Parentage is debated.", "Velvet leaf: never wipe, oil or spray it. Soft dry brush only.", "Airy chunky mix and slow growth: patience, not fertiliser."],
 oxalis:["Not an aroid: a wood sorrel from Brazil that grows from bulb-like rhizomes.", "Leaves folding at night is normal.", "Bright light, dry-ish soil, and check under the leaves for mites."]
 };
 
