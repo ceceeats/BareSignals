@@ -1,4 +1,4 @@
-/* Plants v5 edit (30 Nov 2026): wood sorrel family + oxalis toxicity, new plants in tree and genus map, 'Your plant' label for Cece's own photos. Earlier: Plants v2 (29 Nov 2026): picture-first plant read. Real photos (Commons), icons per care topic, finger-depth drawing, 2-week watering calendar, water amount for the pot, growth speed scale, what toxic means, family explainer, related plants, zoomable family tree. */
+/* Plants v6 edit (1 Dec 2026): tree exposed as window.TREE; family and genus boxes are tappable and open their group facts (learn.js showGroup). Earlier: Plants v5 edit (30 Nov 2026): wood sorrel family + oxalis toxicity, new plants in tree and genus map, 'Your plant' label for Cece's own photos. Earlier: Plants v2 (29 Nov 2026): picture-first plant read. Real photos (Commons), icons per care topic, finger-depth drawing, 2-week watering calendar, water amount for the pot, growth speed scale, what toxic means, family explainer, related plants, zoomable family tree. */
 (function(){
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const INK='#3E4A80';
@@ -124,6 +124,7 @@ const T={n:'Plants',s:'Kingdom Plantae',c:[{n:'Flowering plants',s:'Angiosperms'
   {n:'Milkweeds',s:'Apocynaceae',f:'Milkweed family',c:[{n:'Hoya',g:1,c:['hoya']},{r:'Jepun / frangipani',s:'Plumeria, Bali temples'}]},
   {n:'Carrot family',s:'Apiaceae',f:'Carrot family',c:[{n:'Centella',g:1,c:['pegagan']},{r:'Seledri, ketumbar',s:'celery, coriander'}]},
   {n:'Wood sorrels',s:'Oxalidaceae',f:'Wood sorrel family',c:[{n:'Oxalis',g:1,c:['oxalis']},{r:'Belimbing wuluh',s:'Averrhoa bilimbi, the sour fruit'}]}]}]}]};
+window.TREE=T;
 const FC={'Aroid':'#EEF5E6','Spiderwort family':'#F3EEFC','Asparagus family':'#F7F3C6','Milkweed family':'#FFEEEE','Carrot family':'#E3F3F6','Wood sorrel family':'#FBEAF3'};
 window.buildTree=function(host,focus){
  const DX=178,DY=58;let leaf=0;const nodes=[],links=[];
@@ -138,8 +139,8 @@ window.buildTree=function(host,focus){
  nodes.forEach(n=>{
   if(n.id){const p=PL.find(x=>x.id==n.id),s=SEEN.find(x=>x[0]==n.id);g+=`<g class="tl" data-id="${n.id}" transform="translate(${n.x} ${n.y})" style="cursor:pointer"><clipPath id="cp-${n.id}"><circle cx="20" cy="0" r="20"/></clipPath><circle cx="20" cy="0" r="21.5" fill="${n.col}" stroke="${n.id==focus?'#DB6830':INK}" stroke-width="${n.id==focus?3:1.5}"/>${s?`<image href="/plant/img/${s[1]}.webp" x="0" y="-26" width="40" height="52" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-${n.id})"/>`:''}<text x="48" y="-2" font-family="Bricolage Grotesque,Hanken Grotesk,sans-serif" font-weight="700" font-size="13" fill="${INK}">${esc(p.n)}</text><text x="48" y="12" font-family="Hanken Grotesk,sans-serif" font-style="italic" font-size="10.5" fill="#6B76A8">${esc(p.s.length>34?p.s.slice(0,33)+'…':p.s)}</text></g>`}
   else if(n.r){const w=Math.max(tw(n.r),n.s.length*5.6+18);g+=`<g transform="translate(${n.x} ${n.y})"><rect x="0" y="-15" width="${w}" height="30" fill="#FFFFF4" stroke="${INK}" stroke-width="1" stroke-dasharray="4 3"/><text x="9" y="-2" font-family="Hanken Grotesk,sans-serif" font-size="11.5" fill="${INK}">${esc(n.r)}</text><text x="9" y="10" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#6B76A8">${esc(n.s.toUpperCase())}</text></g>`}
-  else{const w=Math.max(tw(n.n),n.s?n.s.length*5.6+18:0);g+=`<g transform="translate(${n.x} ${n.y})"><rect x="0" y="${n.s?-17:-12}" width="${w}" height="${n.s?34:24}" fill="${n.col}" stroke="${INK}" stroke-width="1.5"/><text x="9" y="${n.s?-2:4}" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="${n.g?13:13.5}" ${n.g?'font-style="italic"':''} fill="${INK}">${esc(n.n)}</text>${n.s?`<text x="9" y="11" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#6B76A8">${esc(n.s.toUpperCase())}</text>`:''}</g>`}});
- host.innerHTML=`<div class="tv" id="tv"><svg id="tsv" width="${W}" height="${H}" viewBox="-20 -40 ${W} ${H}"><g id="tg">${g}</g></svg><div class="tz"><button data-z="1.25" aria-label="Zoom in">+</button><button data-z="0.8" aria-label="Zoom out">−</button><button data-z="fit" aria-label="Fit whole tree">Fit</button></div><span class="tlab">Pinch or drag · tap a photo</span></div>`;
+  else{const w=Math.max(tw(n.n),n.s?n.s.length*5.6+18:0);g+=`<g class="gn" data-g="${esc(n.n)}" style="cursor:pointer" transform="translate(${n.x} ${n.y})"><rect x="0" y="${n.s?-17:-12}" width="${w}" height="${n.s?34:24}" fill="${n.col}" stroke="${INK}" stroke-width="1.5"/><text x="9" y="${n.s?-2:4}" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="${n.g?13:13.5}" ${n.g?'font-style="italic"':''} fill="${INK}">${esc(n.n)}</text>${n.s?`<text x="9" y="11" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#6B76A8">${esc(n.s.toUpperCase())}</text>`:''}</g>`}});
+ host.innerHTML=`<div class="tv" id="tv"><svg id="tsv" width="${W}" height="${H}" viewBox="-20 -40 ${W} ${H}"><g id="tg">${g}</g></svg><div class="tz"><button data-z="1.25" aria-label="Zoom in">+</button><button data-z="0.8" aria-label="Zoom out">−</button><button data-z="fit" aria-label="Fit whole tree">Fit</button></div><span class="tlab">Drag · tap a photo or a name</span></div>`;
  const tv=host.querySelector('#tv'),sv=host.querySelector('#tsv');let s=0.75,tx=10,ty=10;
  const ap=()=>{sv.style.transform=`translate(${tx}px,${ty}px) scale(${s})`};
  const fit=()=>{const r=tv.getBoundingClientRect();s=Math.min(r.width/W,r.height/H)*0.98;tx=4;ty=4;ap()};
@@ -153,7 +154,7 @@ window.buildTree=function(host,focus){
   if(P.size==1){tx+=dx;ty+=dy;moved+=Math.abs(dx)+Math.abs(dy);ap()}
   P.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(P.size==2){const [a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const r=tv.getBoundingClientRect();if(last)zoom(d/last,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);last=d;moved+=10}});
- const up=e=>{P.delete(e.pointerId);if(P.size<2)last=null;if(P.size==0&&moved<8){const el=document.elementFromPoint(e.clientX,e.clientY);const t=el&&el.closest('.tl');if(t)location.hash='p-'+t.dataset.id}};
+ const up=e=>{P.delete(e.pointerId);if(P.size<2)last=null;if(P.size==0&&moved<8){const el=document.elementFromPoint(e.clientX,e.clientY);const t=el&&el.closest('.tl');if(t)location.hash='p-'+t.dataset.id;else{const gn=el&&el.closest('.gn');if(gn&&window.showGroup)window.showGroup(gn.dataset.g)}}};
  tv.addEventListener('pointerup',up);tv.addEventListener('pointercancel',e=>P.delete(e.pointerId));
  tv.addEventListener('wheel',e=>{e.preventDefault();const r=tv.getBoundingClientRect();zoom(e.deltaY<0?1.12:0.89,e.clientX-r.left,e.clientY-r.top)},{passive:false});
 };

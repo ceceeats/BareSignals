@@ -1,0 +1,288 @@
+/* Plants v6 (1 Dec 2026): Learn tab (propagation, roots and rot, read the leaf, nutrients, Indonesian vs Western fertiliser brands, temperature), Mine tab (walkthrough of Cece's 8 plants with her nicknames, how they relate, and the Lab: annotated cases from her photos), Water culture section with granule calculator; cleaning corrected for 25% Indonesian cuka, family-tree group facts (tap a family or genus). Sources listed at the bottom of Learn. */
+(function(){
+const INK='#3E4A80',SOFT='#6B76A8',LF='#79A54D',LF2='#2E6B3A',CR='#FFFFF4';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T=(t,x,y,a='start',c=INK,s=9.5,w=500)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="JetBrains Mono,monospace" font-size="${s}" font-weight="${w}" fill="${c}">${t}</text>`;
+const DR=(w,h)=>T('DRAWING',w-6,h-6,'end',SOFT,7.5);
+const fig=(svg,cap)=>`<figure class="dg">${svg}<figcaption>${cap}</figcaption></figure>`;
+const cf=c=>`<span class="cf ${c}">${c=='cv'?'verified':c=='cr'?'reported':'inferred'}</span>`;
+
+/* ---------- leaf types ---------- */
+const LT={
+waxy:{n:'Waxy and thick',c:'#E3F3F6',what:'A shiny wax layer (cuticle) on a thick leaf. Holds water well and sheds dust.',clean:'Wipe with low-mineral water (aquades). Stubborn marks: very weak cuka, see Water culture.',oil:'No leaf shine. A clean leaf already shines.',mist:'Not needed.',sign:'Thirsty leaves go slightly soft and droop.'},
+matte:{n:'Soft and matte',c:'#EEF5E6',what:'Thinner, softer and less shiny than waxy leaves. Loses water a little faster.',clean:'Wipe gently with a damp cloth, supporting the leaf from below.',oil:'No leaf shine: it sits on the soft surface and clogs it.',mist:'Not needed in Bali.',sign:'Curls and goes limp when thirsty, perks up within hours of water.'},
+velvet:{n:'Velvet',c:'#F3EEFC',what:'Not hairs: the top cells are domed or cone-shaped, which scatters light into that matte, deep shimmer.',clean:'Soft dry brush only, or a gentle rinse. Never rub.',oil:'Never oil or leaf shine. Rubbing or coating flattens the cells and leaves permanent shiny patches.',mist:'Don\'t mist at night; water sitting in velvet invites fungal spots.',sign:'Goes dull and curls when thirsty.'},
+thin:{n:'Thin and delicate',c:'#FBEAF3',what:'Paper-thin leaves with little stored water. They react fast to dry air, sun and pests.',clean:'Shower only, no wiping, no vinegar.',oil:'Never.',mist:'Showering the undersides keeps spider mites down.',sign:'Flops within a day of drying out.'},
+succ:{n:'Succulent',c:'#F7F3C6',what:'Thick, fleshy leaves that store water like a camel. The plant can go dry for a week or more.',clean:'Damp cloth.',oil:'No.',mist:'Never needed.',sign:'Leaves wrinkle and bend instead of drooping.'},
+strap:{n:'Strap and leathery',c:'#F3E7D6',what:'Long, tough, narrow leaves. Very forgiving.',clean:'Run a damp cloth along the strap.',oil:'No.',mist:'No.',sign:'Brown tips mean salts or fluoride in the water, not thirst.'}};
+const LEAFOF={monvar:'waxy',monstera:'waxy',adansonii:'thin',epimarble:'waxy',pothos:'waxy',marblequeen:'waxy',njoy:'waxy',heartleaf:'matte',brasil:'matte',lemonlime:'matte',micans:'velvet',ppp:'waxy',anderson:'waxy',burle:'waxy',gloriosum:'velvet',clari:'velvet',crystal:'velvet',amazonica:'waxy',zebrina:'waxy',homalomena:'waxy',siamjade:'waxy',pinksplash:'thin',albo:'thin',pixie:'thin',hoya:'succ',kribo:'succ',saberna:'succ',pegagan:'thin',dracaena:'strap',oxalis:'thin'};
+window.LT=LT;window.LEAFOF=LEAFOF;
+const ltTag=id=>{const k=LEAFOF[id];return k?`<span class="tg" style="background:${LT[k].c}">${LT[k].n}</span>`:''};
+window.LTTAG=ltTag;
+
+/* ---------- drawings ---------- */
+const dCutting=()=>{const W=340,H=180;return `<svg viewBox="0 0 ${W} ${H}" class="dv" role="img" aria-label="A stem cutting labelled: node, internode, aerial root, leaf and where to cut"><rect width="${W}" height="${H}" fill="${CR}"/>
+<path d="M30 110H310" stroke="${LF2}" stroke-width="7" stroke-linecap="round"/>
+<g fill="#B493E8" stroke="${INK}" stroke-width="1.2"><ellipse cx="120" cy="110" rx="7" ry="9"/><ellipse cx="230" cy="110" rx="7" ry="9"/></g>
+<path d="M230 102C226 70 250 40 280 38C292 60 270 92 230 102Z" fill="${LF}" stroke="${INK}" stroke-width="1.2"/>
+<path d="M120 118c-3 14-8 24-14 34M122 118c4 12 6 22 6 34" stroke="#8A5A2B" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M80 92v36M270 92v36" stroke="#DB6830" stroke-width="2" stroke-dasharray="4 3"/>
+${T('NODE',120,86,'middle')}${T('roots + shoots grow here',120,74,'middle',SOFT,8)}
+${T('INTERNODE',175,132,'middle')}${T('no new roots',175,144,'middle',SOFT,8)}
+${T('AERIAL ROOT',104,166,'middle',INK,8.5)}${T('LEAF',290,32,'middle')}
+${T('CUT',80,86,'middle','#DB6830')}${T('CUT',270,140,'middle','#DB6830')}
+${T('~1 cm',62,124,'middle',SOFT,8)}${DR(W,H)}</svg>`};
+
+const dRoots=()=>{const W=340,H=190;const root=(x,c,w,rot)=>{let s='';for(let i=0;i<7;i++){const a=-60+i*20,l=58+(i%3)*14;const x2=x+Math.sin(a*Math.PI/180)*l*.6,y2=78+l;s+=`<path d="M${x} 78C${x+(x2-x)*.3} ${100+i*2} ${x2} ${y2-20} ${x2} ${y2}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;if(!rot)s+=`<path d="M${x2} ${y2-12}l-7 4M${x2} ${y2-24}l7 3" stroke="${c}" stroke-width="1.2"/>`}return s};
+return `<svg viewBox="0 0 ${W} ${H}" class="dv" role="img" aria-label="Healthy roots, white and branched, next to rotten roots, brown and mushy"><rect width="${W}" height="${H}" fill="${CR}"/>
+<rect x="40" y="62" width="90" height="16" fill="#6B4A2E"/><rect x="210" y="62" width="90" height="16" fill="#6B4A2E"/>
+<path d="M85 62C80 40 70 26 60 24M85 62c4-22 16-34 28-36" stroke="${LF}" stroke-width="5" fill="none"/>
+<path d="M255 62C252 46 246 40 238 44M255 62c2-14 8-20 16-18" stroke="#B8A04A" stroke-width="5" fill="none"/>
+${root(85,'#F2EBD8',3)}${root(85,INK,.6)}${root(255,'#7A4A2A',4,1)}
+<g fill="#5B3A22" opacity=".6"><ellipse cx="240" cy="140" rx="8" ry="4"/><ellipse cx="270" cy="160" rx="6" ry="3"/></g>
+${T('HEALTHY',85,16,'middle',LF2,10,700)}${T('white or tan, firm',85,182,'middle',SOFT,8.5)}
+${T('ROT',255,16,'middle','#9E1B32',10,700)}${T('brown, mushy, smells',255,182,'middle',SOFT,8.5)}${DR(W,H-12)}</svg>`};
+
+const dLeaves=()=>{const W=340,H=170;const col=(x,lab,svg)=>`<g transform="translate(${x} 0)">${svg}${T(lab,40,160,'middle',INK,8.5)}</g>`;
+return `<svg viewBox="0 0 ${W} ${H}" class="dv" role="img" aria-label="Leaf cross-sections: waxy, matte, velvet with cone cells, thin, succulent"><rect width="${W}" height="${H}" fill="${CR}"/>
+${col(0,'WAXY',`<rect x="6" y="70" width="68" height="22" fill="${LF}" stroke="${INK}"/><rect x="6" y="64" width="68" height="6" fill="#CFEAF0" stroke="${INK}"/>${T('wax',40,58,'middle',SOFT,8)}`)}
+${col(68,'MATTE',`<rect x="6" y="72" width="68" height="14" fill="#9DBB6E" stroke="${INK}"/>`)}
+${col(136,'VELVET',`<rect x="6" y="74" width="68" height="16" fill="#3A3F2A" stroke="${INK}"/>${Array.from({length:8},(_,i)=>`<path d="M${8+i*8.4} 74l4.2-9 4.2 9" fill="#55603A" stroke="${INK}" stroke-width=".8"/>`).join('')}${T('cone cells',40,56,'middle',SOFT,8)}`)}
+${col(204,'THIN',`<rect x="6" y="78" width="68" height="5" fill="#6A2E5A" stroke="${INK}"/>`)}
+${col(272,'SUCCULENT',`<rect x="2" y="60" width="64" height="40" rx="14" fill="#A9C98A" stroke="${INK}"/>${T('water store',34,84,'middle',INK,7.5)}`)}
+${T('cross-section: what the leaf surface looks like if you sliced it',W/2,130,'middle',SOFT,8)}${DR(W,H-14)}</svg>`};
+
+const dNutri=()=>{const W=340,H=210;const lf=(x,y,r,fill,vein,label,lx,ly)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0C14-10 34-8 42 0C34 8 14 10 0 0Z" fill="${fill}" stroke="${INK}" stroke-width="1"/>${vein?`<path d="M2 0H40M12 0l6-5M20 0l6-5M12 0l6 5M20 0l6 5" stroke="${vein}" stroke-width="1.6"/>`:''}</g>${T(label,lx,ly,'start',INK,8.5)}`;
+return `<svg viewBox="0 0 ${W} ${H}" class="dv" role="img" aria-label="Where deficiencies show: old lower leaves for nitrogen and magnesium, new top leaves for iron and calcium"><rect width="${W}" height="${H}" fill="${CR}"/>
+<path d="M110 196V30" stroke="${LF2}" stroke-width="4"/><path d="M90 196H130L126 206H94Z" fill="#E9B98E" stroke="${INK}"/>
+${lf(110,40,-20,'#F2E27A','#3F8A4A','NEW: yellow, veins green = IRON',150,40)}
+${lf(110,64,200,'#C9D98A','','NEW: small, twisted = CALCIUM',150,70)}
+${lf(110,110,-10,'#6FA04A','','middle leaves: normal',150,110)}
+${lf(110,150,190,'#E9DE6A','','OLD: evenly pale yellow = NITROGEN',150,150)}
+${lf(110,176,-5,'#E9DE6A','#3F8A4A','OLD: yellow between veins = MAGNESIUM',150,180)}
+<rect x="6" y="26" width="64" height="58" fill="#EEF5E6" stroke="${INK}" stroke-dasharray="3 2"/>${T('TOP =',38,48,'middle',INK,9,700)}${T('can\'t move',38,62,'middle',SOFT,8)}${T('nutrients',38,74,'middle',SOFT,8)}
+<rect x="6" y="136" width="64" height="58" fill="#FFF6D8" stroke="${INK}" stroke-dasharray="3 2"/>${T('BOTTOM =',38,156,'middle',INK,9,700)}${T('mobile',38,170,'middle',SOFT,8)}${T('nutrients',38,182,'middle',SOFT,8)}
+${DR(W,H)}</svg>`};
+
+const dTemp=()=>{const W=340,H=200;const y=c=>180-(c-0)*4.2;const band=(a,b,col,lab)=>`<rect x="70" y="${y(b)}" width="38" height="${y(a)-y(b)}" fill="${col}"/><path d="M110 ${y(b)}h6" stroke="${INK}"/>${T(lab,122,(y(a)+y(b))/2+3,'start',INK,8.5)}`;
+return `<svg viewBox="0 0 ${W} ${H}" class="dv" role="img" aria-label="Thermometer: below 10 C chilling damage for tropical foliage, 18 to 30 C aroid comfort zone, purple shamrock happiest 15 to 24 C"><rect width="${W}" height="${H}" fill="${CR}"/>
+<rect x="70" y="${y(40)}" width="38" height="${y(0)-y(40)}" fill="#fff" stroke="${INK}" stroke-width="1.4"/>
+${band(0,10,'#CFE3F7','below 10°C: chilling damage')}${band(10,18,'#E3F3F6','10–18°C: slow, sulky')}${band(18,30,'#D8EFC8','18–30°C: aroids grow')}${band(30,40,'#F9D9C2','30°C+: shade + airflow')}
+<circle cx="89" cy="${y(0)+14}" r="16" fill="#DB6830" stroke="${INK}" stroke-width="1.4"/>
+${[0,10,20,30,40].map(c=>T(c+'°',60,y(c)+3,'end',SOFT,8.5)).join('')}
+<path d="M64 ${y(24)}V${y(15)}" stroke="#9B4F96" stroke-width="5"/>${T('SHAMROCK',58,y(19.5)-6,'end','#9B4F96',8,700)}${T('15–24°',58,y(19.5)+6,'end','#9B4F96',8)}
+<path d="M250 ${y(27)}h70M250 ${y(32)}h70" stroke="${INK}" stroke-dasharray="3 3"/>${T('BALI DAY',285,y(32)-4,'middle',INK,8,700)}${T('~27–32°C',285,y(27)+12,'middle',SOFT,8)}
+${DR(W,H)}</svg>`};
+
+/* ---------- learn content ---------- */
+const LEARN=()=>`
+<p class="lead">The general rules behind every card in this notebook. Learn these once and every new plant is easier. Tap a topic to jump.</p>
+<div class="jump"><a data-j="l-prop">Propagation</a><a data-j="l-water">Water culture</a><a data-j="l-roots">Roots &amp; rot</a><a data-j="l-leaf">Read the leaf</a><a data-j="l-food">Nutrients</a><a data-j="l-brands">Brands</a><a data-j="l-temp">Temperature</a></div>
+
+<div id="l-prop"></div><h2>Propagation: one plant into many</h2>
+<p class="lead">Every new plant starts at a <b>node</b>: the bump where a leaf meets the stem. It holds sleeping cells that can turn into roots or a shoot. No node, no plant.</p>
+${fig(dCutting(),'A cutting: cut about 1 cm either side of the node. The stretch between nodes (internode) never makes roots.')}
+<div class="cols">
+<div class="box"><h3>How long should a cutting be?</h3><p>Short works. Florida growers produce heartleaf philodendron (your heartleaf, Brasil, Lemon Lime and micans species) from <b>2.5 to 4 cm pieces with one node and one leaf</b>. ${cf('cv')}</p><p>Longer cuttings with 2 to 3 nodes grow <b>more roots</b>, but in trials they did not root <b>more often</b> or faster. ${cf('cr')}</p></div>
+<div class="box"><h3>Leaf or no leaf?</h3><p>A leaf feeds the node with sugar and rooting hormones, so leafy cuttings root sooner and stronger. ${cf('cr')} A bare node still roots, just slower and smaller.</p><p class="note">A wilted leaf firms up once roots form if it is still green. Brown or crispy parts are dead and stay dead.</p></div>
+</div>
+<div class="box"><h3>Six ways to multiply</h3><table class="stack"><thead><tr><th>Method</th><th>How</th><th>Best for (yours in bold)</th></tr></thead><tbody>
+<tr><td>Water glass</td><td>Node under water, leaf above. Change water every 2 to 3 days in Bali (mosquitoes).</td><td><b>Pothos, heartleaf, Brasil, Lemon Lime, micans</b>, Syngonium</td></tr>
+<tr><td>Tissue or moss box</td><td>Bare nodes on damp (not dripping) lint-free tissue or sphagnum in a clear closed box. Air it every 2 days.</td><td><b>Leafless micans nodes</b>, rare nodes</td></tr>
+<tr><td>Pin down (layering)</td><td>Lay a long vine on the soil and pin each node with bent wire. It roots while still attached to the mother.</td><td><b>Micans and all trailing vines</b>: makes a fuller pot without cutting</td></tr>
+<tr><td>Straight into soil</td><td>Push the node 1 to 2 cm into damp airy mix, keep humid.</td><td>Monstera, Hoya, Callisia</td></tr>
+<tr><td>Division</td><td>Split the root ball or the underground storage parts into pieces, each with roots and a shoot.</td><td><b>Purple shamrock (rhizomes)</b>, Aglaonema, Alocasia corms</td></tr>
+<tr><td>Air layering</td><td>Wrap wet moss around a node on the plant, cut once roots fill the moss.</td><td>Big Monstera, Dracaena canes</td></tr></tbody></table></div>
+<div class="box"><h3>What to expect (warm Bali room)</h3>
+<div class="tlbar"><span style="flex:2;background:#E3F3F6">Week 1–2<br><b>leafy cuttings root</b></span><span style="flex:2;background:#EEF5E6">Week 2–4<br><b>bare nodes root</b></span><span style="flex:3;background:#F3EEFC">Week 3–8<br><b>first new leaf</b></span></div>
+<p class="note">Plant into soil once roots are 3 to 5 cm. Water roots and soil roots are built differently, so expect a week or two of sulking after the move. ${cf('ci')}</p></div>
+
+<div id="l-water"></div><h2>Water culture: plants that live in glass</h2>
+<p class="lead">Pothos and philodendrons can live in water for years. What changes: the roots, the cleaning, and the feeding.</p>
+<div class="cols">
+<div class="box"><h3>Moving a plant from soil to water</h3><p>1. Soak the root ball for a few minutes so the soil loosens.</p><p>2. Swish it in a bowl and pick loose soil off by hand. <b>Don't scrub roots</b> with a brush: it strips root hairs and scrapes the skin. A bit of stubborn soil is fine; roots don't need to be white and polished. ${cf('ci')}</p><p>3. Keep firm roots and aerial roots, even dark ones. Only remove roots that are mushy.</p><p>4. Roots and nodes under water, leaves above it.</p><p>5. Bright indirect light. Expect a few old leaves to yellow as soil roots switch to water roots.</p></div>
+<div class="box"><h3>How often to change the water</h3>
+<div class="wbars">${[['Soil plant just converted','1–3 days',90],['Fresh cuttings','3–7 days',60],['Established in water','7–14 days',30]].map(([a,b,w])=>`<div><span>${a}</span><i style="width:${w}%"></i><b>${b}</b></div>`).join('')}</div>
+<p class="note">Change it at once if it turns cloudy, slimy or smells, whatever the date. In Bali, every 7 days at most: standing water breeds mosquitoes. Rinse the glass and avoid sudden big changes in what you add. ${cf('ci')}</p></div>
+</div>
+<div class="box"><h3>Normal or worry? (pothos and philodendron stems and roots)</h3><table class="stack"><thead><tr><th>You see</th><th>Usually</th><th>Worry when</th></tr></thead><tbody>
+<tr><td>Brown, dry papery sheath at a leaf base</td><td>Normal: it protected the new leaf</td><td>Never on its own</td></tr>
+<tr><td>Dark, rough or corky root, firm</td><td>Normal mature or aerial root</td><td>It turns soft, slimy or the skin slides off</td></tr>
+<tr><td>Dark ring or scar at an old node</td><td>Old leaf or root scar</td><td>It grows, sinks in or goes soft</td></tr>
+<tr><td>Dark streak along the stem</td><td>Could be an old healed injury</td><td>Soft, sunken, spreading, or black <b>inside</b> when cut</td></tr>
+<tr><td>Brown, crispy leaf edges</td><td>Dead tissue (sun, dryness, salts, root stress). It won't turn green again.</td><td>New brown keeps appearing on new leaves</td></tr>
+<tr><td>Slimy brown roots, smelly water</td><td>Rot</td><td>Always: cut back to firm tissue, fresh water, keep it apart</td></tr></tbody></table>
+<p class="note"><b>The rule:</b> judge by firmness and by whether it changes over days, not by colour. Photograph the same spot every 2 to 3 days and compare. Photos can't name a disease; a lab can. Florida's pothos disease guide is the reference. ${cf('cv')}</p></div>
+<div class="cols">
+<div class="box"><h3>Feeding plants in water</h3><p>Water has no food. Rooted plants slowly starve without a complete feed.</p><p><b>AB Mix</b> (Goodplant, Jirifarm and others): add A and B to the water separately, never mix the two concentrates together. If the label says 5 ml A + 5 ml B per litre, quarter strength is <b>1.25 ml of each per litre</b>, half is 2.5 ml. Only for rooted, healthy plants. ${cf('cr')}</p><p><b>No feed</b> for fresh cuttings or anything you suspect is rotting: plain clean water first.</p></div>
+<div class="box"><h3>Your B1 bottle (Liquinox Start)</h3><p>Indonesian listings give <b>vitamin B1 0.10%, NAA 0.04%, P2O5 2%, iron 0.10%</b> ${cf('cr')}. The useful part for cuttings is the <b>NAA</b>, a synthetic rooting hormone (auxin). B1 itself is not a rooting hormone.</p><p>Labels say 1:500 or 1:1000 for spraying: <b>1 to 2 ml per litre</b>. That's for a soak or spray, not to live in a vase permanently. Pothos and philodendron root fine without it.</p><p class="note"><b>Rootone-F</b> (rooting powder): dip the cut end once, as the label says. Useful for hard woody cuttings outdoors, not needed for your vines.</p></div>
+</div>
+<div class="box"><h3>Granule calculator: blue NPK Mutiara in a glass</h3><p class="note" style="margin-top:0">A granule dissolving in a small glass can make very strong water. Mutiara 16-16-16 is 16% nitrogen, and about 59% of that nitrogen is ammonium, which can sour the water in excess. It isn't a complete hydroponic feed. ${cf('cr')}</p>
+<div class="calc"><label>Granule size<select id="gk-d"><option value="1">1 mm (tiny crumb)</option><option value="2">2 mm</option><option value="3" selected>3 mm (typical)</option><option value="4">4 mm</option><option value="5">5 mm</option></select></label><label>How many<input id="gk-n" type="number" min="1" max="20" value="1" inputmode="numeric"></label><label>Water (ml)<input id="gk-v" type="number" min="1" max="2000" value="500" inputmode="numeric"></label></div>
+<div class="gkout" id="gk-out"></div>
+<p class="note">Granule weight is estimated as a round ball of about 1.7 g per cm³: an assumption, not a measurement. Doubling the size makes it 8 times heavier. For a real number, weigh 50 to 100 similar granules on a jewellery scale and divide. The zones are a guide I set from hydroponic practice, not a tested limit for houseplants. ${cf('ci')}</p></div>
+<div class="cols">
+<div class="box"><h3>Water marks: what actually works</h3><p>The white crust is mostly calcium carbonate from hard water. Weak acid dissolves it.</p><p><b>Indonesian cuka (Dixi and similar) is about 25% acid</b>, five times stronger than Western 5% vinegar. ${cf('cr')}</p><p><b>Leaves, step 1:</b> wipe with low-mineral water: <i>aquades</i>, <i>air demineral</i> or RO water (Amidis is distilled drinking water).</p><p><b>Leaves, step 2</b> (only tough, waxy, mature leaves, marks still there): about <b>2 ml cuka in 500 ml low-mineral water</b> (roughly 0.1%). Test one leaf and wait 48 hours, wipe briefly, rinse. There is no tested safe strength for leaves. ${cf('ci')}</p><p><b>Never acid on</b> micans, purple shamrock, soft new leaves or white parts of variegated leaves.</p></div>
+<div class="box"><h3>Glass, shine and sprays</h3><p><b>Glass vessels:</b> 1 part cuka 25% to 4 parts water (about 5%), or food-grade citric acid 5 to 10 g per litre. Soak, wipe, rinse well. Add acid to water, wear gloves, never mix with bleach. No acid in a glass with a plant in it.</p><p><b>Leaf shine</b> (Chrysal, FloraLife): a gloss coating, not a mineral remover. Only on hard glossy leaves, never velvet, matte or shamrock. Matte leaves can't be made glossy safely.</p><p><b>Neem + peppermint soap mixes</b>: a pest treatment, too oily for routine cleaning.</p></div>
+</div>
+
+<div id="l-roots"></div><h2>Roots &amp; root rot</h2>
+<p class="lead">Most houseplants that die, die from the roots. The leaves only show it late, and the first sign often looks like thirst.</p>
+${fig(dRoots(),'Healthy: white or tan, firm, lots of fine feeder roots. Rot: brown or reddish, mushy, often smells.')}
+<div class="cols">
+<div class="box"><h3>Why roots rot</h3><p><b>1. No air.</b> Roots breathe. Soil that stays wet suffocates them, and dying roots invite the rot organisms. ${cf('cv')}</p><p><b>2. Water moulds and fungi.</b> <i>Pythium</i>, <i>Phytophthora</i>, <i>Rhizoctonia</i> and <i>Fusarium</i> live in soil and water and love soggy pots. ${cf('cv')}</p><p><b>3. Too much fertiliser.</b> Salt build-up burns root tips and opens the door to rot. ${cf('cv')}</p></div>
+<div class="box"><h3>How to tell</h3><p>Plant wilts or yellows <b>while the soil is wet</b>: check roots before you water again.</p><p><b>The pinch test:</b> pull a brown root gently. If the outer skin slides off and leaves a thin thread, it's rotten. ${cf('cv')}</p><p>In a water jar: slimy, brown roots and cloudy, smelly water.</p></div>
+<div class="box"><h3>Rescue, step by step</h3><p>1. Slide the plant out, rinse the roots.</p><p>2. Cut every mushy root back to firm, pale tissue with clean scissors.</p><p>3. Repot in fresh, chunky mix (Mix A) in a pot only just big enough. Never reuse the old soil.</p><p>4. Water once, then wait until the top 3 cm is dry. No fertiliser for a month.</p><p class="note">If almost no roots are left, treat the healthy top as cuttings and start over in water.</p></div>
+<div class="box"><h3>Prevent it</h3><p>Airy mix, a drainage hole, an empty saucer, and the finger check before every watering. In water jars: fresh water every 2 to 3 days.</p></div>
+</div>
+
+<div id="l-leaf"></div><h2>Read the leaf</h2>
+<p class="lead">Touch a leaf and you know how to clean it, whether to mist it and how it will tell you it's thirsty. Six leaf types cover every plant here.</p>
+${fig(dLeaves(),'What each surface looks like in cross-section. Velvet is a shape, not a coating: cone-shaped cells scatter light.')}
+<div class="lgrid">${Object.entries(LT).map(([k,t])=>`<div class="box" style="background:${t.c}"><h3>${t.n}</h3><p>${t.what}</p><p class="ln"><b>Clean:</b> ${t.clean}</p><p class="ln"><b>Oil / shine:</b> ${t.oil}</p><p class="ln"><b>Mist:</b> ${t.mist}</p><p class="ln"><b>Thirst sign:</b> ${t.sign}</p><p class="mini">Yours: ${(window.PL||[]).filter(p=>LEAFOF[p.id]==k&&p.grp.includes('mine')).map(p=>`<a href="#p-${p.id}">${esc(p.n)}</a>`).join(', ')||'none yet'}</p></div>`).join('')}</div>
+<div class="box"><h3>Plus: white and pink parts</h3><p>Variegated (white, cream, pink) areas have little or no chlorophyll, so they make no food and burn first in sun. Variegated plants need <b>brighter light than their green twins but no harsh sun</b>, and they grow slower. That's your Marble Queen and N'Joy versus the green pothos.</p></div>
+
+<div id="l-food"></div><h2>Nutrients: what plants eat</h2>
+<p class="lead">Light makes the food. Fertiliser only supplies the minerals to build with. Feed growing plants weakly; never feed a sick, dry or freshly repotted one.</p>
+<div class="cols">
+<div class="box"><h3>The big three (N-P-K)</h3><p><span class="t" style="background:#EEF5E6">N</span> <b>Nitrogen</b>: leaves and green colour. Leafy plants want the most.</p><p><span class="t" style="background:#F3E7D6">P</span> <b>Phosphorus</b>: roots, flowers, energy.</p><p><span class="t" style="background:#F3EEFC">K</span> <b>Potassium</b>: water control, toughness.</p><p class="note">The numbers on a pack are percentages by weight, always in N-P-K order.</p></div>
+<div class="box"><h3>The ratio for leafy plants</h3><p>Florida foliage researchers recommend a <b>3-1-2</b> N-P-K ratio for tropical foliage plants: lots of N, little P, medium K. ${cf('cr')}</p><p>That fits every aroid you own. Flower boosters (high P and K) are for Hoya and flowering plants, not for pothos.</p></div>
+</div>
+${fig(dNutri(),'Mobile nutrients (N, P, K, Mg) get moved out of old leaves, so shortages show at the bottom first. Immobile ones (iron, calcium, zinc, manganese, boron) show on new leaves.')}
+<div class="box"><h3>Symptom finder</h3><table class="stack"><thead><tr><th>You see</th><th>Likely short of</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Old leaves evenly pale, then yellow; slow growth</td><td>Nitrogen</td><td>Regular weak feeding</td></tr>
+<tr><td>Old leaves yellow between green veins</td><td>Magnesium</td><td>Feed with Mg in it (Gandasil and Mutiara have some)</td></tr>
+<tr><td>Old leaves with brown, scorched edges</td><td>Potassium</td><td>Balanced feed</td></tr>
+<tr><td>New leaves yellow with green veins</td><td>Iron (often because the mix is too alkaline)</td><td>Feed with trace elements; check the water</td></tr>
+<tr><td>New leaves small, twisted or crumpled</td><td>Calcium</td><td>Feed with Ca; keep watering steady</td></tr>
+<tr><td>White crust on soil or pot, brown tips</td><td><b>Too much</b> fertiliser or salty water</td><td>Flush the pot with lots of clean water, pause feeding</td></tr></tbody></table>
+<p class="note">Many of these look alike, and pests or bad watering can mimic them. Rule out water and roots first. ${cf('cv')}</p></div>
+
+<div id="l-brands"></div><h2>Brands: Indonesia vs the West</h2>
+<p class="lead">What you'll find in Indonesian shops and what Western growers use, with the closest swap. Always read the label: a liquid "1-1-1" and a crystal "20-15-15" are wildly different strengths.</p>
+<div class="box"><h3>In Indonesia</h3><table class="stack"><thead><tr><th>Product</th><th>N-P-K</th><th>Use it for</th></tr></thead><tbody>
+<tr><td><b>Gandasil D</b> (daun)</td><td>20-15-15 + trace elements ${cf('cv')}</td><td>Leafy growth: your aroids. Dissolve and spray or water at half the label dose.</td></tr>
+<tr><td><b>Gandasil B</b> (buah/bunga)</td><td>6-20-30 + Mg ${cf('cr')}</td><td>Flowering and fruit. Hoya buds; not for leafy aroids.</td></tr>
+<tr><td><b>Growmore</b> (blue crystals)</td><td>32% N leafy formula ${cf('cr')}</td><td>Strong leaf feed; studied on Monstera adansonii and Aglaonema in Indonesia. Use weak.</td></tr>
+<tr><td><b>NPK Mutiara</b></td><td>16-16-16 + Mg, Ca ${cf('cr')}</td><td>All-round granules. A few per pot every 6 to 8 weeks, away from the stem.</td></tr>
+<tr><td><b>Dekastar Plus</b> (Osmocote-type, made in the Netherlands)</td><td>13-13-13 · 17-11-10 · 6-13-25 ${cf('cr')}</td><td>Slow-release beads: sprinkle once, feeds for months. 13-13-13 or 17-11-10 for foliage.</td></tr>
+<tr><td><b>AB Mix</b></td><td>Two-part hydroponic</td><td>Plants living in water: quarter strength every 2 to 3 weeks.</td></tr></tbody></table></div>
+<div class="box"><h3>In the West</h3><table class="stack"><thead><tr><th>Product</th><th>N-P-K</th><th>Use it for</th></tr></thead><tbody>
+<tr><td><b>Dyna-Gro Foliage-Pro</b> (now sold as Superthrive)</td><td>9-3-6 ${cf('cv')}</td><td>The collectors' favourite for aroids: built on the 3-1-2 foliage ratio, urea-free.</td></tr>
+<tr><td><b>Miracle-Gro Indoor Plant Food</b></td><td>1-1-1 ${cf('cv')} · Tropicals 1-0.5-1 ${cf('cv')}</td><td>Pre-diluted, mild liquid for every 2 weeks.</td></tr>
+<tr><td><b>Osmocote</b></td><td>14-14-14 type slow release ${cf('cr')}</td><td>Same idea as Dekastar.</td></tr></tbody></table></div>
+<div class="box"><h3>The swap</h3><p><b>Foliage-Pro</b> → Gandasil D or Growmore at half strength (both nitrogen-heavy).</p><p><b>Osmocote</b> → Dekastar Plus 13-13-13.</p><p><b>Flower booster</b> → Gandasil B.</p><p><b>Water plants</b> → AB Mix (sold in both).</p><p class="note">The swaps are matched by ratio and purpose, not tested head to head. ${cf('ci')}</p></div>
+
+<div id="l-temp"></div><h2>Temperature &amp; air</h2>
+<p class="lead">Most of your plants come from lowland rainforest: warm all year, never cold.</p>
+${fig(dTemp(),'Tropical foliage plants are damaged below about 10°C. Purple shamrock is the odd one out: it prefers it cooler.')}
+<div class="cols">
+<div class="box"><h3>Cold (Europe, AC)</h3><p>Tropical foliage plants can be damaged below about <b>10°C</b>, and the damage grows the longer they sit there. ${cf('cv')} In Europe that means winter windowsills and open doors.</p><p>In Bali the cold comes from <b>AC</b>: a plant in the blast of a vent gets cold, dry air for hours. Keep aroids at least 2 m from vents.</p></div>
+<div class="box"><h3>Heat (Bali)</h3><p>Aroids handle Bali heat if they have shade, water and moving air. Heat plus direct sun is what burns leaves.</p><p><b>Purple shamrock</b> prefers about 15 to 24°C; steady heat above about 27°C pushes it into dormancy, so it drops its leaves to rest. ${cf('cr')} On your terrace that can happen. It isn't dead: keep it nearly dry and it regrows.</p></div>
+<div class="box"><h3>Humidity</h3><p>Bali air already gives aroids what they want. AC rooms drop humidity fast: thin and velvet leaves crisp first. Grouping plants together helps more than misting.</p></div>
+</div>
+
+<div class="box"><h3>Sources</h3><p class="note">UF/IFAS Extension (philodendron cuttings; pothos disease guide; chilling injury in tropical foliage, below about 10°C) · Iowa State, UConn, UW Madison Extension (root rot) · University of Delaware and Univ. of Hawaii CTAHR Extension (mobile vs immobile nutrients) · Indonesian Ministry of Agriculture publication (Gandasil D 20-15-15) · Indonesian journal studies on Growmore (Monstera adansonii, Aglaonema) · retailer listings for Gandasil B, NPK Mutiara, Dekastar · Dyna-Gro/Superthrive and Scotts Miracle-Gro product pages · NYBG and Univ. of Missouri Extension (shamrock temperature) · aroidpedia (velvet leaf cells) · Indonesian listings for Liquinox Start, Dixi cuka, AB Mix (Goodplant, Jirifarm), NPK Mutiara manufacturer notes · your ChatGPT handover (30 Nov to 1 Dec), cross-checked where marked. Confidence marks follow the notebook rules.</p></div>`;
+
+/* ---------- Mine: walkthrough ---------- */
+const MINE=[
+['pothos','mine-pothos','Gold','Golden pothos (with some plain green Jade-type leaves in the pot)','Gold streaks on thick, waxy leaves. The easiest plant you own.','In soil, okay. Waiting for a glass.'],
+['marblequeen','mine-marblequeen','Marble I & II','Marble Queen pothos','Same species as Gold, heavily marbled white. The white makes no food, so it grows slower and wants brighter light.','Two pots, in soil, okay. Brightest shaded spot.'],
+['njoy','lab-ivory',"Ivory","N'Joy pothos (likely)","Same species again. White in clean blocks, not speckles, and the smallest leaves of the three.",'Converting to water. Two branches under watch: see the Lab below.'],
+['heartleaf','mine-heartleaf','Jade','Heartleaf philodendron (green)','A different genus: Philodendron. Matte, thinner, softer leaves than any pothos.','Heaviest water marks: clean with low-mineral water first.'],
+['brasil','mine-brasil','Stripe','Philodendron Brasil','Same species as Jade with a lime stripe down each leaf.','Cut off any vine that comes out all green.'],
+['lemonlime','mine-lemonlime','Lemon','Lemon Lime philodendron','Same species as Jade, all chartreuse. Pink papery sheaths on new leaves give it away.','Medium to bright light keeps the colour.'],
+['micans','mine-micans','Velvet','Philodendron micans','Same species as Jade, the velvet form. Cone-shaped surface cells: never wipe, never oil, no acid.','Converting to water. Soft brush only; node experiment running.'],
+['oxalis','mine-oxalis','Butterfly','Purple shamrock','Not an aroid at all: a wood sorrel from Brazil with rhizomes that folds its leaves at night. Likes it cooler than everything else here.','Was bone dry: water deeply, check under leaves for mites. Soil only.']];
+const ph=id=>{const s=(window.SEEN||[]).find(x=>x[0]==id&&x[2]=='s0');return s?`/plant/img/${s[1]}.webp`:''};
+const mapSvg=()=>{const W=340,H=300;const dot=(i,cx,cy,id,n)=>`<a href="#p-${id}"><clipPath id="mc${i}"><circle cx="${cx}" cy="${cy}" r="21"/></clipPath><circle cx="${cx}" cy="${cy}" r="23" fill="${CR}" stroke="${INK}" stroke-width="1.5"/><image href="${ph(id)}" x="${cx-21}" y="${cy-28}" width="42" height="56" preserveAspectRatio="xMidYMid slice" clip-path="url(#mc${i})"/><circle cx="${cx-17}" cy="${cy-17}" r="8" fill="${INK}"/>${T(n,cx-17,cy-14,'middle',CR,9,700)}</a>`;
+return `<svg viewBox="0 0 ${W} ${H}" class="dv" style="max-width:520px" role="img" aria-label="Your 8 plants grouped: 4 Epipremnum aureum, 4 Philodendron hederaceum, and purple shamrock in a separate family">
+<rect width="${W}" height="${H}" fill="${CR}"/>
+<rect x="6" y="6" width="${W-12}" height="196" fill="#EEF5E6" stroke="${INK}" stroke-width="1.4"/>${T('AROIDS · ARACEAE',14,22,'start',INK,9,700)}
+<ellipse cx="88" cy="112" rx="76" ry="74" fill="#E3F3F6" stroke="${INK}" stroke-dasharray="4 3"/>${T('Epipremnum aureum',88,46,'middle',INK,9,700)}${T('one species, 4 looks',88,58,'middle',SOFT,8)}
+${dot(1,62,92,'pothos',1)}${dot(2,114,92,'marblequeen',2)}${dot(3,88,140,'njoy',3)}
+<ellipse cx="252" cy="112" rx="80" ry="74" fill="#FBF1DC" stroke="${INK}" stroke-dasharray="4 3"/>${T('Philodendron hederaceum',252,46,'middle',INK,9,700)}${T('one species, 4 looks',252,58,'middle',SOFT,8)}
+${dot(4,226,92,'heartleaf',4)}${dot(5,278,92,'brasil',5)}${dot(6,226,140,'lemonlime',6)}${dot(7,278,140,'micans',7)}
+<rect x="96" y="222" width="148" height="70" fill="#FBEAF3" stroke="${INK}" stroke-width="1.4"/>${T('WOOD SORRELS',104,236,'start',INK,9,700)}${dot(8,128,262,'oxalis',8)}${T('a different',156,258,'start',SOFT,8)}${T('branch of life',156,270,'start',SOFT,8)}
+${T('tap a photo',W-8,H-8,'end',SOFT,7.5)}</svg>`};
+const MINEHTML=()=>`<p class="lead">A walk through the plants you own, in the order they're related. Tap any photo for its full card.</p>
+<div class="box"><h3>Your collection is really 3 species</h3><p>Eight looks, but four are one species of pothos and four are one species of philodendron. Pothos and philodendron are cousins in the aroid family; the purple shamrock sits on a different branch entirely. So once you know how to care for one pothos and one philodendron, you know seven of your eight plants.</p>${mapSvg()}</div>
+<div class="walk">${MINE.map(([id,img,nick,n,diff,today],i)=>`<article class="stop" id="m-${id}"><a class="sp" href="#p-${id}"><img src="/plant/img/${img}.webp" alt="${esc(nick)}, your photo" loading="lazy"><span class="num">${i+1}</span><span class="pl">Your plant</span></a><div class="si"><h3>${esc(nick)}</h3><p class="mini" style="margin:0 0 6px"><b>${esc(n)}</b> · <i>${esc((window.PL.find(p=>p.id==id)||{}).s||'')}</i></p><p>${ltTag(id)} <span class="tg">${esc(window.GEN[id]||'')}</span></p><p><b>How it's different:</b> ${esc(diff)}</p><p class="today"><b>Now:</b> ${esc(today)}</p><p><a href="#p-${id}">Full card →</a></p></div></article>`).join('')}</div>`;
+
+
+/* ---------- Lab: annotated cases from Cece's photos ---------- */
+const CASES=[
+{id:'ivory',t:'Ivory: two branches under watch',st:['Watching','#FFF6D8'],plant:'njoy',
+ log:[['30 Nov, 23:18','Whole plant photographed in soil before converting to water (A).'],['30 Nov','Two branches taken off: one with 3 leaves (B, C), one with 2 leaves (D, E). Old nodes have dark spots; the 2-leaf branch has a dark streak along its base and rough dark roots next to smooth tan ones.'],['30 Nov','Soft toothbrush used to remove soil, then a fresh cut.'],['1 Dec','No verdict yet. Leaves mostly stay green and white, some with scorched tips.']],
+ ph:[['lab-ivory','A · Ivory before converting',[]],
+ ['lab-ivory-leaves','B · 3-leaf branch',[[14,57,'w'],[52,22,'w']]],
+ ['lab-ivory-nodes','C · 3-leaf branch, old nodes',[[12,13,'n'],[40,32,'n'],[62,57,'n']]],
+ ['lab-ivory-lesion','D · 2-leaf branch, dark streak',[[17,22,'x'],[62,47,'n'],[83,77,'g']]],
+ ['lab-ivory-roots','E · 2-leaf branch, root network',[[42,30,'n'],[46,78,'g']]]],
+ key:{w:'Brown, crispy leaf edge: dead tissue, stays brown. Causes include sun, drying out, salts or root stress.',n:'Dark spot, scar or rough dark root at an old node: often normal if it stays firm.',x:'Dark streak along the stem base: the one to watch. Squeeze gently: firm is reassuring; soft, sunken, spreading or black inside means trim to clean tissue.',g:'Smooth pale roots and new white tips: healthy, working roots.'},
+ next:['Keep each branch in its own glass, away from healthy plants.','Plain clean water only: no B1, no granules, no hormone until it is stable.','Every 2 to 3 days photograph the dark streak (D) from the same angle and press it gently.','Clean scissors between plants. Don\'t scrub the roots again; new pale root tips are the good sign.']},
+{id:'ears',t:'Elephant ears: one struggling, a group thriving',st:['Mixed','#F3EEFC'],plant:null,
+ log:[['1 Dec, 00:45','One plant from the reservoir: two yellow-green leaves, one small wilted leaf, base no longer very firm (F).'],['1 Dec','The group in a clear glass: lots of pale roots, upright green leaves and 4 new rolled leaves coming (G, H).']],
+ ph:[['lab-ear-yellow','F · yellowing plant',[[71,43,'y'],[6,12,'y']]],
+ ['lab-ear-water','G · group, new leaves and waterline',[[62,13,'g'],[50,73,'l']]],
+ ['lab-ear-group','H · group, overall',[]]],
+ key:{y:'Yellowing leaves plus a softening base: possible corm or base rot. Can\'t be confirmed from a photo.',g:'New rolled leaves: active growth, a very good sign.',l:'Waterline: keep the crowns and new shoots above it. Lower the water 1 to 2 cm if needed; roots stay under.'},
+ next:['Keep the struggling plant apart and out of standing water around its base.','Remove only clearly mushy tissue; don\'t cut a dark corm that is still firm. A living corm can regrow even after losing its leaves.','Don\'t split the healthy group while it is pushing new leaves. It can take a weak complete feed (AB Mix, quarter strength).','Species not confirmed (Alocasia or Colocasia). Send a close-up of a leaf and its stem and I\'ll add a card.']}];
+const PIN={w:'#DB6830',n:'#3E4A80',x:'#9E1B32',g:'#2E6B3A',y:'#C9A000',l:'#2C6E7A'};
+const LABHTML=()=>`<div class="sh">Lab: open cases</div><p class="lead">Your close-up photos, annotated. Numbered pins match the notes under each case. These are observations, not diagnoses: what decides is whether a spot stays firm and stops changing.</p>
+${CASES.map(c=>{let k=0;const pins=[];return `<div class="blk lab"><h3>${esc(c.t)} <span class="tg" style="background:${c.st[1]};margin-left:6px">${c.st[0]}</span></h3><div class="in">
+<div class="strip">${c.ph.map(([img,cap,ps])=>`<figure><div class="lpw"><img src="/plant/img/${img}.webp" alt="${esc(cap)}" loading="lazy">${ps.map(([x,y,t])=>{k++;pins.push([k,t]);return `<span class="pin" style="left:${x}%;top:${y}%;background:${PIN[t]}">${k}</span>`}).join('')}<span class="pl">Your photo</span></div><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>
+<div class="pkey">${pins.map(([n,t])=>`<p><span class="pin s" style="background:${PIN[t]}">${n}</span>${esc(c.key[t])}</p>`).join('')}</div>
+<p class="mini"><b>Log</b></p><div class="tl">${c.log.map(([d,t])=>`<div><b>${esc(d)}</b><br>${esc(t)}</div>`).join('')}</div>
+<p class="mini"><b>Next</b></p><ul class="nx">${c.next.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${c.plant?`<p><a href="#p-${c.plant}">Plant card →</a></p>`:''}</div></div>`}).join('')}`;
+window.calcGran=function(){const d=+document.getElementById('gk-d').value,n=Math.max(1,+document.getElementById('gk-n').value||1),v=Math.max(1,+document.getElementById('gk-v').value||1);
+ const mg=4/3*Math.PI*Math.pow(d/20,3)*1.7*1000*n,N=mg*0.16*1000/v;
+ const z=N<20?['Light','#D8EFC8','Fine for healthy rooted plants; watch them.']:N<100?['Moderate','#F7F3C6','Enough for established plants. Not for cuttings or anything rotting.']:N<200?['Crop strength','#F9D9C2','Like hydroponic vegetables. Too strong for houseplants in a glass: add water.']:['Too strong','#F6C7D2','Change or dilute this water today.'];
+ const p=Math.min(100,Math.log10(Math.max(1,N))/Math.log10(5000)*100);
+ document.getElementById('gk-out').innerHTML=`<div class="gkr"><div><small>Granule weight (est.)</small><b>${mg<10?mg.toFixed(1):Math.round(mg)} mg</b></div><div><small>Nitrogen in the water</small><b>${N<10?N.toFixed(1):Math.round(N)} mg/L</b></div><div style="background:${z[1]}"><small>Zone</small><b>${z[0]}</b></div></div><div class="gkbar"><span style="width:${Math.log10(20)/Math.log10(5000)*100}%;background:#D8EFC8"></span><span style="width:${(Math.log10(100)-Math.log10(20))/Math.log10(5000)*100}%;background:#F7F3C6"></span><span style="width:${(Math.log10(200)-Math.log10(100))/Math.log10(5000)*100}%;background:#F9D9C2"></span><span style="flex:1;background:#F6C7D2"></span><i style="left:${p}%"></i></div><p class="mini">${z[2]}</p>`};
+
+/* ---------- tree group facts ---------- */
+const GF={
+'Plants':{t:'Everything green that makes its own food from light. Your 30 plants sit on two big branches of the flowering plants.'},
+'Flowering plants':{t:'Plants that make flowers and seeds in a fruit. Even the ones you never see flower (pothos) belong here.'},
+'Monocots':{t:'One seed leaf when they sprout, and leaf veins that mostly run side by side. Aroids, spiderworts and Dracaena.',d:'Mostly grow from one point upward or along a vine; they don\'t branch like trees.'},
+'Eudicots':{t:'Two seed leaves and net-like veins. Hoya, Pegagan and purple shamrock: the odd ones out in your list.'},
+'Aroids':{t:'The arum family (Araceae). Hood-and-spike flowers, sap with needle crystals (toxic if chewed), aerial roots, and leaves that change shape as the plant grows up.',r:'Shared care: airy chunky mix, water when the top dries, bright indirect light, toxic to pets.'},
+'Monstera group':{t:'Climbers that hold on with aerial roots and split or hole their leaves as they mature.'},
+'Anthurium group':{t:'Mostly velvet or leathery leaves; many grow on trees or rocks, so their roots need lots of air.',r:'Extra-airy mix (Mix B).'},
+'Aroid core':{t:'The biggest branch of aroids: Philodendron, Syngonium, Alocasia, Aglaonema, Homalomena.'},
+'Monstera':{t:'Holes and splits come with age and light.',d:'Deliciosa grows huge and leathery; adansonii stays a thin-leaved vine; the variegated Albo is the same species with white sectors.'},
+'Epipremnum':{t:'Pothos. Thick, waxy leaves, nearly unkillable, root in water within days.',d:'Golden, Jade, Marble Queen and N\'Joy are all <i>Epipremnum aureum</i>: they differ only in how much white or gold the leaf carries. More white = slower and wants more light. E. pinnatum \'Marble\' is a separate species that splits its leaves young.',r:'Wipe-safe leaves. Water when half dry.'},
+'Philodendron':{t:'Huge genus with soft new leaves protected by papery sheaths (cataphylls). Your vining ones all share a heart shape.',d:'Heartleaf, Brasil, Lemon Lime and micans are one species (<i>P. hederaceum</i>): green, striped, chartreuse and velvet. The velvet micans is the delicate one: <b>no wiping, no oil, no night misting</b>. Gloriosum is velvet too and crawls instead of climbing. Pink Princess and Red Anderson have unstable pink.',r:'Matte leaves: wipe gently; velvet ones only brush.'},
+'Anthurium':{t:'Grown for leaves here, not flowers. Clarinervium is thick as cardboard; crystallinum is thinner and longer.',d:'Both velvet: dry brush only, never oil.',r:'Very airy mix; hate wet roots.'},
+'Syngonium':{t:'Arrow-shaped leaves that turn lobed as the plant matures.',d:'Thin leaves: shower, never wipe hard. Pink Splash and albo lose colour in low light.'},
+'Alocasia':{t:'Elephant ears from corms (bulb-like stems). Can drop every leaf and rest.',d:'Spider mite magnets: check undersides weekly.'},
+'Aglaonema':{t:'Sri rejeki: Southeast Asian, tough, low-light tolerant, sensitive to cold AC.'},
+'Homalomena':{t:'Native to Indonesia; crushed leaves smell of anise.'},
+'Spiderworts':{t:'Juicy creepers that root wherever a stem touches soil.',d:'Succulent-ish leaves: let them dry between waterings. Mild skin irritant for pets.'},
+'Callisia':{t:'Tiny-leaved turtle vine; pink in sun, green in shade.'},
+'Tradescantia':{t:'Inch plants. Snap a piece and it roots.'},
+'Asparagus family':{t:'Tough, drought-hardy plants: Dracaena, snake plant, agave, asparagus.'},
+'Dracaena':{t:'Strap leaves on canes. Brown tips mean salts or fluoride in the water.'},
+'Milkweeds':{t:'Milky sap and star-shaped flowers: Hoya, frangipani, Adenium.'},
+'Hoya':{t:'Wax plants: succulent leaves, flowers from spurs you must never cut. Pet safe.'},
+'Carrot family':{t:'Umbrella-shaped flower clusters: carrots, celery, coriander and Pegagan.'},
+'Centella':{t:'Pegagan: an edible marsh plant. The only one here that wants wet feet.'},
+'Wood sorrels':{t:'Oxalidaceae: sour-tasting plants (oxalic acid). Belimbing wuluh is a cousin.',d:'Your purple shamrock grows from rhizomes, folds its leaves at night, prefers 15 to 24°C and rests (drops leaves) in heat or drought.'},
+'Oxalis':{t:'Wood sorrels and false shamrocks. Thin leaves: shower, no vinegar, no wiping.'}};
+window.GF=GF;
+const kidsOf=n=>n.c?n.c.flatMap(k=>typeof k=='string'?[k]:kidsOf(k)):[];
+window.showGroup=function(name){const host=document.getElementById('tinfo');if(!host||!window.TREE)return;
+ let node=null;const find=n=>{if(typeof n=='string')return;if(n.n==name){node=n;return}(n.c||[]).forEach(find)};find(window.TREE);if(!node)return;
+ const ids=kidsOf(node),g=GF[name]||{},mine=ids.filter(id=>(PL.find(p=>p.id==id)||{grp:[]}).grp.includes('mine'));
+ host.innerHTML=`<div class="blk gpanel"><h3>${esc(node.n)} <span class="tg" style="margin-left:6px">${ids.length} ${ids.length==1?'plant':'plants'}</span></h3><div class="in"><p class="mini" style="margin-top:0">${esc(node.s||'')}</p>${g.t?`<p>${g.t}</p>`:''}${g.d?`<p><b>How they differ:</b> ${g.d}</p>`:''}${g.r?`<p class="note"><b>Care rule:</b> ${g.r}</p>`:''}${mine.length?`<p class="mini"><b>${mine.length} of these are yours.</b></p>`:''}
+<div class="gl">${ids.map(id=>{const p=PL.find(x=>x.id==id);if(!p)return '';const s=SEEN.find(x=>x[0]==id);return `<a class="gi2" href="#p-${id}">${s?`<img src="/plant/img/${s[1]}.webp" alt="">`:''}<span><b>${esc(p.n)}</b>${p.grp.includes('mine')?' <span class="tg g">Yours</span>':''}<br>${ltTag(id)}<br><small>${esc((KNOW[id]||[''])[0])}</small></span></a>`}).join('')}</div></div></div>`;
+ host.scrollIntoView({behavior:'smooth',block:'start'})};
+
+/* ---------- mount ---------- */
+window.mountLearn=function(){const l=document.getElementById('learn'),m=document.getElementById('mine');if(l&&!l.dataset.m){l.innerHTML=LEARN();l.dataset.m=1;
+ l.addEventListener('click',e=>{const j=e.target.closest('[data-j]');if(j){const el=document.getElementById(j.dataset.j);el&&el.scrollIntoView({behavior:'smooth'})}})}
+ if(m&&!m.dataset.m){m.innerHTML=MINEHTML()+LABHTML();m.dataset.m=1}
+ if(document.getElementById('gk-d')&&!window._gk){window._gk=1;['gk-d','gk-n','gk-v'].forEach(i=>document.getElementById(i).addEventListener('input',window.calcGran));window.calcGran()}
+ document.querySelectorAll('#learn .stack,#mine .stack').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))})};
+})();
