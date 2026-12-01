@@ -74,9 +74,73 @@ ${[0,10,20,30,40].map(c=>T(c+'°',60,y(c)+3,'end',SOFT,8.5)).join('')}
 <path d="M250 ${y(27)}h70M250 ${y(32)}h70" stroke="${INK}" stroke-dasharray="3 3"/>${T('BALI DAY',285,y(32)-4,'middle',INK,8,700)}${T('~27–32°C',285,y(27)+12,'middle',SOFT,8)}
 ${DR(W,H)}</svg>`};
 
+/* ---------- Wonder: the blogger layer (v7) ---------- */
+const MEET=[
+['pothos','Golden pothos','The one that refuses to die','Stays green in a dim hallway, lives in a glass of water for years, and outdoors in Bali climbs palm trunks with leaves the size of a tray.','It almost never flowers: the switch for its flowering hormone is turned off.',1,'Anyone, especially first plants'],
+['micans','Philodendron micans','Velvet you can see from across the room','New leaves open copper-red and darken to a bronze-green shimmer that changes as you walk past.','The velvet is a shape, not a fuzz: domed cells that scatter light. Touch it and you feel it.',2,'People who like soft, tactile things'],
+['oxalis','Purple shamrock','A plant that goes to sleep','Its purple butterfly leaves fold down every evening and open every morning, like it keeps its own clock.','Cut it to the soil and it regrows brand-new leaves from underground bulbs within weeks.',2,'Bright windows and people who like rituals'],
+['monstera','Monstera deliciosa','The plant that cuts holes in itself','Young leaves are solid hearts. Give it light and a pole, and each new leaf comes out bigger, split and full of windows.','As a seedling it grows toward the darkest spot it can find: that is where the tree trunk it wants to climb usually is.',1,'A statement corner with space'],
+['marblequeen','Marble Queen pothos','Every leaf is a one-off','No two leaves are marbled the same, so the plant is literally unrepeatable.','The white parts make no food, so it is slower and needs more light than plain pothos: a bit of patience, a lot of beauty.',2,'People who want pothos with a twist'],
+['hoya','Hoya (wax plant)','Flowers that look fake','Clusters of waxy porcelain stars that smell sweet at night and sometimes drip nectar.','It blooms from the same little spurs year after year, so you never cut them off. Pet safe.',2,'Patient people with a sunny window'],
+['amazonica','Alocasia amazonica','The drama queen','Dark arrow leaves with silver veins, like a mask. It can drop every leaf and rest, then come back.','At night it can push tiny water drops out of the leaf tips: that is called guttation, and it is a sign the roots are strong.',4,'People who love a challenge'],
+['pegagan','Pegagan','The plant in your skincare','Gotu kola: the "cica" in Korean creams, studied for wound healing, eaten as a salad in Indonesia.','Grows happily in a vase of water on your kitchen counter.',1,'Kitchens and the curious']];
+
+const dNight=()=>{const W=340,H=150;const leaf=(x,y,open)=>open?`<g transform="translate(${x} ${y})">${[0,120,240].map(a=>`<path transform="rotate(${a})" d="M0 0C-16-10-18-34 0-36C18-34 16-10 0 0Z" fill="#6A2E5A" stroke="${INK}" stroke-width="1"/>`).join('')}<path d="M0 0V44" stroke="#3E6B38" stroke-width="2.5"/></g>`:`<g transform="translate(${x} ${y})"><path d="M0 4V44" stroke="#3E6B38" stroke-width="2.5"/>${[-1,0,1].map(s=>`<path d="M0 2C${s*6-6} 8 ${s*8-4} 26 ${s*6} 30C${s*8+4} 26 ${s*6+6} 8 0 2Z" fill="#6A2E5A" stroke="${INK}" stroke-width="1"/>`).join('')}</g>`;
+return `<svg viewBox="0 0 ${W} ${H}" class="dv" role="img" aria-label="Purple shamrock leaves open in the day and folded down at night"><rect width="${W}" height="${H}" fill="${CR}"/><rect x="${W/2}" width="${W/2}" height="${H}" fill="#EEEAF8"/>
+<circle cx="40" cy="30" r="12" fill="#F7D35A" stroke="${INK}"/>${T('DAY: OPEN',85,138,'middle')}<path d="M296 22a12 12 0 1 0 12 16a10 10 0 1 1-12-16Z" fill="#C9C0E8" stroke="${INK}"/>${T('NIGHT: FOLDED',255,138,'middle')}
+${leaf(85,62,1)}${leaf(255,52,0)}${T('a joint at each leaflet swells and shrinks with water',W/2,16,'middle',SOFT,7.5)}${DR(W,H-14)}</svg>`};
+
+const CURIO=[
+['Why does a Monstera cut holes in its own leaves?','Nobody knows for sure. The leading idea: a leaf full of windows catches flecks of sunlight over a wider area for the same amount of leaf, and lets wind and heavy rain pass through instead of tearing it. Holes only come once the plant is mature and getting good light.','cr'],
+['Why does my purple shamrock close at night?','It is called nyctinasty. A tiny joint at the base of each leaflet (the pulvinus) pumps water in and out of its cells, which folds the leaf down at dusk and lifts it at dawn. It runs on an internal clock, so it keeps doing it for a while even in constant light.','cv'],
+['Why has my pothos never flowered?','Almost nobody has seen a pothos flower. In 2016, researchers found the gene that makes its flowering hormone is switched off, so it stays leafy forever unless sprayed with the hormone.','cv'],
+['Is every pothos a clone?','Close to it. Pothos is spread almost entirely by cuttings, because it so rarely flowers and sets seed. Most pothos you can buy are cuttings of cuttings: genetic copies of a few original plants.','ci'],
+['Why do my Alocasia leaves drip water at night?','Guttation. At night the roots keep pushing water up while the leaves breathe out less, so the pressure squeezes droplets out of special pores at the leaf tips. It is normal and means the roots are working. The drops can carry minerals, which is one source of white marks.','cv'],
+['Do houseplants clean the air?','Not in a real home, sadly. The famous 1989 NASA study used small sealed chambers. A 2019 review worked out you would need roughly 10 to 1,000 plants per square metre to match what normal ventilation already does. Grow plants for joy, not as an air filter.','cv'],
+['Why do aroids sting if a pet chews them?','Their cells hold bundles of microscopic crystal needles (raphides) made of calcium oxalate. Chewing fires them into the mouth with irritating proteins. It is a defence, and the instant pain usually stops a pet after one bite.','cv'],
+['Why are white and pink plants so expensive?','The colour is usually a chimera: a mix of normal cells and cells that cannot make chlorophyll, in random patches. It cannot be grown true from seed and can revert to green, so each good plant has to be cut from another good plant. Slow growth plus luck equals price.','cv'],
+['Why do new leaves come out red on my micans?','Young leaves often make red pigments (anthocyanins) that act like sunscreen while their green machinery is still being built. As the leaf matures it makes more chlorophyll and darkens.','cr'],
+['Can a cutting live in water forever?','Pothos and heartleaf philodendron can live in water for years, growing water-type roots. The catch is food: plain water has none, so they need a weak hydroponic feed or they slowly fade.','cr']];
+
+const QZ=[['light','How much light does your spot get?',[['dim','Dim: far from a window'],['medium','Medium: bright room'],['bright','Bright: near a window or covered terrace']]],
+['care','How do you water?',[['forget','I forget'],['steady','Once a week, steady'],['fuss','I love checking on them']]],
+['pets','Pets or small kids who chew?',[['yes','Yes'],['no','No']]],
+['want','What do you want most?',[['easy','Something unkillable'],['wow','A statement piece'],['flower','Flowers'],['water','Plants in glass']]]];
+window.matchPlant=function(){const a={};QZ.forEach(([k])=>{const c=document.querySelector(`#qz input[name=${k}]:checked`);a[k]=c&&c.value});
+ const out=document.getElementById('qz-out');if(Object.values(a).some(v=>!v)){out.innerHTML='<p class="note">Answer all four to see your match.</p>';return}
+ const sc=PL.map(p=>{let s=0;const li=(p.li||'').toLowerCase();
+  if(a.light=='dim')s+=/low/.test(li)?3:/medium/.test(li)?0:-3;if(a.light=='medium')s+=/medium|low/.test(li)?2:/bright indirect/.test(li)?0:-1;if(a.light=='bright')s+=/bright|sun/.test(li)?2:1;
+  if(a.care=='forget')s+=p.d<=1?3:p.d==2?1:-3;if(a.care=='steady')s+=p.d<=2?2:0;if(a.care=='fuss')s+=p.d>=3?2:1;
+  if(a.pets=='yes')s+=/safe/i.test(p.pet)?4:/mild/i.test(p.pet)?0:-6;
+  if(a.want=='easy')s+=p.d<=1?3:0;if(a.want=='wow')s+=p.grp.some(g=>['variegated','velvet','pink','fussy'].includes(g))?3:0;if(a.want=='flower')s+=p.grp.includes('flower')||p.id=='oxalis'?5:0;if(a.want=='water')s+=/water/i.test(p.wa)?4:-2;
+  return [s,p]}).sort((x,y)=>y[0]-x[0]).slice(0,3);
+ out.innerHTML=`<div class="gl">${sc.map(([s,p],i)=>{const im=SEEN.find(x=>x[0]==p.id);return `<a class="gi2" href="#p-${p.id}">${im?`<img src="/plant/img/${im[1]}.webp" alt="">`:''}<span><b>${i==0?'Best match: ':''}${esc(p.n)}</b><br><small>${esc((KNOW[p.id]||[''])[0])}</small></span></a>`}).join('')}</div>${a.pets=='yes'?'<p class="note">Most aroids sting if chewed, so with pets the list leans to Hoya and Pegagan.</p>':''}`};
+
+const WONDER=()=>`
+<div class="hero"><p class="kick">A plant notebook from Canggu, Bali</p><h2>Plants are slow magic.</h2><p>A cutting the length of your finger can become a five-metre vine. A leaf can fold itself to sleep. A plant can drop every leaf and come back from a bulb. This notebook follows one real collection, mistakes included, and explains everything it learns along the way.</p></div>
+<div class="jump"><a data-j="w-meet">Meet the plants</a><a data-j="w-match">Find your plant</a><a data-j="w-curio">Curiosities</a><a data-j="w-journal">Keep a journal</a><a data-j="l-prop">The basics</a></div>
+<div id="w-meet"></div><h2>Meet the plants</h2><p class="lead">Each one has a personality. Here's why people fall for them, what makes them special, and how hard they really are.</p>
+<div class="meet">${MEET.map(([id,n,tag,why,wow,d,who])=>{const im=(SEEN.find(x=>x[0]==id&&x[2]=='s0')||SEEN.find(x=>x[0]==id)||[])[1];return `<a class="mc" href="#p-${id}">${im?`<img src="/plant/img/${im}.webp" alt="${esc(n)}" loading="lazy">`:''}<span class="mt"><small>${esc(n)}</small><b>${esc(tag)}</b><span>${esc(why)}</span><span class="wow"><b>Wow:</b> ${esc(wow)}</span><span class="mr"><i class="dots">${[1,2,3,4].map(k=>`<i class="${k<=d?'on':''}"></i>`).join('')}</i>${['','Easy','Easy-going','Some care','Challenge'][d]} · ${esc(who)}</span></span></a>`}).join('')}</div>
+<div id="w-match"></div><h2>Find your plant</h2><p class="lead">Four questions, three matches from this notebook.</p>
+<div class="box" id="qz">${QZ.map(([k,q,os])=>`<fieldset><legend>${q}</legend>${os.map(([v,l])=>`<label><input type="radio" name="${k}" value="${v}">${l}</label>`).join('')}</fieldset>`).join('')}<div id="qz-out"><p class="note">Answer all four to see your match.</p></div></div>
+<div id="w-curio"></div><h2>Curiosities</h2><p class="lead">The questions every new plant person ends up asking. Tap one.</p>
+${fig(dNight(),'Purple shamrock, day and night. The fold is powered by water moving in and out of a tiny joint at each leaflet.')}
+<div class="faq">${CURIO.map(([q,a,c])=>`<details><summary>${esc(q)}</summary><p>${esc(a)} ${cf(c)}</p></details>`).join('')}</div>
+<div id="w-journal"></div><h2>Keep a plant journal</h2><p class="lead">Plants change slowly, so memory lies. A journal turns "I think it's getting worse" into proof. This is the format the Lab uses.</p>
+<div class="cols"><div class="box"><h3>One entry, six lines</h3><p><b>1. Date and time.</b></p><p><b>2. Photo</b> of the same spot, same angle, same light as last time.</p><p><b>3. What I see:</b> facts only. "Dark streak, 2 cm, firm."</p><p><b>4. What I did:</b> water changed, cut, fed, moved.</p><p><b>5. What I think</b>, marked as a guess or a fact.</p><p><b>6. Check again on:</b> a date.</p></div>
+<div class="box"><h3>A real entry</h3><p class="mini"><b>1 Dec 2026 · Ivory, 2-leaf branch</b></p><p><b>See:</b> dark streak along the stem base; rough dark roots next to smooth tan ones; new white root tips.</p><p><b>Did:</b> fresh cut, own glass, plain water.</p><p><b>Think (guess):</b> old scar or slow rot. Firmness will tell.</p><p><b>Check:</b> 3 Dec, same angle, press gently.</p><p><a href="#mine">See the Lab →</a></p></div></div>
+<div class="box"><h3>Copy this into your notes app</h3><pre class="cp">Date:
+Plant:
+Photo: same angle as last time
+I see:
+I did:
+I think (fact or guess):
+Check again on:</pre></div>
+<div class="sh">The basics</div>`;
+
 /* ---------- learn content ---------- */
-const LEARN=()=>`
-<p class="lead">The general rules behind every card in this notebook. Learn these once and every new plant is easier. Tap a topic to jump.</p>
+const LEARN=()=>WONDER()+`
+<p class="lead">The rules behind every card in this notebook. Learn these once and every new plant is easier.</p>
 <div class="jump"><a data-j="l-prop">Propagation</a><a data-j="l-water">Water culture</a><a data-j="l-roots">Roots &amp; rot</a><a data-j="l-leaf">Read the leaf</a><a data-j="l-food">Nutrients</a><a data-j="l-brands">Brands</a><a data-j="l-temp">Temperature</a></div>
 
 <div id="l-prop"></div><h2>Propagation: one plant into many</h2>
@@ -280,7 +344,7 @@ window.showGroup=function(name){const host=document.getElementById('tinfo');if(!
  host.scrollIntoView({behavior:'smooth',block:'start'})};
 
 /* ---------- mount ---------- */
-window.mountLearn=function(){const l=document.getElementById('learn'),m=document.getElementById('mine');if(l&&!l.dataset.m){l.innerHTML=LEARN();l.dataset.m=1;
+window.mountLearn=function(){const l=document.getElementById('learn'),m=document.getElementById('mine');if(l&&!l.dataset.m){l.innerHTML=LEARN();l.dataset.m=1;l.addEventListener('change',e=>{if(e.target.closest('#qz'))window.matchPlant()});
  l.addEventListener('click',e=>{const j=e.target.closest('[data-j]');if(j){const el=document.getElementById(j.dataset.j);el&&el.scrollIntoView({behavior:'smooth'})}})}
  if(m&&!m.dataset.m){m.innerHTML=MINEHTML()+LABHTML();m.dataset.m=1}
  if(document.getElementById('gk-d')&&!window._gk){window._gk=1;['gk-d','gk-n','gk-v'].forEach(i=>document.getElementById(i).addEventListener('input',window.calcGran));window.calcGran()}
