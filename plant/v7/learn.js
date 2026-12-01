@@ -112,7 +112,7 @@ window.matchPlant=function(){const a={};QZ.forEach(([k])=>{const c=document.quer
   if(a.light=='dim')s+=/low/.test(li)?3:/medium/.test(li)?0:-3;if(a.light=='medium')s+=/medium|low/.test(li)?2:/bright indirect/.test(li)?0:-1;if(a.light=='bright')s+=/bright|sun/.test(li)?2:1;
   if(a.care=='forget')s+=p.d<=1?3:p.d==2?1:-3;if(a.care=='steady')s+=p.d<=2?2:0;if(a.care=='fuss')s+=p.d>=3?2:1;
   if(a.pets=='yes')s+=/safe/i.test(p.pet)?4:/mild/i.test(p.pet)?0:-6;
-  if(a.want=='easy')s+=p.d<=1?3:0;if(a.want=='wow')s+=p.grp.some(g=>['variegated','velvet','pink','fussy'].includes(g))?3:0;if(a.want=='flower')s+=p.grp.includes('flower')||p.id=='oxalis'?5:0;if(a.want=='water')s+=/water/i.test(p.wa)?4:-2;
+  if(a.want=='easy')s+=p.d<=1?3:0;if(a.want=='wow')s+=p.grp.some(g=>['variegated','velvet','pink','fussy'].includes(g))?3:0;if(a.want=='flower')s+=p.grp.includes('flower')||p.id=='oxalis'?5:0;if(a.want=='water')s+=/thrives in water/i.test(p.wa)?5:/water/i.test(p.wa)?1:-2;
   return [s,p]}).sort((x,y)=>y[0]-x[0]).slice(0,3);
  out.innerHTML=`<div class="gl">${sc.map(([s,p],i)=>{const im=SEEN.find(x=>x[0]==p.id);return `<a class="gi2" href="#p-${p.id}">${im?`<img src="/plant/img/${im[1]}.webp" alt="">`:''}<span><b>${i==0?'Best match: ':''}${esc(p.n)}</b><br><small>${esc((KNOW[p.id]||[''])[0])}</small></span></a>`}).join('')}</div>${a.pets=='yes'?'<p class="note">Most aroids sting if chewed, so with pets the list leans to Hoya and Pegagan.</p>':''}`};
 
