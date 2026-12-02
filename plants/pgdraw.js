@@ -10,7 +10,7 @@ const R=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^
 const SH={
 ovcord:[[0,0],[5,-5],[18,-8],[32,0],[40,16],[41,36],[36,58],[26,78],[14,92],[5,100],[0,106]],
 cord:[[0,0],[4,-8],[14,-16],[28,-14],[37,-2],[39,18],[34,42],[24,64],[13,82],[5,96],[1.5,106],[0,112]],
-cordB:[[0,0],[6,-12],[24,-20],[42,-12],[50,8],[48,34],[38,58],[22,78],[8,90],[0,94]],
+cordB:[[0,0],[2,-9],[14,-21],[34,-20],[48,-6],[51,16],[46,42],[32,66],[14,84],[4,92],[0,95]],
 cordL:[[0,0],[5,-12],[18,-20],[32,-14],[38,4],[37,30],[30,58],[18,82],[7,98],[0,106]],
 glor:[[0,0],[6,-12],[24,-18],[40,-8],[46,14],[43,40],[32,64],[18,84],[6,98],[0,104]],
 ppp:[[0,0],[4,-6],[14,-10],[24,-4],[29,12],[30,36],[25,62],[16,84],[7,98],[0,106]],
@@ -92,7 +92,12 @@ function blade(o){const T=TF(o.X,o.Y,o.k,o.rot),id='pb'+(++U),sh=o.sh,L=maxU(sh)
  const basal=()=>{if(mu<-4){const lob=(SH[sh]||SH.ovcord).reduce((m,p)=>p[1]<m[1]?p:m);[-1,1].forEach(sd=>{const a=T(0,0),b=T(sd*lob[0]*.5,lob[1]*.2),c=T(sd*lob[0]*.9,lob[1]*.85);vn+=`<path d="M${a[0]} ${a[1]}Q${b[0]} ${b[1]} ${c[0]} ${c[1]}" stroke="${vc}" stroke-width="${f1(vw)}" fill="none" opacity="${vo}"/>`})}};
  const v=o.veins||'pin';
  if(v=='pin'){lat(o.nl||6,L*.12,L*.78,.85);basal()}
- if(v=='sil'||v=='acro'){acro([.58]);lat(3,L*.3,L*.7,.42);basal()}
+ if(v=='sil'||v=='acro'){const hv=(d,w)=>{vn+=`<path d="${d}" stroke="${vc}" stroke-width="${f1(w*3)}" fill="none" opacity=".22" stroke-linecap="round"/><path d="${d}" stroke="${vc}" stroke-width="${f1(w)}" fill="none" opacity=".95" stroke-linecap="round"/>`};
+  vn='';const w0=Math.max(1,o.k*.75);[[0,.35,1.5],[.35,.7,1.1],[.7,.92,.7]].forEach(([a,b,m])=>hv(PL(T,[[0,L*a],[0,L*b]]),w0*m));
+  [-1,1].forEach(sd=>{const a=T(0,1),b=T(sd*Wd*.78,L*.22),c=T(sd*Wd*.5,L*.74),e=T(0,L*.9);hv(`M${a[0]} ${a[1]}C${b[0]} ${b[1]} ${c[0]} ${c[1]} ${e[0]} ${e[1]}`,w0*.9);
+   for(let i=0;i<4;i++){const u=L*(.2+i*.16),w=hwAt(sh,u+4)||Wd*.5,p0=T(0,u),p1=T(sd*w*.3,u+w*.05),p2=T(sd*w*.58,u+w*.3);hv(`M${p0[0]} ${p0[1]}Q${p1[0]} ${p1[1]} ${p2[0]} ${p2[1]}`,w0*.5)}
+   const lob=(SH[sh]||SH.ovcord).reduce((m,p)=>p[1]<m[1]?p:m);if(lob[1]<-4){const q0=T(0,0),q1=T(sd*lob[0]*.55,lob[1]*.15),q2=T(sd*lob[0]*.85,lob[1]*.75);hv(`M${q0[0]} ${q0[1]}Q${q1[0]} ${q1[1]} ${q2[0]} ${q2[1]}`,w0*.6)}});
+  A.vein=T(Wd*.55,L*.42)}
  if(v=='white'){lat(o.nl||5,L*.1,L*.75,.9);basal()}
  if(v=='par'){for(let i=-3;i<=3;i++){if(!i)continue;vn+=`<path d="${PL(T,[[i*Wd*.25,L*.03],[i*Wd*.25,L*.85]])}" stroke="${vc}" stroke-width="${f1(vw*.7)}" fill="none" opacity=".5"/>`}}
  if(v=='palm'){for(let i=-3;i<=3;i++){const ang=i*.42;const e=[Math.sin(ang)*Wd*.95,Math.cos(ang)*L*.85+(i?0:0)];vn+=`<path d="${PL(T,[[0,0],e])}" stroke="${vc}" stroke-width="${f1(vw)}" fill="none" opacity="${vo}"/>`}}

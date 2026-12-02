@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Plants v11b (2 Dec 2026, built on v11, kept): photo view fills the square, ring pins that leave the feature visible, tap photo to zoom; drawing centred with bigger labels; plant chips as photo cards in one swipe row per family (tap = show on the stage, no jump to Quick look); Quick look button in the stage toolbar; Anthurium silver veins redrawn; Saberna vs Kribo clarified (different genera) with better Commons photos, new photos for Oxalis, your Syngonium, Cercestis; plant names in Questions, Learn and Care open a peek card; Care drawings redrawn (light falloff, finger test, rooting glass, cleaning); Biology opens with a Darwin-style tree that grows in, notebook plants highlighted and tappable. -->
 <!-- Plants v11 (2 Dec 2026, built on v10, kept): new Guide tab first, in the Bare Signals Guide skeleton: square drawing stage with ID pins (drawing or Commons photo with pins for Monstera, adansonii, pothos, heartleaf), plant chips grouped by genus right under it, search, Quick look drawer (headline, quick read in signal style, Light/Water/Grows/Size boxes, propagate in 3 pictures, how to tell it, types with rank, often confused with, what research says, Full read link to the card). New botanical leaf engine (pgdraw.js): real outlines per species (pinnatifid Monstera with oblong perforations, sheath and geniculum; enclosed-hole adansonii; ovate-cordate pothos with grooved petiole; deep-cordate philodendron with drip tip and cataphyll; sagittate scalloped Alocasia; Syngonium arrows and fingers; reniform crenate Centella; obtriangular Oxalis). Card Varieties renamed Types with rank tags and the new drawings. Botanical is the default style. Picking a plant opens its Quick look; chips carry your photo; Routes to a new plant as quick cards (water, moss, soil, layering, air layer, division, corms, runners, cane) with week timelines where sources give them. Fix: pothos has no cataphyll (Cutting book label 3 now the grooved petiole; Monstera = leaf sheath). -->
 <!-- Plants v10 (2 Dec 2026, built on plant/v9, kept): moved to /plants (old /plant redirects). Learn rebuilt picture-first: drawing kit in three styles (A Botanical, B Soft, C Realistic) with moving leaves, roots and water; Plant guide (pick a plant, Cutting/Young/Grown, numbered anatomy, lettered cut options, routes timeline, size; Pothos and Monstera full, the rest show their family); all 37 questions as collapsible cards with a drawing first, a one-line answer, research with source, and per-family rules; "Show me" picker redraws answers for one plant; Plant families section (7 groups); older long sections folded under More to explore. -->
 <!-- Plants v9 (2 Dec 2026, built on v8, kept): Learn adds Why so many colours (pigments, 3-layer drawing, five routes from found mutation to genetic engineering, stable vs unstable list, man-made tricks: Pink Congo, dyed orchids, painted cacti), Every pothos side by side (18 drawn leaves across true pothos, pinnatum and satin), Hoya: the wax flowers (Indonesian diversity, spur rule, Bali care, 12 kinds drawn). Every plant card gets a Colour line. Syngonium and the large elephant ear marked as from her garden. -->
@@ -57,6 +58,38 @@
 .pgfull{display:block;margin-top:14px;padding:11px;border:1.5px solid #E0574F;color:#E0574F;font:600 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-align:center;text-decoration:none}
 @media(min-width:900px){.pgw{grid-template-columns:minmax(0,560px) 1fr;align-items:start;gap:22px}.pgl1{position:sticky;top:64px}.pgin{font-size:13px}.pgin p{font-size:13px}.pgch{font-size:14px}}
 .var em.rk{display:inline-block;font:600 8px/1 "JetBrains Mono",monospace;font-style:normal;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);padding:2px 4px;margin:2px 4px 2px 0;background:#F1EFD2}
+
+/* v11b guide polish */
+.pgin{width:46%}.pgst.ph .pgin{background:rgba(255,255,226,.9);padding:6px 8px;left:6px;top:6px;border:1px solid var(--rule)}
+.pgphw{position:absolute;inset:0;padding:0;overflow:hidden;cursor:zoom-in;display:block}.pgcov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pgpp{position:absolute;transform:translate(-50%,-50%);z-index:1;pointer-events:none}.pgpp i{display:block;width:16px;height:16px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1.5px var(--ink),inset 0 0 0 1px var(--ink);background:none}
+.pgpp em{position:absolute;left:14px;top:-20px;white-space:nowrap;font:600 8.5px/1 "JetBrains Mono",monospace;font-style:normal;letter-spacing:.04em;padding:3px 5px;border:1px solid var(--ink);color:var(--ink)}.pgpp em.r{left:auto;right:14px}
+.pgzh{position:absolute;left:8px;bottom:8px;font:600 8.5px/1 "JetBrains Mono",monospace;letter-spacing:.06em;background:rgba(255,255,226,.9);border:1px solid var(--ink);padding:4px 6px;color:var(--ink)}
+.pgphw .pgcr{position:absolute;left:8px;bottom:28px;background:rgba(255,255,226,.85);padding:1px 4px;margin:0}
+#pgzoom{position:fixed;inset:0;z-index:5000;background:#FFFFE2;display:none;flex-direction:column}#pgzoom.on{display:flex}.pgzt{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--ink)}.pgzt b{flex:1;font:700 16px/1.1 "Bricolage Grotesque",sans-serif;color:var(--ink)}.pgzt button{width:38px;height:38px;border:1.5px solid var(--ink);background:#FFFFF4;font-size:20px;color:var(--ink)}
+.pgzs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}.pgzi{position:relative}.pgzi img{width:100%;display:block}#pgzoom .pgcr{padding:6px 12px}
+.pgcl{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pgcl::-webkit-scrollbar{display:none}
+.pgch{flex:none;flex-direction:column;align-items:stretch;gap:0;width:86px;padding:0;background:#FFFFF4;border:1px solid var(--rule)}.pgch.on{padding:0;border:2px solid var(--ink)}.pgch.me{border-color:#8BB872}.pgch.me.on{border-color:var(--ink)}
+.pgch .pgth{width:100%;height:78px;border:0;border-bottom:1px solid var(--rule)}.pgcn{display:block;font-size:11.5px;line-height:1.2;padding:4px 5px 5px;text-align:left;min-height:2.4em}
+.pgc{margin:6px 0 2px}.pgct{margin-bottom:5px}
+.pgtl>div{height:44px}.pgtl s.lo{top:20px}
+@media(min-width:900px){.pgcl{flex-wrap:wrap;overflow:visible}.pgch{width:96px}.pgch .pgth{height:86px}}
+/* peek card */
+.pk-l{font:inherit;color:inherit;background:linear-gradient(transparent 62%,#E8F2C8 62%);border:0;padding:0 1px;cursor:pointer;text-decoration:underline dotted #6FA84E;text-underline-offset:3px}
+#pkv{position:fixed;inset:0;z-index:4500;display:none;align-items:flex-end;justify-content:center;background:rgba(62,74,128,.2)}#pkv.on{display:flex}
+#pkv .pkc{width:min(100%,460px);max-height:82vh;overflow:auto;background:#FFFFE2;border:1.5px solid var(--ink);border-bottom:0;padding:0 0 14px}
+.pkh{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:#FFFFE2}.pkh img,.pkh .pgth{width:64px;height:64px;object-fit:cover;flex:none;border:1px solid var(--rule)}.pkh div{flex:1}.pkh b{display:block;font:700 17px/1.15 "Bricolage Grotesque",sans-serif}.pkh i{font-size:12px;color:var(--soft)}.pkh button{width:34px;height:34px;border:1.5px solid var(--ink);background:none;font-size:20px;color:var(--ink);align-self:flex-start}
+#pkv .pkb{padding:8px 12px 0}#pkv h4{font:700 15px/1.3 "Bricolage Grotesque",sans-serif;margin:2px 0 4px}#pkv p{font-size:14px;line-height:1.45;margin:0 0 8px}.pka{display:flex;gap:6px;margin-top:10px}.pka a{flex:1;text-align:center;padding:10px 6px;border:1.5px solid #E0574F;color:#E0574F;font:600 9.5px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-decoration:none}
+@media(min-width:900px){#pkv{align-items:center}#pkv .pkc{border-bottom:1.5px solid var(--ink)}}
+
+/* darwin tree */
+#dtw{border:1.5px solid var(--ink);background:#FFFFF4;padding:12px 12px 8px;margin:12px 0}#dtw h3{margin:0 0 4px}#dtw .mini{font-size:13px;color:var(--soft);margin:0 0 8px}
+.dtree{display:block;width:100%;height:auto}.dt{stroke-dasharray:1 1;stroke-dashoffset:1;animation:dtg 1.1s ease-out forwards}
+.dt1{animation-delay:.05s}.dt2{animation-delay:.3s}.dt3{animation-delay:.55s}.dt4{animation-delay:.8s}.dt5{animation-delay:1.05s}.dt6{animation-delay:1.3s}.dt7{animation-delay:1.55s}.dt8{animation-delay:1.8s}
+@keyframes dtg{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.dt{animation:none;stroke-dashoffset:0}}
+.dtip.lit text{text-decoration:underline dotted #6FA84E}.dtinfo{font-size:13.5px;margin:6px 0;min-height:2.6em;border-top:1px dashed var(--rule);padding-top:6px}
+.pgqb{background:#E0574F!important;color:#fff!important}.pgin .pgqlk{display:none}
+.dtlist summary{cursor:pointer;font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--soft);padding:6px 0}
 /* v10 learn by picture */
 .l2h h2{margin:4px 0 2px}.l2h p{margin:0;color:var(--soft,#6B76A8);font-size:14px}.l2h .kick{font:600 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
 .pk{margin:10px 0}.pkr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.pkl{font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;width:100%;color:var(--soft,#6B76A8)}
@@ -368,7 +401,7 @@ pre.cp{white-space:pre-wrap;font:13px/1.6 "JetBrains Mono",monospace;background:
 </head>
 <body>
 <main class="wrap">
-<div class="head"><h1>Plants</h1><small>Notebook · version 11<br>2 Dec 2026</small></div>
+<div class="head"><h1>Plants</h1><small>Notebook · version 11b<br>2 Dec 2026</small></div>
 <nav class="tabs" id="tabs"><a href="#guide">Guide</a><a href="#learn">Learn</a><a href="#mine">Mine</a><a href="#plants">Plants</a><a href="#tree">Tree</a><a href="#diary">Diary</a><a href="#care">Care</a><a href="#biology">Biology</a><a href="#ask">Questions</a></nav>
 
 <section id="guide"></section>
@@ -482,18 +515,19 @@ pre.cp{white-space:pre-wrap;font:13px/1.6 "JetBrains Mono",monospace;background:
 <div class="sheet" id="sheet" aria-hidden="true"><div class="sbar"><button id="back" aria-label="Back to plants">← Back</button><b id="stitle"></b></div><div class="sin" id="sin"></div></div>
 
 <script src="/nav.js" defer></script>
-<script src="/plants/data.js?v=11"></script>
-<script src="more.js?v=11"></script>
-<script src="v2.js?v=11"></script>
+<script src="/plants/data.js?v=11b"></script>
+<script src="more.js?v=11b"></script>
+<script src="v2.js?v=11b"></script>
 <script src="deep4.js"></script>
 <script src="deep.js"></script>
 <script src="learn.js?v=11"></script>
 <script src="draw.js?v=11"></script>
 <script src="guide.js?v=11"></script>
 <script src="learn2.js?v=11"></script>
-<script src="pgdraw.js?v=11"></script>
-<script src="pgdata.js?v=11"></script>
-<script src="pg.js?v=11"></script>
+<script src="pgdraw.js?v=11b"></script>
+<script src="pgdata.js?v=11b"></script>
+<script src="pg.js?v=11b"></script>
+<script src="pgx.js?v=11b"></script>
 <script>
 {
 /* light */

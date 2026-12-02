@@ -44,19 +44,20 @@ function stage(id){const p=byId(id)||{},dd=DATA[id]||{},o=Object.assign({},dd.d|
  if(k0=='cane'){s+=`<path d="M225 392V236" stroke="${INK}" stroke-width="13"/><path d="M225 392V236" stroke="#A08A6A" stroke-width="11"/>`;for(let y=246;y<388;y+=9)s+=`<path d="M219 ${y}q6 3 12 0" stroke="${INK}" stroke-width=".8" fill="none"/>`;A.stem=[231,320];
   for(let i=-4;i<=4;i++){const b=D.blade(bl({X:225,Y:238,k:i%2?.95:1.08,rot:i*19,seed:id+i}));s+=b.s;if(i==1){A.leaf=b.a.midrib;A.var=b.a.margin}}}
  if(k0=='tri'){s+=D.petiole({x1:225,y1:392,x2:225,y2:182,c:'#7A3A6A',w:3.2,bend:-10}).s;[-120,0,120].forEach((r,i)=>{const b=D.blade(bl({X:225,Y:182,k:2.7,rot:r,seed:id+i}));s+=b.s;if(i==1){A.leaf=b.a.leaf}});s+=`<circle cx="225" cy="182" r="4" fill="#B8889E" stroke="${INK}" stroke-width=".8"/>`;A.spur=[225,184];A.stem=[223,320]}
+ s=`<g transform="translate(-25 14)">${s}</g>`;for(const k in A){A[k]=[A[k][0]-25,A[k][1]+14]}
  /* inset */
- if(dd.inset)s+=inset(dd.inset,350,56,40,o);
+ if(dd.inset)s+=inset(dd.inset,352,54,38,o);
  /* pins + labels */
- const pins=(dd.pin||[]).map(([a,t,x],i)=>({p:A[a]||A.leaf||[225,200],t,x,c:TAGC[i%TAGC.length]}));
- const left=[],right=[];pins.forEach(q=>(q.p[0]<225?left:right).push(q));
+ const pins=(dd.pin||[]).map(([a,t,x],i)=>({p:A[a]||A.leaf||[200,214],t,x,c:TAGC[i%TAGC.length]}));
+ const left=[],right=[];pins.forEach(q=>(q.p[0]<200?left:right).push(q));
  while(left.length>3&&right.length<3)right.push(left.pop());while(right.length>3&&left.length<3)left.push(right.pop());
  const lay=(arr,side)=>{arr.sort((a,b)=>a.p[1]-b.p[1]);let y=side=='R'?120:142;arr.forEach(q=>{q.y=Math.max(y,Math.min(392-38,q.p[1]-14));y=q.y+q.h+8});
   for(let i=arr.length-1;i>=0;i--){const lim=i==arr.length-1?(side=='R'?368:394):arr[i+1].y-8;if(arr[i].y+arr[i].h>lim)arr[i].y=lim-arr[i].h}};
- pins.forEach(q=>{q.l=wrap(q.x,24).slice(0,4);q.h=13+q.l.length*9.4});lay(left,'L');lay(right,'R');
- let lab='';[[left,4],[right,290]].forEach(([arr,X])=>arr.forEach(q=>{const w=106,ex=X==4?X+w:X;lab+=`<path d="M${q.p[0]} ${q.p[1]}L${ex} ${f1(q.y+6)}" stroke="${INK}" stroke-width=".8"/>`;
-  lab+=`<rect x="${X}" y="${f1(q.y)}" width="${w}" height="${f1(q.h)}" fill="#FFFFE2" opacity=".9"/><rect x="${X}" y="${f1(q.y)}" width="${Math.min(w,q.t.length*5.3+8)}" height="12" fill="${q.c}" stroke="${INK}" stroke-width=".7"/><text x="${X+4}" y="${f1(q.y+8.8)}" font-family="JetBrains Mono,monospace" font-size="7.6" font-weight="600" letter-spacing=".4" fill="${INK}">${esc(q.t)}</text>`;
-  q.l.forEach((ln,i)=>lab+=`<text x="${X+1}" y="${f1(q.y+21+i*9.4)}" font-family="Hanken Grotesk,sans-serif" font-size="8.6" fill="#4A5280">${esc(ln)}</text>`)}));
- pins.forEach(q=>{lab+=`<circle cx="${q.p[0]}" cy="${q.p[1]}" r="4.2" fill="${q.c}" stroke="${INK}" stroke-width="1"/><circle cx="${q.p[0]}" cy="${q.p[1]}" r="4.2" fill="none" stroke="${q.c}" stroke-width="1.4"><animate attributeName="r" values="4.2;10;4.2" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0;.9" dur="2.4s" repeatCount="indefinite"/></circle>`});
+ pins.forEach(q=>{q.l=wrap(q.x,21).slice(0,4);q.h=15+q.l.length*10.6});lay(left,'L');lay(right,'R');
+ let lab='';[[left,4],[right,286]].forEach(([arr,X])=>arr.forEach(q=>{const w=110,ex=X==4?X+w:X;{const dx=ex-q.p[0],dy=q.y+6-q.p[1],dl=Math.hypot(dx,dy)||1;lab+=`<path d="M${f1(q.p[0]+dx/dl*6)} ${f1(q.p[1]+dy/dl*6)}L${ex} ${f1(q.y+6)}" stroke="${INK}" stroke-width=".8"/>`}
+  lab+=`<rect x="${X}" y="${f1(q.y)}" width="${w}" height="${f1(q.h)}" fill="#FFFFE2" opacity=".9"/><rect x="${X}" y="${f1(q.y)}" width="${Math.min(w,q.t.length*5.9+9)}" height="13" fill="${q.c}" stroke="${INK}" stroke-width=".7"/><text x="${X+4}" y="${f1(q.y+9.6)}" font-family="JetBrains Mono,monospace" font-size="8.4" font-weight="600" letter-spacing=".3" fill="${INK}">${esc(q.t)}</text>`;
+  q.l.forEach((ln,i)=>lab+=`<text x="${X+1}" y="${f1(q.y+23.5+i*10.6)}" font-family="Hanken Grotesk,sans-serif" font-size="9.6" fill="#3E4A80">${esc(ln)}</text>`)}));
+ pins.forEach(q=>{lab+=`<circle cx="${q.p[0]}" cy="${q.p[1]}" r="5.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="${q.p[0]}" cy="${q.p[1]}" r="5.5" fill="none" stroke="${INK}" stroke-width="1.3"/><circle cx="${q.p[0]}" cy="${q.p[1]}" r="1.6" fill="${INK}"/><circle cx="${q.p[0]}" cy="${q.p[1]}" r="5.5" fill="none" stroke="${q.c}" stroke-width="2"><animate attributeName="r" values="5.5;11;5.5" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0;.9" dur="2.6s" repeatCount="indefinite"/></circle>`});
  return`<svg class="pgsv" viewBox="0 0 400 400" role="img" aria-label="${esc((p.n||'')+': botanical drawing with identification pins')}">${s}${lab}</svg>`}
 /* small accurate leaf for a type row */
 function typeLeaf(id,i){const dd=DATA[id]||{},o=Object.assign({},dd.d||{}),v=((window.VARS||{})[id]||[])[i],x=(dd.tyx||[])[i];let sh=o.sh||'ovcord',col=o.col,pat=o.pat,pc=o.pc,extra={};
@@ -94,18 +95,26 @@ function layerPic(air){let s='';if(air){s=`<path d="M50 96V8" stroke="${INK}" st
  else{s=`<path d="M8 68H40L36 94H12Z M60 68H92L88 94H64Z" fill="#D9A27A" stroke="${INK}" stroke-width="1"/><path d="M24 68C24 40 50 30 76 62" stroke="${INK}" stroke-width="3.6" fill="none"/><path d="M24 68C24 40 50 30 76 62" stroke="#7FA85A" stroke-width="2.4" fill="none"/><path d="M72 58l8 8M80 58l-8 8" stroke="#E0574F" stroke-width="1.6"/><path d="M76 66l-3 12M76 66l2 12" stroke="#E8DCC4" stroke-width="1.6"/><path d="M36 38C30 26 20 26 16 32C22 38 30 40 36 38Z" fill="#5E9A4E" stroke="${INK}" stroke-width=".8"/>`}
  return`<svg viewBox="0 0 100 100" aria-hidden="true">${s}</svg>`}
 function routes(id){const L=PRT[id]||[];const G=(window.PG&&window.PG.G||{})[id];
- return`<div class="pgrt">${L.map(([k,t])=>{const r=RT[k];const pic=k=='layer'?layerPic(0):k=='air'?layerPic(1):prPic(r[1]);return`<div class="pgrc">${pic}<div><b>${r[0]}</b>${t?`<em>${esc(t)}</em>`:''}<p>${esc(r[2])}</p></div></div>`}).join('')}</div>${G&&G.routes?`<div class="pgtl">${G.routes.map(([n,st])=>{const mx=Math.max(10,...st.map(x=>x[0]));return`<div><span>${esc(n)}</span><i>${st.map(([w,l])=>`<u style="left:${w/mx*100}%"><s>${esc(l)}</s>${w}w</u>`).join('')}</i></div>`}).join('')}</div>`:''}`}
+ return`<div class="pgrt">${L.map(([k,t])=>{const r=RT[k];const pic=k=='layer'?layerPic(0):k=='air'?layerPic(1):prPic(r[1]);return`<div class="pgrc">${pic}<div><b>${r[0]}</b>${t?`<em>${esc(t)}</em>`:''}<p>${esc(r[2])}</p></div></div>`}).join('')}</div>${G&&G.routes?`<div class="pgtl">${G.routes.map(([n,st])=>{const mx=Math.max(10,...st.map(x=>x[0]));return`<div><span>${esc(n)}</span><i>${st.map(([w,l],j)=>`<u style="left:${w/mx*100}%"><s class="${j%2?'lo':''}">${esc(l)}</s>${w}w</u>`).join('')}</i></div>`}).join('')}</div>`:''}`}
 /* ---------- page ---------- */
 let cur=localStorage.getItem('pgCur')||'monstera',mode='draw',open=false;
-function thumb(id){const S=(window.SEEN||[]).filter(x=>x[0]==id);const m=S.find(x=>x[2]=='s0')||S[0];return m?`<img class="pgth" src="/plants/img/${m[1]}.webp" alt="" loading="lazy">`:`<span class="pgth">${typeLeaf(id,0)}</span>`}
+function thumb(id){const ph=bestPhoto(id);if(ph)return`<img class="pgth" src="${ph.u.replace('width=900','width=180')}" alt="" loading="lazy">`;return`<span class="pgth">${typeLeaf(id,0)}</span>`}
 function chipSq(id){const o=(DATA[id]||{}).d||{};const c=o.col||'#4E8F45',pc=o.pc||'';return`<i class="sq" style="background:${pc?`linear-gradient(135deg,${c} 55%,${pc} 55%)`:c}"></i>`}
 function chips(q){q=(q||'').toLowerCase().trim();return GROUPS.map(([n,c,ids])=>{const L=ids.filter(id=>{const p=byId(id);if(!p)return false;if(!q)return true;return(p.n+' '+p.s+' '+(p.aka||'')).toLowerCase().includes(q)});if(!L.length)return'';
- return`<div class="pgc"><div class="pgct"><span style="background:${c}">${n} <b>${L.length}</b></span><i></i></div><div class="pgcl">${L.map(id=>{const p=byId(id);return`<button class="pgch${id==cur?' on':''}${(p.grp||[]).includes('mine')?' me':''}" data-id="${id}">${thumb(id)}<span class="pgcn">${esc(p.n)}</span>${chipSq(id)}</button>`}).join('')}</div></div>`}).join('')||'<p class="pgno">No plant matches. Try a family name, like Philodendron.</p>'}
+ return`<div class="pgc"><div class="pgct"><span style="background:${c}">${n} <b>${L.length}</b></span><i></i></div><div class="pgcl">${L.map(id=>{const p=byId(id);return`<button class="pgch${id==cur?' on':''}${(p.grp||[]).includes('mine')?' me':''}" data-id="${id}">${thumb(id)}<span class="pgcn">${esc(p.n)}</span></button>`}).join('')}</div></div>`}).join('')||'<p class="pgno">No plant matches. Try a family name, like Philodendron.</p>'}
 function intro(){const p=byId(cur)||{},dd=DATA[cur]||{};return`<div class="pgin"><b class="pgnm">${esc(p.n)}</b><i>${esc(p.s)}</i><p>${esc(dd.h||'')}</p><button class="pgqlk" data-q="1">QUICK LOOK ↗</button></div>`}
-function photo(){const ph=PHP[cur],list=(window.PH||{})[cur]||[];const f=ph?ph.f:(list[0]||[])[0];if(!f)return`<div class="pgphn">No checked photo yet for this plant. The drawing shows the ID marks.</div>`;
- const u='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=900',cred=(list.find(x=>x[0]==f)||[])[3]||'Wikimedia Commons';const r=ph?ph.r:1.5;
- return`<div class="pgphw"><div class="pgphi" style="aspect-ratio:${r};${r<1?'height:100%;width:auto':'width:100%'}"><img src="${u}" alt="${esc((byId(cur)||{}).n)} photo" loading="lazy">${ph?ph.p.map(([x,y,t,l],i)=>`<span class="pgpp" style="left:${x}%;top:${y}%"><i style="background:${TAGC[i%6]}"></i><em class="${x>60?'r':''}" style="background:${TAGC[i%6]}">${esc(t)}</em></span>`).join(''):''}</div><small class="pgcr">Photo: ${esc(cred)}${ph?'':' · pins on the drawing'}</small></div>`}
-function stageHTML(){return`${intro()}${mode=='draw'?stage(cur):photo()}<div class="pgtg"><div class="pgsw"><button data-m="draw" class="${mode=='draw'?'on':''}">DRAWING</button><button data-m="photo" class="${mode=='photo'?'on':''}">PHOTO</button></div><button class="pgrnd" data-r="1">RANDOM ⟳</button></div><button class="pgtab" data-q="1">${chipSq(cur)}<span>QUICK<br>LOOK</span></button>`}
+const FPU=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+(w||900);
+function bestPhoto(id){const ph=PHP[id],list=(window.PH||{})[id]||[];if(ph)return{u:FPU(ph.f),r:ph.r,p:ph.p,cred:((list.find(x=>x[0]==ph.f)||[])[3])||'Wikimedia Commons'};
+ const g=list.find(x=>x[2]=='same')||list.find(x=>x[2]=='form')||list[0];if(g)return{u:FPU(g[0]),r:0,p:[],cred:g[3],cap:g[1]};
+ const S=(window.SEEN||[]).filter(x=>x[0]==id),m=S.find(x=>x[2]=='s0')||S[0];if(m)return{u:'/plants/img/'+m[1]+'.webp',r:0,p:[],cred:m[2]=='s0'?'Your photo':'Seller photo'};return null}
+function pinsHTML(ph,map){return(ph.p||[]).map(([x,y,t,l],i)=>{const [X,Y]=map(x,y);if(X<3||X>97||Y<3||Y>97)return'';return`<span class="pgpp" style="left:${f1(X)}%;top:${f1(Y)}%"><i></i><em class="${X>62?'r':''}" style="background:${TAGC[i%6]}">${esc(t)}</em></span>`}).join('')}
+function photo(){const ph=bestPhoto(cur);if(!ph)return`<div class="pgphn">No checked photo yet for this plant. The drawing shows the ID marks.</div>`;const r=ph.r||1.5;
+ const map=(x,y)=>r>=1?[x*r-(r-1)/2*100,y]:[x,y/r-(1/r-1)/2*100];
+ return`<div class="pgphw" data-z="1"><img class="pgcov" src="${ph.u}" alt="${esc((byId(cur)||{}).n)} photo" onload="this.parentNode.dataset.r=this.naturalWidth/this.naturalHeight">${ph.r?pinsHTML(ph,map):''}<span class="pgzh">⤢ TAP TO ZOOM</span><small class="pgcr">${esc(ph.cred)}</small></div>`}
+function zoom(){const ph=bestPhoto(cur);if(!ph)return;let z=document.getElementById('pgzoom');if(!z){z=document.createElement('div');z.id='pgzoom';document.body.appendChild(z)}
+ const r=ph.r||1;z.innerHTML=`<div class="pgzt"><b>${esc((byId(cur)||{}).n)}</b><button data-zz="-">−</button><button data-zz="+">+</button><button data-zz="x" aria-label="Close">×</button></div><div class="pgzs"><div class="pgzi" style="width:100%"><img src="${ph.u.replace('width=900','width=1600')}" alt="">${ph.r?pinsHTML(ph,(x,y)=>[x,y]):''}</div></div><small class="pgcr">${esc(ph.cred)}</small>`;
+ z.classList.add('on');let w=100;z.onclick=e=>{const b=e.target.closest('[data-zz]');if(!b)return;const v=b.dataset.zz;if(v=='x'){z.classList.remove('on');return}w=Math.max(100,Math.min(400,w+(v=='+'?60:-60)));z.querySelector('.pgzi').style.width=w+'%'}}
+function stageHTML(){return`${intro()}${mode=='draw'?stage(cur):photo()}<div class="pgtg"><div class="pgsw"><button data-m="draw" class="${mode=='draw'?'on':''}">DRAWING</button><button data-m="photo" class="${mode=='photo'?'on':''}">PHOTO</button></div><button class="pgrnd" data-r="1">⟳</button><button class="pgrnd pgqb" data-q="1">QUICK LOOK</button></div>`}
 function box(l,v){return`<div class="pgbx"><span>${l}</span><b>${esc(v)}</b></div>`}
 function drawer(){const p=byId(cur)||{},dd=DATA[cur]||{},c=(window.CN||{})[cur]||{},v=(window.VARS||{})[cur]||[];
  const cols=[...new Set([(dd.d||{}).col].concat(v.map(x=>x[2])).concat(v.map(x=>x[4])).filter(Boolean))];
@@ -127,10 +136,11 @@ ${(dd.rs||[]).length?`<div class="pgh"><span>WHAT RESEARCH SAYS</span><small>${d
 <a href="#p-${cur}" class="pgfull">FULL READ: CARE, WATER, SOIL, PESTS →</a></div>`}
 function render(){const g=document.getElementById('guide');if(!g)return;
  if(!g.dataset.pgm){g.innerHTML=`<div class="pgw"><div class="pgl1"><div class="pgst" id="pgst"></div></div><div class="pgl2"><label class="pgs"><svg viewBox="0 0 20 20" width="16" height="16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="${INK}" stroke-width="1.6"/><path d="M12 12l5 5" stroke="${INK}" stroke-width="1.6"/></svg><input id="pgq" type="search" placeholder="Search plants" autocomplete="off"></label><div id="pgcs"></div></div></div><aside class="pgdr" id="pgdr" aria-hidden="true"></aside><div class="pgsh" id="pgsh"></div>`;g.dataset.pgm=1;wire(g)}
- document.getElementById('pgst').innerHTML=stageHTML();document.getElementById('pgcs').innerHTML=chips(document.getElementById('pgq').value);document.getElementById('pgdr').innerHTML=drawer()}
+ const st=document.getElementById('pgst');st.className='pgst'+(mode=='photo'?' ph':'');st.innerHTML=stageHTML();document.getElementById('pgcs').innerHTML=chips(document.getElementById('pgq').value);document.getElementById('pgdr').innerHTML=drawer()}
 function setOpen(v){open=v;const d=document.getElementById('pgdr'),s=document.getElementById('pgsh');d.classList.toggle('on',v);s.classList.toggle('on',v);d.setAttribute('aria-hidden',!v);if(v)d.scrollTop=0}
 function pick(id){cur=id;try{localStorage.setItem('pgCur',id)}catch(e){}render()}
-function wire(g){g.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c){pick(c.dataset.id);setOpen(true);return}
+function wire(g){g.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c){const inDr=!!c.closest('#pgdr');pick(c.dataset.id);if(inDr){document.getElementById('pgdr').scrollTop=0;return}const st=document.getElementById('pgst');const r=st.getBoundingClientRect();if(r.top<40||r.bottom>window.innerHeight)window.scrollTo({top:window.scrollY+r.top-58,behavior:'smooth'});return}
+ if(e.target.closest('[data-z]')){zoom();return}
  const m=e.target.closest('[data-m]');if(m){mode=m.dataset.m;render();return}
  if(e.target.closest('[data-r]')){const ids=Object.keys(DATA).filter(i=>i!=cur&&byId(i));pick(ids[Math.floor(Math.random()*ids.length)]);return}
  if(e.target.closest('[data-q]')){setOpen(true);return}
@@ -140,5 +150,5 @@ function wire(g){g.addEventListener('click',e=>{const c=e.target.closest('[data-
  g.addEventListener('input',e=>{if(e.target.id=='pgq')document.getElementById('pgcs').innerHTML=chips(e.target.value)});
  document.addEventListener('keydown',e=>{if(e.key=='Escape'&&open)setOpen(false)})}
 window.mountPG=function(){if(!DATA[cur]||!byId(cur))cur='monstera';render()};
-window.PGX={stage,typeLeaf,DATA};
+window.PGX={stage,typeLeaf,DATA,bestPhoto,thumb,go:id=>{cur=id;try{localStorage.setItem('pgCur',id)}catch(e){}if(document.getElementById('pgst'))render()}};
 })();
