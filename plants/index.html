@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Plants v11 (2 Dec 2026, built on v10, kept): new Guide tab first, in the Bare Signals Guide skeleton: square drawing stage with ID pins (drawing or Commons photo with pins for Monstera, adansonii, pothos, heartleaf), plant chips grouped by genus right under it, search, Quick look drawer (headline, quick read in signal style, Light/Water/Grows/Size boxes, propagate in 3 pictures, how to tell it, types with rank, often confused with, what research says, Full read link to the card). New botanical leaf engine (pgdraw.js): real outlines per species (pinnatifid Monstera with oblong perforations, sheath and geniculum; enclosed-hole adansonii; ovate-cordate pothos with grooved petiole; deep-cordate philodendron with drip tip and cataphyll; sagittate scalloped Alocasia; Syngonium arrows and fingers; reniform crenate Centella; obtriangular Oxalis). Card Varieties renamed Types with rank tags and the new drawings. Botanical is the default style. Picking a plant opens its Quick look; chips carry your photo; Routes to a new plant as quick cards (water, moss, soil, layering, air layer, division, corms, runners, cane) with week timelines where sources give them. Fix: pothos has no cataphyll (Cutting book label 3 now the grooved petiole; Monstera = leaf sheath). -->
 <!-- Plants v10 (2 Dec 2026, built on plant/v9, kept): moved to /plants (old /plant redirects). Learn rebuilt picture-first: drawing kit in three styles (A Botanical, B Soft, C Realistic) with moving leaves, roots and water; Plant guide (pick a plant, Cutting/Young/Grown, numbered anatomy, lettered cut options, routes timeline, size; Pothos and Monstera full, the rest show their family); all 37 questions as collapsible cards with a drawing first, a one-line answer, research with source, and per-family rules; "Show me" picker redraws answers for one plant; Plant families section (7 groups); older long sections folded under More to explore. -->
 <!-- Plants v9 (2 Dec 2026, built on v8, kept): Learn adds Why so many colours (pigments, 3-layer drawing, five routes from found mutation to genetic engineering, stable vs unstable list, man-made tricks: Pink Congo, dyed orchids, painted cacti), Every pothos side by side (18 drawn leaves across true pothos, pinnatum and satin), Hoya: the wax flowers (Indonesian diversity, spur rule, Bali care, 12 kinds drawn). Every plant card gets a Colour line. Syngonium and the large elephant ear marked as from her garden. -->
 <!-- Plants v8 (2 Dec 2026, built on v7, kept): Your questions section at the top of Learn: 37 questions from the ChatGPT handover and this chat (cutting and rooting first, living in water, roots, hormones and products, cleaning, care), 3-step cutting drawing, attached-vine experiment table. New cards: your Syngonium, Milk Confetti, Cercestis mirabilis, Anthurium Dorayaki. Incoming filter chip; the 10-plant Seller 1 order (999rb) on Mine with an arrival checklist; Seller 5 Bali price list (anonymised, no bank details). Mine: 2 Dec photo strip, Syngonium on the species map. Lab: micans rooting case, elephant ears 2 Dec. Scripts cache-busted. -->
@@ -19,6 +20,43 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
 <style id="bsn-res">:root{--bs-w:1240px;--bs-pad:24px}@media (max-width:999.98px){:root{--bs-pad:16px}}body:not(:has(>.bsn-sp))::before{content:"";display:block;height:49px}@media (min-width:1000px){body:not(:has(>.bsn-sp))::before{height:51px}}
+
+/* v11 plant guide (Bare Signals Guide skeleton) */
+.pgw{display:grid;gap:12px}.pgst{position:relative;width:100%;aspect-ratio:1;background:#FFFFF0;border:1px solid var(--rule,#E3E0BF);overflow:hidden}
+.pgsv{display:block;width:100%;height:100%}
+.pgin{position:absolute;left:10px;top:9px;width:52%;z-index:2;font-size:12px;line-height:1.35;color:var(--ink)}.pgin .pgnm{display:block;font:700 17px/1.15 "Bricolage Grotesque",sans-serif}.pgin i{display:block;font-size:11px;color:var(--soft)}.pgin p{margin:4px 0 4px;font-size:11.5px}
+.pgqlk,.pglink{font:600 9.5px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:#E0574F;background:none;border:0;padding:2px 0;text-decoration:underline;cursor:pointer}
+.pgtg{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;align-items:center;z-index:3}.pgsw{display:flex;border:1.5px solid #E0574F}.pgsw button,.pgrnd{font:600 9px/1 "JetBrains Mono",monospace;letter-spacing:.06em;padding:7px 7px;border:0;background:#FFFFE2;color:#E0574F;cursor:pointer}.pgsw button.on{background:#E0574F;color:#fff}.pgrnd{border:1.5px solid #E0574F}
+.pgtab{position:absolute;right:0;top:46%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 5px;border:1.5px solid #E0574F;border-right:0;background:#FFFFE2;color:#E0574F;font:600 8.5px/1.25 "JetBrains Mono",monospace;letter-spacing:.06em;cursor:pointer}
+.sq{display:inline-block;width:11px;height:11px;border:1px solid var(--ink);flex:none;font-style:normal}
+.pgs{display:flex;align-items:center;gap:8px;border:1.5px solid var(--ink);padding:8px 10px;background:#FFFFF4}.pgs input{border:0;background:none;font:16px/1.2 "Hanken Grotesk",sans-serif;color:var(--ink);width:100%;outline:none}
+.pgc{margin:10px 0 4px}.pgct{display:flex;align-items:center;gap:8px;margin-bottom:6px}.pgct span{font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.08em;padding:5px 7px;color:var(--ink)}.pgct b{font-weight:400;margin-left:4px}.pgct i{flex:1;height:3px;background:var(--rule)}
+.pgcl{display:flex;flex-wrap:wrap;gap:5px}.pgch{display:flex;align-items:center;gap:6px;font:500 13.5px/1.1 "Hanken Grotesk",sans-serif;color:var(--ink);background:#FFFFF4;border:1px solid var(--rule);padding:6px 8px;cursor:pointer}.pgch.me{border-color:#8BB872}.pgch.on{border:2px solid var(--ink);padding:5px 7px}
+.pgno{font-size:13px;color:var(--soft)}
+.pgch{padding:3px 8px 3px 3px}.pgch.on{padding:2px 7px 2px 2px}.pgth{width:34px;height:34px;object-fit:cover;display:block;flex:none;background:#FFFFF4;border:1px solid var(--rule)}span.pgth svg{width:100%;height:100%;display:block}.pgch .sq{width:9px;height:9px}
+.pgrt{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pgrc{border:1px solid var(--rule);background:#FFFFF4;display:flex;flex-direction:column}.pgrc svg{width:100%;height:74px;display:block;border-bottom:1px solid var(--rule)}.pgrc div{padding:5px 6px 7px}.pgrc b{display:block;font-size:13.5px}.pgrc em{display:inline-block;font:600 8.5px/1 "JetBrains Mono",monospace;font-style:normal;letter-spacing:.04em;color:#C94A3A;border:1px solid #E0574F;padding:2px 4px;margin:3px 0 2px}.pgrc p{margin:2px 0 0;font-size:12px;line-height:1.3}
+.pgtl{margin:8px 0 2px;border:1px solid var(--rule);padding:6px 8px 4px;background:#FFFFF4}.pgtl>div{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:6px;height:30px}.pgtl span{font-size:11.5px;font-weight:600}.pgtl i{position:relative;height:2px;background:var(--ink);margin-right:30px}.pgtl u{position:absolute;top:-4px;text-decoration:none;font:600 8px/1 "JetBrains Mono",monospace;transform:translateX(-50%);padding-top:12px;color:var(--ink)}.pgtl u::before{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#E0574F;border:1px solid var(--ink)}.pgtl s{text-decoration:none;position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:400;font-size:8px}
+.pgphw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#FFFFF0;padding:86px 6px 40px}.pgphi{position:relative;max-width:100%;max-height:100%}.pgphi img{width:100%;height:100%;object-fit:cover;display:block}
+.pgpp{position:absolute;transform:translate(-50%,-50%)}.pgpp i{display:block;width:10px;height:10px;border:1.5px solid var(--ink);border-radius:50%;box-shadow:0 0 0 2px #fff}.pgpp em{position:absolute;left:9px;top:-15px;white-space:nowrap;font:600 8px/1 "JetBrains Mono",monospace;font-style:normal;letter-spacing:.04em;padding:3px 4px;border:1px solid var(--ink);color:var(--ink)}.pgpp em.r{left:auto;right:9px}
+.pgcr{font-size:9.5px;color:var(--soft);margin-top:3px}.pgphn{position:absolute;inset:90px 20px 40px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--soft)}
+.pgsh{position:fixed;inset:0;background:rgba(62,74,128,.18);z-index:3990;opacity:0;pointer-events:none;transition:opacity .25s}.pgsh.on{opacity:1;pointer-events:auto}
+.pgdr{position:fixed;top:0;right:0;bottom:0;width:min(84vw,440px);background:#FFFFE2;border-left:1.5px solid var(--ink);z-index:4000;overflow-y:auto;transform:translateX(102%);transition:transform .3s ease;-webkit-overflow-scrolling:touch}.pgdr.on{transform:none}
+.pgdh{position:sticky;top:0;background:#FFFFE2;display:flex;align-items:center;gap:8px;padding:12px 12px 10px;border-bottom:1px solid var(--ink);z-index:1}.pgdh b{font:700 19px/1.1 "Bricolage Grotesque",sans-serif;flex:1}.pgdh .sq{width:14px;height:14px}.pgx{width:34px;height:34px;border:1.5px solid var(--ink);background:none;font-size:22px;line-height:1;color:var(--ink);cursor:pointer}
+.pgdb{padding:8px 12px 30px}.pgrow{display:flex;justify-content:space-between;font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--soft);padding:4px 0 8px;border-bottom:1px solid var(--rule)}.pgfr{color:var(--ink);font-weight:600}
+.pgdb h3{font:700 17px/1.25 "Bricolage Grotesque",sans-serif;margin:10px 0 6px}.pgbar{display:flex;height:7px;border:1px solid var(--ink);margin-bottom:8px}.pgbar i{flex:1}
+.pgq{font-size:15px;line-height:1.45;margin:0 0 10px}
+.pgbxs{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid #E0574F}.pgbx{padding:6px 5px;border-right:1px solid #F2B9AD}.pgbx:last-child{border:0}.pgbx span{display:block;font:500 7.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--soft);margin-bottom:3px}.pgbx b{font-size:12px;line-height:1.2;color:#C94A3A;font-weight:600;display:block}
+.pgfine{font-size:11.5px;color:var(--soft);margin:5px 0 12px}
+.pgh{display:flex;justify-content:space-between;align-items:baseline;font:600 9.5px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--soft);margin:14px 0 6px}.pgh small{font-size:9.5px}
+.pgpr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pgpr figure{margin:0;border:1px solid var(--rule);background:#FFFFF4}.pgpr svg{display:block;width:100%;aspect-ratio:1}.pgpr figcaption{font-size:11px;line-height:1.25;padding:4px 5px 6px}.pgpr b{font:600 10px/1 "JetBrains Mono",monospace;color:#E0574F}
+.pgnote{font-size:12.5px;margin:6px 0 4px;color:#4A5280}.pglink{margin:4px 0}
+.pgid p{margin:0 0 7px;font-size:13.5px;line-height:1.35}.pgid span,.pgrs span{display:inline-block;font:600 8.5px/1 "JetBrains Mono",monospace;letter-spacing:.06em;padding:3px 5px;border:1px solid var(--ink);margin-right:6px;vertical-align:1px}
+.pgty>div{display:flex;gap:8px;align-items:center;border-bottom:1px dashed var(--rule);padding:5px 0}.pgty>div.me p b::after{content:""}.pgty svg{width:58px;height:58px;flex:none;background:#FFFFF4;border:1px solid var(--rule)}.pgty p{margin:0;font-size:13px;line-height:1.35}.pgty b{display:block;font-size:14px}.pgty em{display:inline-block;font:600 8px/1 "JetBrains Mono",monospace;font-style:normal;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);padding:2px 4px;margin:2px 6px 2px 0;background:#F1EFD2}.pgty u{text-decoration:none;font:600 8px/1 "JetBrains Mono",monospace;background:#CFE8B8;padding:2px 4px;border:1px solid var(--ink)}
+.pglk{display:grid;gap:5px}.pgl{display:flex;gap:8px;align-items:flex-start;text-align:left;border:1px solid var(--rule);background:#FFFFF4;padding:7px 8px;font:13px/1.35 "Hanken Grotesk",sans-serif;color:var(--ink);width:100%}button.pgl{cursor:pointer;border-color:var(--ink)}.pgl .sq{margin-top:3px}.pgl b{display:block;font-size:13.5px}
+.pgrs p{font-size:13px;line-height:1.4;margin:0 0 8px;border-bottom:1px dashed var(--rule);padding-bottom:6px}.pgrs small{display:block;color:var(--soft);font-size:11px;margin-top:2px}.pgrs a{color:var(--ink)}
+.pgfull{display:block;margin-top:14px;padding:11px;border:1.5px solid #E0574F;color:#E0574F;font:600 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-align:center;text-decoration:none}
+@media(min-width:900px){.pgw{grid-template-columns:minmax(0,560px) 1fr;align-items:start;gap:22px}.pgl1{position:sticky;top:64px}.pgin{font-size:13px}.pgin p{font-size:13px}.pgch{font-size:14px}}
+.var em.rk{display:inline-block;font:600 8px/1 "JetBrains Mono",monospace;font-style:normal;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);padding:2px 4px;margin:2px 4px 2px 0;background:#F1EFD2}
 /* v10 learn by picture */
 .l2h h2{margin:4px 0 2px}.l2h p{margin:0;color:var(--soft,#6B76A8);font-size:14px}.l2h .kick{font:600 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
 .pk{margin:10px 0}.pkr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.pkl{font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;width:100%;color:var(--soft,#6B76A8)}
@@ -330,9 +368,10 @@ pre.cp{white-space:pre-wrap;font:13px/1.6 "JetBrains Mono",monospace;background:
 </head>
 <body>
 <main class="wrap">
-<div class="head"><h1>Plants</h1><small>Notebook · version 10<br>2 Dec 2026</small></div>
-<nav class="tabs" id="tabs"><a href="#learn">Learn</a><a href="#mine">Mine</a><a href="#plants">Plants</a><a href="#tree">Tree</a><a href="#diary">Diary</a><a href="#care">Care</a><a href="#biology">Biology</a><a href="#ask">Questions</a></nav>
+<div class="head"><h1>Plants</h1><small>Notebook · version 11<br>2 Dec 2026</small></div>
+<nav class="tabs" id="tabs"><a href="#guide">Guide</a><a href="#learn">Learn</a><a href="#mine">Mine</a><a href="#plants">Plants</a><a href="#tree">Tree</a><a href="#diary">Diary</a><a href="#care">Care</a><a href="#biology">Biology</a><a href="#ask">Questions</a></nav>
 
+<section id="guide"></section>
 <section id="learn"></section>
 <section id="mine"></section>
 <section id="plants">
@@ -443,15 +482,18 @@ pre.cp{white-space:pre-wrap;font:13px/1.6 "JetBrains Mono",monospace;background:
 <div class="sheet" id="sheet" aria-hidden="true"><div class="sbar"><button id="back" aria-label="Back to plants">← Back</button><b id="stitle"></b></div><div class="sin" id="sin"></div></div>
 
 <script src="/nav.js" defer></script>
-<script src="/plants/data.js?v=10"></script>
-<script src="more.js?v=10"></script>
-<script src="v2.js?v=10"></script>
+<script src="/plants/data.js?v=11"></script>
+<script src="more.js?v=11"></script>
+<script src="v2.js?v=11"></script>
 <script src="deep4.js"></script>
 <script src="deep.js"></script>
-<script src="learn.js?v=10"></script>
-<script src="draw.js?v=10"></script>
-<script src="guide.js?v=10"></script>
-<script src="learn2.js?v=10b"></script>
+<script src="learn.js?v=11"></script>
+<script src="draw.js?v=11"></script>
+<script src="guide.js?v=11"></script>
+<script src="learn2.js?v=11"></script>
+<script src="pgdraw.js?v=11"></script>
+<script src="pgdata.js?v=11"></script>
+<script src="pg.js?v=11"></script>
 <script>
 {
 /* light */
@@ -584,10 +626,10 @@ document.getElementById('dlist').addEventListener('click',e=>{const t=e.target.c
 document.getElementById('gear').innerHTML=GEAR.map(g=>`<div class="var"><img src="/plants/img/${g[0]}.webp" alt="" style="width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--rule);display:block;margin-bottom:6px"><b>${esc(g[1])}</b><span class="mono" style="font-size:12px">${esc(g[4])} · ${esc(SEL[g[2]][0])} · ${esc(g[3])}</span><br>${esc(g[5])}</div>`).join('');
 
 /* ---------- tabs ---------- */
-const tabs=['learn','mine','plants','tree','diary','care','biology','ask'];window.mountLearn&&window.mountLearn();let treeBuilt='';
+const tabs=['guide','learn','mine','plants','tree','diary','care','biology','ask'];window.mountLearn&&window.mountLearn();window.mountPG&&window.mountPG();let treeBuilt='';
 const route=()=>{const h=location.hash.slice(1);
 if(h.startsWith('p-')){open(h.slice(2));return}
-close();let t=tabs.includes(h)?h:'learn';if(h.startsWith('c-'))t='care';if(h.startsWith('tree'))t='tree';
+close();let t=tabs.includes(h)?h:'guide';if(h.startsWith('c-'))t='care';if(h.startsWith('tree'))t='tree';
 document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id==t));
 document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+t));
 if(h.startsWith('c-')){const el=document.getElementById(h);el&&setTimeout(()=>el.scrollIntoView(),30)}

@@ -6,8 +6,8 @@ const STY={
 A:{nm:'Botanical',ink:'#3B3A2E',lw:.9,paper:'#FBF7EA',out:1,hatch:1,wash:1},
 B:{nm:'Soft',ink:'#3E4A80',lw:1.7,paper:'#FFFDF0',out:1,hl:1,grad:1},
 C:{nm:'Realistic',ink:'none',lw:0,paper:'#F6F7F1',out:0,real:1,grad:1}};
-let S='B';try{S=localStorage.getItem('plantStyle')||'B'}catch(e){}
-if(!STY[S])S='B';
+let S='A';try{S=localStorage.getItem('plantStyle')||'A'}catch(e){}
+if(!STY[S])S='A';
 let U=0;const uid=p=>(p||'k')+(++U);
 const R=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
 const f1=n=>Math.round(n*10)/10;

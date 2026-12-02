@@ -8,6 +8,8 @@ const PARTS={
 node:['Node','The bump where a leaf joins the stem. Holds the sleeping buds: every new root and shoot starts here. No node, no new plant.'],
 aerial:['Aerial root','A root that grows in the air from a node. It grips bark (or your pole) and drinks humidity. Put it under water or soil and it becomes a normal root fast.'],
 cata:['Cataphyll','The papery sheath wrapped around a new leaf. It protects the spear, then dries brown and falls off. Normal, not disease.'],
+grv:['New leaf, no cataphyll','Pothos has no cataphyll. Each new leaf pushes out of the grooved stalk (petiole) of the leaf before it. A brown papery sheath means you are looking at a philodendron.'],
+shth:['Leaf sheath','The winged base of the leaf stalk wraps the next leaf like a sleeve, then dries and falls off. Monstera has this sheath, not a philodendron-style cataphyll.'],
 pet:['Petiole','The leaf stalk. It bends the leaf toward light. A petiole alone never grows a new plant.'],
 inter:['Internode','The bare stem between two nodes. Long internodes = reaching for light. It never makes roots.'],
 tip:['Growing tip','Where new leaves come from. Cut it off and a bud lower down wakes up: the plant branches.'],
@@ -44,8 +46,8 @@ function fig(){const g=G[cur],k=g.k,v=g.v,t=P.STY[P.S];let b='';
   ns.forEach(([x,y],i)=>{const left=i%2==0,last=i==ns.length-1;if(!last)b+=leaf({x,y,rot:left?-55:55,k,v,s:(g.big?.75:.6)*(0.8+i*.08),pet:g.big?60:30,seed:'g'+i,holes:g.holes&&i>0});
    b+=node(x,y,{nub:!g.big,nubDir:left?1:-1});if(g.big)b+=`<path d="M${x} ${y+3}C${x+(left?14:-14)} ${y+30} ${x+(left?8:-8)} ${y+60} ${x+(left?18:-18)} ${y+90}" stroke="${t.out?t.ink:'#5C4524'}" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M${x} ${y+3}C${x+(left?14:-14)} ${y+30} ${x+(left?8:-8)} ${y+60} ${x+(left?18:-18)} ${y+90}" stroke="#B5946A" stroke-width="3" fill="none" stroke-linecap="round"/>`});
   /* cataphyll + spear at the top */
-  b+=`<path d="M180 70C176 52 180 36 186 26C190 40 188 56 184 70Z" fill="#9BCB70" stroke="${t.out?t.ink:'#5A8A3A'}" stroke-width="${t.out?t.lw:.8}"/><path d="M182 72C172 60 174 44 178 36" stroke="#C8A86A" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-  b+=HS(204,180,1,'node','p');b+=HS(160,246,2,'aerial','p');b+=HS(206,46,3,'cata','p');b+=HS(150,160,4,'pet','p');b+=HS(202,250,5,'inter','p');b+=HS(166,30,6,'tip','p');b+=HS(92,120,7,'leaf','p');
+  b+=`<path d="M180 70C176 52 180 36 186 26C190 40 188 56 184 70Z" fill="#9BCB70" stroke="${t.out?t.ink:'#5A8A3A'}" stroke-width="${t.out?t.lw:.8}"/>${g.s=='Epipremnum aureum'?`<path d="M182 72C176 62 176 50 178 42" stroke="#7FB45A" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="2 2"/>`:`<path d="M182 72C172 60 174 44 178 36" stroke="#C8A86A" stroke-width="4" fill="none" stroke-linecap="round"/>`}`;
+  b+=HS(204,180,1,'node','p');b+=HS(160,246,2,'aerial','p');b+=HS(206,46,3,g.s=='Epipremnum aureum'?'grv':/Monstera/.test(g.s)?'shth':'cata','p');b+=HS(150,160,4,'pet','p');b+=HS(202,250,5,'inter','p');b+=HS(166,30,6,'tip','p');b+=HS(92,120,7,'leaf','p');
   /* cut options */
   const C=g.cuts.map(c=>c[0]);const cp={A:[214,116],B:[214,206],C:[146,296],D:[214,330]};C.forEach(c=>{const [x,y]=cp[c];b+=`<path d="M${x-26} ${y}h18" stroke="#E0574F" stroke-width="1.6" stroke-dasharray="3 2"/>`;b+=HS(x,y,c,c,'c')});
   b+=lbl(180,408,'tap a number or a letter',{a:'middle',size:8})}
