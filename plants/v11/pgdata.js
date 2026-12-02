@@ -247,8 +247,8 @@ oxalis:{h:'Purple shamrock: leaves that sleep',
 };
 /* photo pins (positions read off the Commons photos on 2 Dec 2026), % of the image */
 window.PGPH={
-monstera:{f:'Window Plant (Monstera deliciosa) 1.jpg',r:960/540,p:[[19,37,'SPLITS','From the edge'],[38,30,'HOLES','Row beside the midrib'],[58,37,'NEW LEAF','Paler, just opened'],[64,55,'LONG STALKS','Leaf stalk as long as the leaf']]},
-adansonii:{f:'Monstera adansonii.jpg',r:960/1280,p:[[45,63,'CLOSED HOLES','Windows, not splits'],[82,51,'HOLE ROW','One row each side'],[56,81,'WHOLE EDGE','No splits'],[32,42,'NEW LEAF','Rolled spear']]},
+monstera:{f:'Window Plant (Monstera deliciosa) 1.jpg',r:960/540,p:[[28,43,'SPLITS','From the edge'],[40,23,'HOLES','Row beside the midrib'],[60,42,'NEW LEAF','Paler, just opened'],[62.5,60,'LONG STALKS','Leaf stalk as long as the leaf']]},
+adansonii:{f:'Monstera adansonii.jpg',r:960/1280,p:[[44,71,'CLOSED HOLES','Windows, not splits'],[82,51,'HOLE ROW','One row each side'],[56,81,'WHOLE EDGE','No splits'],[32,46,'NEW LEAF','Rolled spear']]},
 pothos:{f:'Money plant (Epipremnum aureum).jpg',r:960/540,p:[[15,65,'GOLD STREAKS','Every leaf different'],[75,31,'HEART BASE','Shallow, lopsided'],[30,28,'VINE','Trailing stems']]},
 heartleaf:{f:'Philodendron hederaceum kz02.jpg',r:960/1280,p:[[46,68,'DRIP TIP','Long point'],[44,60,'DEEP HEART','Notch at the base'],[52,71,'THIN STEMS','Hanging vines']]}
 };
