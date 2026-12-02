@@ -44,7 +44,7 @@ function stage(id){const p=byId(id)||{},dd=DATA[id]||{},o=Object.assign({},dd.d|
  if(k0=='cane'){s+=`<path d="M225 392V236" stroke="${INK}" stroke-width="13"/><path d="M225 392V236" stroke="#A08A6A" stroke-width="11"/>`;for(let y=246;y<388;y+=9)s+=`<path d="M219 ${y}q6 3 12 0" stroke="${INK}" stroke-width=".8" fill="none"/>`;A.stem=[231,320];
   for(let i=-4;i<=4;i++){const b=D.blade(bl({X:225,Y:238,k:i%2?.95:1.08,rot:i*19,seed:id+i}));s+=b.s;if(i==1){A.leaf=b.a.midrib;A.var=b.a.margin}}}
  if(k0=='tri'){s+=D.petiole({x1:225,y1:392,x2:225,y2:182,c:'#7A3A6A',w:3.2,bend:-10}).s;[-120,0,120].forEach((r,i)=>{const b=D.blade(bl({X:225,Y:182,k:2.7,rot:r,seed:id+i}));s+=b.s;if(i==1){A.leaf=b.a.leaf}});s+=`<circle cx="225" cy="182" r="4" fill="#B8889E" stroke="${INK}" stroke-width=".8"/>`;A.spur=[225,184];A.stem=[223,320]}
- s=`<g transform="translate(-25 14)">${s}</g>`;for(const k in A){A[k]=[A[k][0]-25,A[k][1]+14]}
+ s=`<g transform="translate(-25 -4)">${s}</g>`;for(const k in A){A[k]=[A[k][0]-25,A[k][1]-4]}
  /* inset */
  if(dd.inset)s+=inset(dd.inset,352,54,38,o);
  /* pins + labels */
@@ -98,12 +98,12 @@ function routes(id){const L=PRT[id]||[];const G=(window.PG&&window.PG.G||{})[id]
  return`<div class="pgrt">${L.map(([k,t])=>{const r=RT[k];const pic=k=='layer'?layerPic(0):k=='air'?layerPic(1):prPic(r[1]);return`<div class="pgrc">${pic}<div><b>${r[0]}</b>${t?`<em>${esc(t)}</em>`:''}<p>${esc(r[2])}</p></div></div>`}).join('')}</div>${G&&G.routes?`<div class="pgtl">${G.routes.map(([n,st])=>{const mx=Math.max(10,...st.map(x=>x[0]));return`<div><span>${esc(n)}</span><i>${st.map(([w,l],j)=>`<u style="left:${w/mx*100}%"><s class="${j%2?'lo':''}">${esc(l)}</s>${w}w</u>`).join('')}</i></div>`}).join('')}</div>`:''}`}
 /* ---------- page ---------- */
 let cur=localStorage.getItem('pgCur')||'monstera',mode='draw',open=false;
-function thumb(id){const ph=bestPhoto(id);if(ph)return`<img class="pgth" src="${ph.u.replace('width=900','width=180')}" alt="" loading="lazy">`;return`<span class="pgth">${typeLeaf(id,0)}</span>`}
+function thumb(id){const ph=bestPhoto(id);if(ph)return`<img class="pgth" src="${ph.u.replace('width=960','width=250')}" alt="" loading="lazy">`;return`<span class="pgth">${typeLeaf(id,0)}</span>`}
 function chipSq(id){const o=(DATA[id]||{}).d||{};const c=o.col||'#4E8F45',pc=o.pc||'';return`<i class="sq" style="background:${pc?`linear-gradient(135deg,${c} 55%,${pc} 55%)`:c}"></i>`}
 function chips(q){q=(q||'').toLowerCase().trim();return GROUPS.map(([n,c,ids])=>{const L=ids.filter(id=>{const p=byId(id);if(!p)return false;if(!q)return true;return(p.n+' '+p.s+' '+(p.aka||'')).toLowerCase().includes(q)});if(!L.length)return'';
  return`<div class="pgc"><div class="pgct"><span style="background:${c}">${n} <b>${L.length}</b></span><i></i></div><div class="pgcl">${L.map(id=>{const p=byId(id);return`<button class="pgch${id==cur?' on':''}${(p.grp||[]).includes('mine')?' me':''}" data-id="${id}">${thumb(id)}<span class="pgcn">${esc(p.n)}</span></button>`}).join('')}</div></div>`}).join('')||'<p class="pgno">No plant matches. Try a family name, like Philodendron.</p>'}
 function intro(){const p=byId(cur)||{},dd=DATA[cur]||{};return`<div class="pgin"><b class="pgnm">${esc(p.n)}</b><i>${esc(p.s)}</i><p>${esc(dd.h||'')}</p><button class="pgqlk" data-q="1">QUICK LOOK ↗</button></div>`}
-const FPU=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+(w||900);
+const FPU=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+(w||960);
 function bestPhoto(id){const ph=PHP[id],list=(window.PH||{})[id]||[];if(ph)return{u:FPU(ph.f),r:ph.r,p:ph.p,cred:((list.find(x=>x[0]==ph.f)||[])[3])||'Wikimedia Commons'};
  const g=list.find(x=>x[2]=='same')||list.find(x=>x[2]=='form')||list[0];if(g)return{u:FPU(g[0]),r:0,p:[],cred:g[3],cap:g[1]};
  const S=(window.SEEN||[]).filter(x=>x[0]==id),m=S.find(x=>x[2]=='s0')||S[0];if(m)return{u:'/plants/img/'+m[1]+'.webp',r:0,p:[],cred:m[2]=='s0'?'Your photo':'Seller photo'};return null}
@@ -112,7 +112,7 @@ function photo(){const ph=bestPhoto(cur);if(!ph)return`<div class="pgphn">No che
  const map=(x,y)=>r>=1?[x*r-(r-1)/2*100,y]:[x,y/r-(1/r-1)/2*100];
  return`<div class="pgphw" data-z="1"><img class="pgcov" src="${ph.u}" alt="${esc((byId(cur)||{}).n)} photo" onload="this.parentNode.dataset.r=this.naturalWidth/this.naturalHeight">${ph.r?pinsHTML(ph,map):''}<span class="pgzh">⤢ TAP TO ZOOM</span><small class="pgcr">${esc(ph.cred)}</small></div>`}
 function zoom(){const ph=bestPhoto(cur);if(!ph)return;let z=document.getElementById('pgzoom');if(!z){z=document.createElement('div');z.id='pgzoom';document.body.appendChild(z)}
- const r=ph.r||1;z.innerHTML=`<div class="pgzt"><b>${esc((byId(cur)||{}).n)}</b><button data-zz="-">−</button><button data-zz="+">+</button><button data-zz="x" aria-label="Close">×</button></div><div class="pgzs"><div class="pgzi" style="width:100%"><img src="${ph.u.replace('width=900','width=1600')}" alt="">${ph.r?pinsHTML(ph,(x,y)=>[x,y]):''}</div></div><small class="pgcr">${esc(ph.cred)}</small>`;
+ const r=ph.r||1;z.innerHTML=`<div class="pgzt"><b>${esc((byId(cur)||{}).n)}</b><button data-zz="-">−</button><button data-zz="+">+</button><button data-zz="x" aria-label="Close">×</button></div><div class="pgzs"><div class="pgzi" style="width:100%"><img src="${ph.u}" alt="">${ph.r?pinsHTML(ph,(x,y)=>[x,y]):''}</div></div><small class="pgcr">${esc(ph.cred)}</small>`;
  z.classList.add('on');let w=100;z.onclick=e=>{const b=e.target.closest('[data-zz]');if(!b)return;const v=b.dataset.zz;if(v=='x'){z.classList.remove('on');return}w=Math.max(100,Math.min(400,w+(v=='+'?60:-60)));z.querySelector('.pgzi').style.width=w+'%'}}
 function stageHTML(){return`${intro()}${mode=='draw'?stage(cur):photo()}<div class="pgtg"><div class="pgsw"><button data-m="draw" class="${mode=='draw'?'on':''}">DRAWING</button><button data-m="photo" class="${mode=='photo'?'on':''}">PHOTO</button></div><button class="pgrnd" data-r="1">⟳</button><button class="pgrnd pgqb" data-q="1">QUICK LOOK</button></div>`}
 function box(l,v){return`<div class="pgbx"><span>${l}</span><b>${esc(v)}</b></div>`}
