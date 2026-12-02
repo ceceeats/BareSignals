@@ -44,7 +44,7 @@ function stage(id){const p=byId(id)||{},dd=DATA[id]||{},o=Object.assign({},dd.d|
  if(k0=='cane'){s+=`<path d="M225 392V236" stroke="${INK}" stroke-width="13"/><path d="M225 392V236" stroke="#A08A6A" stroke-width="11"/>`;for(let y=246;y<388;y+=9)s+=`<path d="M219 ${y}q6 3 12 0" stroke="${INK}" stroke-width=".8" fill="none"/>`;A.stem=[231,320];
   for(let i=-4;i<=4;i++){const b=D.blade(bl({X:225,Y:238,k:i%2?.95:1.08,rot:i*19,seed:id+i}));s+=b.s;if(i==1){A.leaf=b.a.midrib;A.var=b.a.margin}}}
  if(k0=='tri'){s+=D.petiole({x1:225,y1:392,x2:225,y2:182,c:'#7A3A6A',w:3.2,bend:-10}).s;[-120,0,120].forEach((r,i)=>{const b=D.blade(bl({X:225,Y:182,k:2.7,rot:r,seed:id+i}));s+=b.s;if(i==1){A.leaf=b.a.leaf}});s+=`<circle cx="225" cy="182" r="4" fill="#B8889E" stroke="${INK}" stroke-width=".8"/>`;A.spur=[225,184];A.stem=[223,320]}
- s=`<g transform="translate(-25 -4)">${s}</g>`;for(const k in A){A[k]=[A[k][0]-25,A[k][1]-4]}
+ s=`<g transform="translate(-25 -12)">${s}</g>`;for(const k in A){A[k]=[A[k][0]-25,A[k][1]-12]}
  /* inset */
  if(dd.inset)s+=inset(dd.inset,352,54,38,o);
  /* pins + labels */
@@ -105,8 +105,8 @@ function chips(q){q=(q||'').toLowerCase().trim();return GROUPS.map(([n,c,ids])=>
 function intro(){const p=byId(cur)||{},dd=DATA[cur]||{};return`<div class="pgin"><b class="pgnm">${esc(p.n)}</b><i>${esc(p.s)}</i><p>${esc(dd.h||'')}</p><button class="pgqlk" data-q="1">QUICK LOOK ↗</button></div>`}
 const FPU=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+(w||960);
 function bestPhoto(id){const ph=PHP[id],list=(window.PH||{})[id]||[];if(ph)return{u:FPU(ph.f),r:ph.r,p:ph.p,cred:((list.find(x=>x[0]==ph.f)||[])[3])||'Wikimedia Commons'};
- const g=list.find(x=>x[2]=='same')||list.find(x=>x[2]=='form')||list[0];if(g)return{u:FPU(g[0]),r:0,p:[],cred:g[3],cap:g[1]};
- const S=(window.SEEN||[]).filter(x=>x[0]==id),m=S.find(x=>x[2]=='s0')||S[0];if(m)return{u:'/plants/img/'+m[1]+'.webp',r:0,p:[],cred:m[2]=='s0'?'Your photo':'Seller photo'};return null}
+ const g=list.find(x=>x[2]=='same')||list.find(x=>x[2]=='form');if(g)return{u:FPU(g[0]),r:0,p:[],cred:g[3],cap:g[1]};
+ const S=(window.SEEN||[]).filter(x=>x[0]==id),m=S.find(x=>x[2]=='s0')||S[0];if(m)return{u:'/plants/img/'+m[1]+'.webp',r:0,p:[],cred:m[2]=='s0'?'Your photo':'Seller photo'};if(list[0])return{u:FPU(list[0][0]),r:0,p:[],cred:list[0][3]};return null}
 function pinsHTML(ph,map){return(ph.p||[]).map(([x,y,t,l],i)=>{const [X,Y]=map(x,y);if(X<3||X>97||Y<3||Y>97)return'';return`<span class="pgpp" style="left:${f1(X)}%;top:${f1(Y)}%"><i></i><em class="${X>62?'r':''}" style="background:${TAGC[i%6]}">${esc(t)}</em></span>`}).join('')}
 function photo(){const ph=bestPhoto(cur);if(!ph)return`<div class="pgphn">No checked photo yet for this plant. The drawing shows the ID marks.</div>`;const r=ph.r||1.5;
  const map=(x,y)=>r>=1?[x*r-(r-1)/2*100,y]:[x,y/r-(1/r-1)/2*100];
