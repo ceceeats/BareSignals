@@ -214,7 +214,7 @@ function drawMult(){const n=Math.pow(rate,cyc),wk=cyc*5;let s=`<rect width="400"
   s+=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${INK}"/></marker></defs>`;
   s+=jar(256,120,110,150,(cx,top,bot)=>`<rect x="${cx-9}" y="${bot-10}" width="18" height="12" fill="#5E9A4E" stroke="${LINE}" transform="rotate(-8 ${cx} ${bot})"/>`);
   s+=`<text x="150" y="300" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" fill="${INK}">a 1 cm piece, washed in dilute bleach</text><text x="311" y="300" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" fill="${INK}">sealed on jelly</text>`}
- else{const show=Math.min(n,rate==3?81:125),cols=Math.ceil(Math.sqrt(show)),cell=Math.min(70,320/cols),gx=200-cols*cell/2,gy=60+(320-Math.ceil(show/cols)*cell)/2;
+ else{const show=Math.min(n,rate==3?81:100),cols=Math.ceil(Math.sqrt(show)),cell=Math.min(70,(n>show?290:320)/cols),gx=200-cols*cell/2,gy=46+((n>show?290:320)-Math.ceil(show/cols)*cell)/2;
   for(let i=0;i<show;i++){const cx=gx+(i%cols)*cell,cy=gy+Math.floor(i/cols)*cell;s+=`<g style="opacity:0;animation:pop .35s ${Math.min(i*.012,1.2)}s forwards">${jar(cx+cell*.14,cy+cell*.16,cell*.72,cell*.78,(x,t,b)=>tuft(x,b,cell/52,'m'+i),cell<20?'#F49ABA':null)}</g>`}
   if(n>show)s+=`<rect x="70" y="352" width="260" height="30" fill="#FFFFE2" stroke="${LINE}"/><text x="200" y="372" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="${INK}">showing ${show} of ${n.toLocaleString('en')}</text>`}
  $('mult').innerHTML=`<svg viewBox="0 0 400 400" role="img" aria-label="Culture jars multiplying: ${n} plantlets after ${cyc} cycles">${s}</svg>`;
