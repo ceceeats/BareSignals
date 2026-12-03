@@ -1,0 +1,273 @@
+<!doctype html>
+<!-- Plants Lab v1 (3 Dec 2026): tissue culture explained, phone first. Hero: one piece of leaf multiplying (interactive arithmetic);
+     the hormone dial (Skoog and Miller 1957); five stages with drawings; what is in the jelly (MS 1962); cutting vs seed vs tissue culture;
+     why plantlets die when deflasked (open stomata) and how to deflask; clone but not always (somaclonal variation, chimeras, Thai Constellation);
+     history timeline; words; sources. Confidence tags: verified, reported, arithmetic. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Lab · Plants · Bare Signals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--paper:#FFFFE2;--card:#FFFFF4;--ink:#3E4A80;--soft:#6B76A8;--rule:#E3E0BF;--red:#E0574F;--g:#EEF5E6;--gh:#4F7A2A;--l:#F3EEFC;--lh:#6A4FB0;--y:#F7F3C6;--sky:#E3F3F6;--skh:#2C6E7A;color-scheme:light}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";display:block;height:49px}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;margin:0;line-height:1.12;text-wrap:balance}h1{font-size:30px}h2{font-size:22px;margin:0 0 4px}h3{font-size:16px}
+p{margin:5px 0}a{color:#5271FF}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 60px}
+.mono{font-family:"JetBrains Mono",monospace}
+.head{display:flex;align-items:flex-end;justify-content:space-between;padding:14px 0 6px}
+.head small{font:500 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:right}
+.tabs{display:flex;border:1.5px solid var(--ink);background:var(--card);margin:8px 0 12px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:1 0 auto;text-align:center;text-decoration:none;color:var(--ink);font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:12px 10px;border-right:1.5px solid var(--ink)}
+.tabs a:last-child{border-right:0}.tabs a.on{background:var(--ink);color:var(--card)}
+.kick{font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--soft);margin:22px 0 6px;display:flex;gap:8px;align-items:center}.kick::after{content:"";flex:1;height:3px;background:var(--rule)}
+.lead{font-size:15px;color:#4A5280;margin:2px 0 10px}
+.card{border:1.5px solid var(--ink);background:var(--card);padding:12px}
+.stage{position:relative;border:1.5px solid var(--ink);background:#FFFFF0;aspect-ratio:1;overflow:hidden}
+.stage svg{display:block;width:100%;height:100%}
+.ctl{display:grid;gap:8px;margin-top:8px}
+.ctl label{display:flex;align-items:center;gap:10px;font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--soft)}
+.ctl input[type=range]{flex:1;accent-color:var(--red);height:28px}
+.seg{display:flex;border:1.5px solid var(--red)}.seg button{flex:1;border:0;background:var(--paper);color:var(--red);font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.06em;padding:9px 4px;cursor:pointer}.seg button.on{background:var(--red);color:#fff}
+.big{font:700 34px/1 "Bricolage Grotesque",sans-serif;color:var(--ink)}.big small{font:500 11px/1.3 "JetBrains Mono",monospace;color:var(--soft);display:block;margin-top:4px;letter-spacing:.04em}
+.tag{display:inline-block;font:600 8.5px/1 "JetBrains Mono",monospace;letter-spacing:.06em;padding:3px 5px;border:1px solid var(--ink);vertical-align:1px;margin-right:4px;text-transform:uppercase}
+.tv{background:#CFE8B8}.tr{background:#F7E7A8}.ta{background:#E3E0F6}
+.swipe{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.swipe::-webkit-scrollbar{display:none}
+.st{flex:none;width:78%;max-width:300px;scroll-snap-align:start;border:1.5px solid var(--ink);background:var(--card)}
+.st svg{display:block;width:100%;aspect-ratio:1.35;border-bottom:1px solid var(--rule);background:#FFFFF0}
+.st div{padding:8px 10px 10px}.st b{display:block;font:700 15px/1.2 "Bricolage Grotesque",sans-serif}.st em{font:600 9px/1 "JetBrains Mono",monospace;font-style:normal;color:var(--red);letter-spacing:.08em}
+.st p{font-size:13.5px;line-height:1.4}.st .w{font-size:12.5px;color:#9E1B32;border-top:1px dashed var(--rule);padding-top:5px;margin-top:6px}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);background:var(--card)}
+.cmp>div{padding:8px 7px;border-right:1px solid var(--rule)}.cmp>div:last-child{border-right:0}
+.cmp svg{width:100%;aspect-ratio:1;display:block}.cmp b{display:block;font:700 14px/1.15 "Bricolage Grotesque",sans-serif;margin:4px 0}
+.cmp dl{margin:0;font-size:12px;line-height:1.3}.cmp dt{font:600 8px/1 "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--soft);margin-top:7px}.cmp dd{margin:2px 0 0}
+.cmp .hi{background:#F4F9EC}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fig{border:1.5px solid var(--ink);background:#FFFFF0}.fig svg{display:block;width:100%}.fig p{font-size:12.5px;padding:0 8px 8px;margin:0}
+.steps{counter-reset:s;display:grid;gap:6px;margin-top:8px}.steps p{counter-increment:s;display:block;position:relative;padding:0 0 6px 32px;min-height:28px;margin:0;font-size:14px;line-height:1.4;border-bottom:1px dashed var(--rule)}
+.steps p::before{content:counter(s);position:absolute;left:0;top:0;width:22px;height:22px;border:1.5px solid var(--red);color:var(--red);font:600 11px/19px "JetBrains Mono",monospace;text-align:center}
+.steps.dots p::before{content:"";width:8px;height:8px;top:7px;left:6px;background:var(--red);border:0}.steps.dots p{padding-left:22px;min-height:0}
+.tl{border-left:3px solid var(--rule);margin-left:6px;padding-left:12px}.tl p{position:relative;font-size:14px;line-height:1.4;margin:0 0 10px}
+.tl p::before{content:"";position:absolute;left:-19px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--card);border:2px solid var(--ink)}
+.tl b{font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.04em;display:block;margin-bottom:2px;color:var(--red)}
+.words{display:flex;flex-wrap:wrap;gap:6px}.words details{border:1px solid var(--ink);background:var(--card);font-size:13.5px}
+.words summary{cursor:pointer;list-style:none;padding:6px 9px;font-weight:600}.words summary::-webkit-details-marker{display:none}.words details[open]{flex-basis:100%}.words details p{padding:0 9px 8px;margin:0}
+.wow{border:2px solid var(--red);background:#FFF6EE;padding:12px}.wow h3{color:var(--red)}
+.src{font-size:12.5px;line-height:1.45}.src li{margin:0 0 5px}
+.note{font-size:12px;color:var(--soft)}
+.pin{font:600 8.4px "JetBrains Mono",monospace;letter-spacing:.3px}
+@media(min-width:900px){.hero{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:22px;align-items:start}.st{width:300px}.cmp b{font-size:16px}.cmp dl{font-size:13.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="head"><h1>Lab</h1><small>Plants · tissue culture<br>v1 · 3 Dec 2026</small></div>
+<nav class="tabs"><a href="/plants/#guide">Guide</a><a href="/plants/#learn">Learn</a><a href="/plants/#mine">Mine</a><a class="on" href="/plants/lab/">Lab</a><a href="/plants/#care">Care</a><a href="/plants/#biology">Biology</a></nav>
+
+<div class="hero">
+<div>
+<div class="stage" id="mult"></div>
+<div class="ctl">
+<label>RATE <span class="seg" id="rate" style="flex:1"><button data-r="3" class="on">×3 / CYCLE</button><button data-r="5">×5 / CYCLE</button></span></label>
+<label>CYCLES <input type="range" id="cyc" min="0" max="9" value="0" aria-label="Number of multiplication cycles"></label>
+</div>
+</div>
+<div>
+<p class="kick" style="margin-top:12px">THE FASCINATING PART</p>
+<h2>One piece of leaf, a million plants</h2>
+<p class="lead">Almost every living cell in a plant still carries the instructions for the whole plant. Put a few of those cells in a sealed jar of sugar jelly, tell them with two hormones what to become, and they grow a new plant. Then each new shoot is cut up and does it again.</p>
+<div class="big" id="cnt">1<small>plantlet · week 0</small></div>
+<p class="note" style="margin-top:8px"><span class="tag ta">arithmetic</span>Slide the cycles. Shoots per cycle and weeks per cycle vary by plant and lab; ×3 or ×5 every 5 weeks is an illustration, not a lab's real number. For a sense of scale: one orchid shoot tip gave several hundred plants in an early lab report, and Florida growers say more than half of tropical foliage crops are now made this way.</p>
+</div>
+</div>
+
+<p class="kick">THE HORMONE DIAL</p>
+<h2>Two hormones decide root or shoot</h2>
+<p class="lead">Auxin says <b>roots</b>. Cytokinin says <b>shoots</b>. Equal amounts make neither: just a lump of blank cells called callus. Same piece of tissue, only the ratio changes.</p>
+<div class="hero">
+<div><div class="stage" id="dial"></div>
+<div class="ctl"><label>AUXIN <input type="range" id="hr" min="0" max="100" value="50" aria-label="Auxin to cytokinin ratio"> CYTOKININ</label></div></div>
+<div class="card" style="margin-top:8px"><p id="dialtxt" style="font-size:15px"></p><p class="note"><span class="tag tv">verified</span>Skoog and Miller showed this on tobacco stem pieces in 1957: a high auxin to cytokinin ratio gave roots, a low one gave shoots, a middle one gave callus. Labs still steer every plant this way.</p></div>
+</div>
+
+<p class="kick">FIVE STAGES · SWIPE</p>
+<h2>From mother plant to your windowsill</h2>
+<div class="swipe" id="stages"></div>
+<p class="note"><span class="tag tv">verified</span>Toshio Murashige set out stages I to III in 1974; Debergh and Maene added the mother-plant stage (0) and the move to the real world (IV) in 1981.</p>
+
+<p class="kick">WHAT IS IN THE JELLY</p>
+<h2>A complete meal, so the plant does not have to work</h2>
+<div class="hero">
+<div class="fig" id="jelly"></div>
+<div class="card" style="margin-top:8px">
+<p style="font-size:14.5px">The standard recipe is from 1962: Murashige and Skoog's mix, still the most used base in labs today. A typical litre:</p>
+<div class="steps dots">
+<p>About <b>4.4 g of mineral salts and vitamins</b> (nitrogen, potassium, calcium, iron and the rest).</p>
+<p><b>30 g of sugar.</b> The plantlet lives on it instead of on sunlight. "MS30" in a lab means MS with 30 g of sugar.</p>
+<p><b>About 7 g of agar</b>, seaweed jelly, so it stands up.</p>
+<p><b>Hormones</b> in milligrams: the dial above.</p>
+<p>Slightly sour, <b>pH 5.7 to 5.8</b>, then sterilised in a pressure cooker.</p>
+</div>
+<p class="note"><span class="tag tv">verified</span>Amounts from a USDA working recipe; varies by plant.</p>
+</div>
+</div>
+
+<p class="kick">THE DIFFERENCE</p>
+<h2>Seed, cutting or tissue culture</h2>
+<div class="cmp" id="cmp"></div>
+
+<p class="kick">WHY YOUR TC PLANT CAN DIE IN AN HOUR</p>
+<div class="wow">
+<h3>It never learned to close its pores</h3>
+<p style="font-size:15px">In the jar the air is 100% humid and the food is sugar, so the plantlet never needed to breathe carefully or make much of its own food. Its leaf pores (stomata) stay wide open and its waxy skin is thin. Take it out into dry air and it loses water faster than it can drink. Plants can crash within hours if humidity drops too fast.</p>
+</div>
+<div class="two" style="margin-top:8px" id="stoma"></div>
+<h3 style="margin-top:14px">How to deflask (take it out of the jar)</h3>
+<div class="steps">
+<p>Pull the plantlets out gently and <b>wash every bit of jelly off the roots</b>. Leftover sugar feeds mould.</p>
+<p>Pot into something airy and damp: sphagnum moss or a fine aroid mix. Not plain soil.</p>
+<p>Put the pot in a <b>closed clear box or bag</b>: near 100% humidity, bright shade, no sun.</p>
+<p>Over the weeks, <b>open it a little more each time</b>: a crack, then a gap, then the lid off. Light goes up as humidity goes down.</p>
+<p>New leaves are the signal. These are the first ones grown for real air, with working pores.</p>
+</div>
+<p class="note"><span class="tag tr">reported</span>A carnivorous and aroid plant seller gives Anthuriums and other aroids 2 to 4 months to acclimatise. Open, non-working stomata in jar-grown leaves are described in acclimatisation research.</p>
+
+<p class="kick">A CLONE, BUT NOT ALWAYS</p>
+<h2>Why Thai Constellation clones and Albo does not</h2>
+<div class="two" id="var"></div>
+<div class="card" style="margin-top:8px">
+<p style="font-size:14.5px"><b>Thai Constellation</b> was made in a tissue culture lab in Thailand and reached shops in 2020. Its cream is written into every cell, so every clone carries it and it does not fully revert.</p>
+<p style="font-size:14.5px"><b>Monstera Albo</b> is a chimera: white cells and green cells side by side in one plant. Cut it into tiny pieces and many pieces are all green or all white, so the pattern falls apart. Botanists call this chimeral segregation.</p>
+<p style="font-size:14.5px"><b>Somaclonal variation:</b> the stress of the jar can change the plant itself. The longer a line stays in culture and the more often it is cut up, the more off-types appear, especially from callus. In bananas, 6 to 38% of tissue culture plants have come out as off-types.</p>
+<p class="note"><span class="tag tr">reported</span>Thai Constellation origin per plant sellers and guides. <span class="tag tv">verified</span>Somaclonal variation and the banana range from published reviews.</p>
+</div>
+
+<p class="kick">HOW WE GOT HERE</p>
+<div class="tl">
+<p><b>1902 · Haberlandt</b>The first try at growing single plant cells in a dish. They lived but never grew into plants.</p>
+<p><b>1946 · Ball</b>Grows whole plants from a shoot tip: the base of everything that follows.</p>
+<p><b>1949 · Rotor</b>First orchids multiplied in a jar.</p>
+<p><b>1957 · Skoog and Miller</b>The hormone dial: auxin for roots, cytokinin for shoots.</p>
+<p><b>1960 · Morel</b>Cuts out a virus-free Cymbidium tip. The tiny green ball it makes keeps splitting into more of itself. The orchid boom starts.</p>
+<p><b>1962 · Murashige and Skoog</b>The jelly recipe still used today.</p>
+<p><b>1974 · Murashige</b>Writes the stages that turn it into an industry.</p>
+<p><b>1981 · Larkin and Scowcroft</b>Name somaclonal variation: clones that come out different.</p>
+<p><b>2020</b>Thai Constellation launches from a Thai lab.</p>
+<p><b>2021 to 2023</b>Mass tissue culture floods the rare-plant market; prices fall hard.</p>
+</div>
+
+<p class="kick">WORDS · TAP</p>
+<div class="words">
+<details><summary>Explant</summary><p>The piece cut from the mother plant to start a culture: a shoot tip, a bud, a bit of leaf or stem.</p></details>
+<details><summary>In vitro</summary><p>"In glass": inside the jar. Ex vitro means outside it, in real air.</p></details>
+<details><summary>Meristem</summary><p>The tiny growing point at a shoot tip. Its cells divide fastest and often carry no virus yet.</p></details>
+<details><summary>Callus</summary><p>A lump of blank, undecided cells. Can be pushed into roots or shoots, but is where most off-types start.</p></details>
+<details><summary>Subculture</summary><p>Cutting the new shoots apart and moving them to fresh jelly. Each round multiplies the plants.</p></details>
+<details><summary>PLB</summary><p>Protocorm-like body: the little green bead orchids and some aroids form in culture. Each one can become a plant.</p></details>
+<details><summary>Deflask</summary><p>Taking plantlets out of the jar and hardening them to real air.</p></details>
+<details><summary>Acclimatise</summary><p>Hardening off: slowly lowering humidity and raising light until the plant copes alone.</p></details>
+<details><summary>Somaclonal variation</summary><p>Changes caused by the culture itself, so a clone comes out different from its mother.</p></details>
+<details><summary>Chimera</summary><p>One plant made of two kinds of cells. Albo and Pink Princess variegation work like this.</p></details>
+<details><summary>Laminar flow hood</summary><p>The clean-air bench where the cutting happens. Filtered air blows toward you so spores never land on the open jar.</p></details>
+</div>
+
+<p class="kick">SOURCES</p>
+<ol class="src">
+<li><a href="https://edis.ifas.ufl.edu/publication/EP520" target="_blank" rel="noopener">UF/IFAS EDIS EP520, Micropropagation overview</a>: stages, Murashige 1974, share of tropical foliage made by tissue culture.</li>
+<li><a href="https://propg.ifas.ufl.edu/09-tissue-culture/01-types/04-tctypes-micropropagation.html" target="_blank" rel="noopener">UF/IFAS Plant Propagation: micropropagation stages 0 to IV</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10495819" target="_blank" rel="noopener">Melnyk 2023, Quantitative regeneration: Skoog and Miller revisited</a></li>
+<li><a href="https://journals.ashs.org/downloadpdf/view/journals/hortsci/23/3/article-p515.pdf" target="_blank" rel="noopener">HortScience 23(3): auxin to cytokinin ratio and organ formation</a></li>
+<li><a href="https://ars.usda.gov/ARSUserFiles/30123005/clonal/Solanum%20media%202010%20corrected%20A.pdf" target="_blank" rel="noopener">USDA ARS, MS multiplication medium recipe</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Murashige_and_Skoog_medium" target="_blank" rel="noopener">Murashige and Skoog medium (naming of MS0, MS20)</a></li>
+<li><a href="https://www.carnivero.com/pages/unflasking-tissue-culture-plants" target="_blank" rel="noopener">Carnivero, Unflasking tissue culture plants</a>: humidity crash, aroids 2 to 4 months.</li>
+<li><a href="https://escholarship.mcgill.ca/downloads/7p88ch821" target="_blank" rel="noopener">McGill thesis, acclimatisation of micropropagated plantlets</a>: open, non-functional stomata.</li>
+<li><a href="https://link.springer.com/article/10.1007/s13205-016-0389-7" target="_blank" rel="noopener">Krishna et al. 2016, Somaclonal variations and their applications</a>: banana off-types 6 to 38%, callus and subculture effects.</li>
+<li><a href="https://link.springer.com/article/10.1007/s10725-010-9531-4" target="_blank" rel="noopener">Smulders and de Klerk 2011, Epigenetics in plant tissue culture</a>: chimeral segregation.</li>
+<li><a href="https://escholarship.org/uc/item/66z8r5sb" target="_blank" rel="noopener">Yam and Arditti 2009, History of orchid propagation</a>: Rotor 1949, Thomale 1956, Morel 1960.</li>
+<li><a href="https://escholarship.org/content/qt52m801vq/qt52m801vq.pdf" target="_blank" rel="noopener">Note on Ball 1946 and Morel</a></li>
+<li><a href="https://www.osti.gov/servlets/purl/12491054" target="_blank" rel="noopener">Brookhaven, Clonal multiplication of Cymbidiums by shoot meristem culture</a>: several hundred plants from one meristem.</li>
+<li><a href="https://getplanta.com/article/trivia/monsterathaiconstellation" target="_blank" rel="noopener">Planta, Thai Constellation</a> and <a href="https://sheets.works/plant-atlas/monstera-thai-constellation/" target="_blank" rel="noopener">Plant Atlas</a>: origin and 2020 launch (reported).</li>
+</ol>
+</div>
+
+<script src="/plants/pgdraw.js?v=11b"></script>
+<script>
+(function(){
+const D=window.PGD,INK='#3E4A80',LINE='#3B3A2E';const $=id=>document.getElementById(id);
+const leaf=(x,y,k,rot,col,seed)=>D?D.blade({sh:'ovcord',X:x,Y:y,k,rot,col:col||'#4E8F45',seed:seed||'l'+x+y,hatch:false,nl:4}).s:`<ellipse cx="${x}" cy="${y-k*50}" rx="${k*30}" ry="${k*50}" fill="${col||'#4E8F45'}" stroke="${LINE}"/>`;
+/* a culture jar with jelly; inner(cx,top,bottom) returns svg */
+function jar(x,y,w,h,inner,lid){const r=w*.12;let s=`<g>`;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#F4FAFB" stroke="${LINE}" stroke-width="1.2"/>`;
+ s+=`<rect x="${x+1}" y="${y+h*.66}" width="${w-2}" height="${h*.34-1}" rx="${r*.7}" fill="#F3E7B8" opacity=".9"/><path d="M${x+1} ${y+h*.66}H${x+w-1}" stroke="#D9C98A" stroke-width="1"/>`;
+ s+=inner?inner(x+w/2,y,y+h*.66):'';s+=`<rect x="${x-2}" y="${y-h*.09}" width="${w+4}" height="${h*.1}" rx="2" fill="${lid||'#F49ABA'}" stroke="${LINE}" stroke-width="1"/>`;
+ s+=`<path d="M${x+w*.18} ${y+h*.1}V${y+h*.55}" stroke="#fff" stroke-width="${Math.max(1.5,w*.06)}" opacity=".8" stroke-linecap="round"/></g>`;return s}
+const tuft=(cx,base,k,seed)=>{let s=`<path d="M${cx} ${base}V${base-k*16}" stroke="${LINE}" stroke-width="${2.2*k}"/><path d="M${cx} ${base}V${base-k*16}" stroke="#7FA85A" stroke-width="${1.4*k}"/>`;s+=leaf(cx-k*3,base-k*12,.17*k,-38,'#5E9A4E',seed+'a')+leaf(cx+k*3,base-k*14,.17*k,36,'#4E8F45',seed+'b')+leaf(cx,base-k*16,.2*k,0,'#6FA85A',seed+'c');return s};
+/* ---------- 1. multiply ---------- */
+let rate=3,cyc=0;
+function drawMult(){const n=Math.pow(rate,cyc),wk=cyc*5;let s=`<rect width="400" height="400" fill="#FFFFF0"/>`;
+ s+=`<text x="16" y="28" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="1" fill="${INK}">CYCLE ${cyc} · WEEK ${wk}</text><text x="384" y="28" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="${'#E0574F'}">×${rate} EACH 5 WEEKS</text>`;
+ if(cyc==0){/* the cut */s+=leaf(150,250,1.6,-8,'#3F8A4A','big');s+=`<path d="M128 150 l46 46" stroke="#E0574F" stroke-width="2" stroke-dasharray="4 3"/><rect x="128" y="150" width="46" height="46" fill="none" stroke="#E0574F" stroke-width="1.6"/><path d="M178 172 H250" stroke="${INK}" stroke-width="1" marker-end="url(#ar)"/>`;
+  s+=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${INK}"/></marker></defs>`;
+  s+=jar(256,120,110,150,(cx,top,bot)=>`<rect x="${cx-9}" y="${bot-10}" width="18" height="12" fill="#5E9A4E" stroke="${LINE}" transform="rotate(-8 ${cx} ${bot})"/>`);
+  s+=`<text x="150" y="300" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" fill="${INK}">a 1 cm piece, washed in dilute bleach</text><text x="311" y="300" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" fill="${INK}">sealed on jelly</text>`}
+ else{const show=Math.min(n,rate==3?81:125),cols=Math.ceil(Math.sqrt(show)),cell=Math.min(70,320/cols),gx=200-cols*cell/2,gy=60+(320-Math.ceil(show/cols)*cell)/2;
+  for(let i=0;i<show;i++){const cx=gx+(i%cols)*cell,cy=gy+Math.floor(i/cols)*cell;s+=`<g style="opacity:0;animation:pop .35s ${Math.min(i*.012,1.2)}s forwards">${jar(cx+cell*.14,cy+cell*.16,cell*.72,cell*.78,(x,t,b)=>tuft(x,b,cell/52,'m'+i),cell<20?'#F49ABA':null)}</g>`}
+  if(n>show)s+=`<rect x="70" y="352" width="260" height="30" fill="#FFFFE2" stroke="${LINE}"/><text x="200" y="372" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="${INK}">showing ${show} of ${n.toLocaleString('en')}</text>`}
+ $('mult').innerHTML=`<svg viewBox="0 0 400 400" role="img" aria-label="Culture jars multiplying: ${n} plantlets after ${cyc} cycles">${s}</svg>`;
+ $('cnt').innerHTML=`${n.toLocaleString('en')}<small>plantlet${n>1?'s':''} · week ${wk}${cyc==9?' · about 10 months':''}</small>`}
+$('cyc').oninput=e=>{cyc=+e.target.value;drawMult()};
+$('rate').onclick=e=>{const b=e.target.closest('button');if(!b)return;rate=+b.dataset.r;[...$('rate').children].forEach(x=>x.classList.toggle('on',x==b));drawMult()};
+/* ---------- 2. hormone dial ---------- */
+function drawDial(v){const t=v/100;const root=Math.max(0,1-t*2.2),shoot=Math.max(0,t*2.2-1.2),cal=Math.max(0,1-Math.abs(t-.5)*2.6);
+ let s=`<rect width="400" height="400" fill="#FFFFF0"/>`;
+ s+=`<rect x="40" y="250" width="320" height="110" rx="10" fill="#F3E7B8" stroke="${LINE}"/><path d="M40 252H360" stroke="#D9C98A"/>`;
+ /* tissue piece */s+=`<path d="M168 252c4-14 60-14 64 0z" fill="#6E9A4E" stroke="${LINE}"/>`;
+ /* callus lump */const cr=10+cal*44;s+=`<g opacity="${(.15+cal*.85).toFixed(2)}">`;for(let i=0;i<14;i++){const a=i/14*Math.PI,x=200+Math.cos(a)*cr*.9,y=246-Math.sin(a)*cr*.7;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(6+cal*9).toFixed(1)}" fill="#EFEBC8" stroke="${LINE}" stroke-width=".8"/>`}s+=`<ellipse cx="200" cy="${246-cr*.35}" rx="${cr}" ry="${cr*.62}" fill="#F2EFD2" stroke="${LINE}" stroke-width=".9"/></g>`;
+ /* roots */for(let i=0;i<7;i++){const x=178+i*7,l=20+root*80*(0.7+((i*37)%10)/25),d=`M${x} 256q${(i-3)*4} ${l*.5} ${(i-3)*9} ${l}`;s+=`<path d="${d}" stroke="#F7F2E2" stroke-width="3.2" fill="none" stroke-linecap="round" opacity="${root.toFixed(2)}"/><path d="${d}" stroke="${LINE}" stroke-width=".6" fill="none" opacity="${root.toFixed(2)}"/>`}
+ /* shoots */for(let i=0;i<4;i++){const x=180+i*13,h=28+shoot*72*(.8+i%2*.2);s+=`<g opacity="${shoot.toFixed(2)}"><path d="M${x} 244V${244-h}" stroke="${LINE}" stroke-width="3.4"/><path d="M${x} 244V${244-h}" stroke="#7FA85A" stroke-width="2.2"/>${leaf(x,244-h+4,.32+shoot*.18,(i-1.5)*22,'#4E8F45','s'+i)}</g>`}
+ const lab=t<.36?'ROOTS':t>.64?'SHOOTS':'CALLUS';s+=`<text x="200" y="40" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" font-weight="600" letter-spacing="2" fill="#E0574F">${lab}</text>`;
+ s+=`<rect x="40" y="60" width="320" height="10" fill="url(#gr)" stroke="${LINE}"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#F2C28A"/><stop offset="1" stop-color="#9FC79B"/></linearGradient></defs><path d="M${40+t*320} 56v18" stroke="${LINE}" stroke-width="3"/><text x="40" y="88" font-family="JetBrains Mono,monospace" font-size="9" fill="${INK}">MORE AUXIN</text><text x="360" y="88" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9" fill="${INK}">MORE CYTOKININ</text>`;
+ $('dial').innerHTML=`<svg viewBox="0 0 400 400" role="img" aria-label="Tissue on jelly growing ${lab.toLowerCase()}">${s}</svg>`;
+ $('dialtxt').innerHTML=t<.36?'<b>Mostly auxin:</b> the piece puts out roots. Labs use this in the last stage, so the plantlet can drink before it leaves the jar.':t>.64?'<b>Mostly cytokinin:</b> buds wake up and shoots pile up. This is the multiplication stage, where one shoot becomes a clump.':'<b>Balanced:</b> no roots, no shoots, just callus, a pale lump of cells that have forgotten what they were. Useful, but it is where most mutant off-types come from.'}
+$('hr').oninput=e=>drawDial(+e.target.value);
+/* ---------- 3. stages ---------- */
+const ST=[['0','Pick the mother','A healthy, pest-free plant, kept clean and dry for weeks before cutting.',s=>s+leaf(135,150,.95,-6,'#3F8A4A','m0')+`<path d="M80 150H190L182 182H88Z" fill="#D9A27A" stroke="${LINE}"/><path d="M160 60l40-24" stroke="#E0574F" stroke-width="1.6" stroke-dasharray="3 3"/><circle cx="135" cy="70" r="14" fill="none" stroke="#E0574F" stroke-width="1.6"/><text x="210" y="40" font-family="JetBrains Mono,monospace" font-size="9" fill="#E0574F">SHOOT TIP</text>`,'Bacteria and fungi hiding inside the tissue ruin the jar later.'],
+ ['I','Clean and start','Cut a tiny tip or bud, wash it in dilute bleach, rinse, and set it on jelly inside a clean-air hood.',s=>s+`<rect x="30" y="34" width="210" height="30" fill="#E3F3F6" stroke="${LINE}"/>`+[50,80,110,140,170,200].map(x=>`<path d="M${x} 66v18" stroke="#9CCFD6" stroke-width="1.2" stroke-dasharray="3 3"/>`).join('')+jar(100,100,70,76,(cx,t,b)=>`<rect x="${cx-7}" y="${b-8}" width="14" height="9" fill="#5E9A4E" stroke="${LINE}"/>`)+`<text x="34" y="54" font-family="JetBrains Mono,monospace" font-size="9" fill="${INK}">FILTERED AIR</text>`,'If anything was missed, fuzzy mould or cloudy jelly shows up in days. That jar is thrown out.'],
+ ['II','Multiply','Cytokinin makes the tip throw shoots. Every few weeks the clump is cut apart and each piece goes to fresh jelly.',s=>s+jar(30,80,66,86,(cx,t,b)=>tuft(cx-10,b,.9,'a')+tuft(cx+10,b,.8,'b')+tuft(cx,b,1,'c'))+`<path d="M104 124H134" stroke="${INK}" marker-end="url(#ar2)"/><defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${INK}"/></marker></defs>`+[0,1,2].map(i=>jar(142+i*42,96,36,62,(cx,t,b)=>tuft(cx,b,.7,'d'+i))).join(''),'The longer and more often a line is cut up, the more off-types appear.'],
+ ['III','Root','Shoots move to jelly with more auxin and grow roots, still sealed.',s=>s+jar(90,50,90,126,(cx,t,b)=>tuft(cx,b,1.5,'r')+[-14,-6,4,12].map(d=>`<path d="M${cx} ${b}q${d*.5} 14 ${d} 26" stroke="#F7F2E2" stroke-width="2.4" fill="none"/><path d="M${cx} ${b}q${d*.5} 14 ${d} 26" stroke="${LINE}" stroke-width=".5" fill="none"/>`).join('')),'Some labs skip this and root the shoots straight in moss outside.'],
+ ['IV','Harden off','Out of the jar into a humid box. Humidity comes down slowly and light goes up over weeks.',s=>s+`<path d="M60 70H210V170H60Z" fill="#F2F8FA" stroke="${LINE}" stroke-dasharray="4 3"/><path d="M60 70l20-20H190l20 20" fill="none" stroke="${LINE}" stroke-dasharray="4 3"/>`+[95,135,175].map((x,i)=>`<path d="M${x-18} 140H${x+18}L${x+14} 166H${x-14}Z" fill="#D9A27A" stroke="${LINE}"/>`+tuft(x,140,1.3,'h'+i)).join('')+`<text x="214" y="64" font-family="JetBrains Mono,monospace" font-size="9" fill="#E0574F">LID OPENS</text><text x="214" y="76" font-family="JetBrains Mono,monospace" font-size="9" fill="#E0574F">BIT BY BIT</text>`,'The stage where most home buyers lose plants. See below.']];
+$('stages').innerHTML=ST.map(([n,t,x,f,w])=>`<div class="st"><svg viewBox="0 0 270 200" aria-hidden="true">${f(`<rect width="270" height="200" fill="#FFFFF0"/>`)}</svg><div><em>STAGE ${n}</em><b>${t}</b><p>${x}</p><p class="w">${w}</p></div></div>`).join('');
+/* ---------- 4. jelly ---------- */
+(function(){let s=`<rect width="400" height="300" fill="#FFFFF0"/>`;s+=jar(130,50,140,210,(cx,t,b)=>tuft(cx,b,2.6,'j'));
+ const P=[[150,230,'SUGAR 30 g','food instead of light',18,200],[250,215,'AGAR 7 g','seaweed jelly',282,170],[180,245,'SALTS 4.4 g','N, K, Ca, iron',18,262],[200,178,'HORMONES','mg amounts',282,110],[240,60,'SEALED LID','sterile, 100% humid',282,40]];
+ P.forEach(([x,y,a,b,lx,ly])=>{const right=lx>200;s+=`<path d="M${x} ${y}L${right?lx-4:lx+104} ${ly+5}" stroke="${LINE}" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="4.5" fill="none" stroke="${LINE}" stroke-width="1.3"/><circle cx="${x}" cy="${y}" r="1.5" fill="${LINE}"/><rect x="${lx}" y="${ly-4}" width="${a.length*6.4+8}" height="13" fill="#F7E7A8" stroke="${LINE}" stroke-width=".7"/><text x="${lx+4}" y="${ly+6}" class="pin" fill="${INK}">${a}</text><text x="${lx}" y="${ly+21}" font-family="Hanken Grotesk,sans-serif" font-size="10.5" fill="${INK}">${b}</text>`});
+ $('jelly').innerHTML=`<svg viewBox="0 0 400 300" role="img" aria-label="A culture jar with its jelly ingredients labelled">${s}</svg>`})();
+/* ---------- 5. compare ---------- */
+(function(){const seedArt=`<rect width="100" height="100" fill="#FFFFF0"/><ellipse cx="50" cy="70" rx="9" ry="6" fill="#A07A4E" stroke="${LINE}"/><path d="M50 64C50 50 46 40 50 30" stroke="${LINE}" stroke-width="2.4" fill="none"/><path d="M50 64C50 50 46 40 50 30" stroke="#8FC46A" stroke-width="1.4" fill="none"/>${leaf(44,34,.2,-40,'#6FA85A','sd1')}${leaf(56,34,.2,40,'#5E9A4E','sd2')}<path d="M10 76H90" stroke="#B99A6E" stroke-width="3"/>`;
+ const cutArt=`<rect width="100" height="100" fill="#FFFFF0"/><path d="M34 40V90H66V40" fill="#E6F3F4" stroke="${LINE}"/><path d="M34 52H66" stroke="#9CCFD6"/><path d="M50 14V66" stroke="${LINE}" stroke-width="3.4"/><path d="M50 14V66" stroke="#7FA85A" stroke-width="2.2"/>${leaf(50,20,.32,24,'#4E8F45','ct')}<path d="M50 68l-6 14M50 68v16M50 68l6 14" stroke="#F2EDDC" stroke-width="1.8"/>`;
+ const tcArt=`<rect width="100" height="100" fill="#FFFFF0"/>`+[0,1,2].map(i=>jar(10+i*28,36,24,44,(cx,t,b)=>tuft(cx,b,.5,'tc'+i))).join('');
+ const col=(art,t,rows,hi)=>`<div class="${hi?'hi':''}"><svg viewBox="0 0 100 100" aria-hidden="true">${art}</svg><b>${t}</b><dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`;
+ $('cmp').innerHTML=col(seedArt,'Seed',[['GENES','A new mix of both parents. Every seedling differs.'],['NUMBERS','Many, but each is a surprise.'],['SPEED','Slow to a sellable plant.'],['VARIEGATION','Rarely comes true.']])+col(cutArt,'Cutting',[['GENES','An exact copy of one plant.'],['NUMBERS','One per node. Limited by the mother.'],['SPEED','Weeks to roots.'],['VARIEGATION','Keeps chimeras if the node has both colours.']])+col(tcArt,'Tissue culture',[['GENES','A copy, with a small chance of off-types.'],['NUMBERS','Thousands to millions from one start.'],['SPEED','Months in the lab, then fast at scale.'],['VARIEGATION','Stable patterns clone; chimeras fall apart.'],['BONUS','Can start virus-free from a meristem.']],1)})();
+/* ---------- 6. stomata ---------- */
+(function(){const st=(open,cap,txt)=>{const g=open?14:3;let s=`<rect width="180" height="150" fill="#FFFFF0"/>`;for(let i=0;i<20;i++){const x=(i%5)*38+6,y=Math.floor(i/5)*38+6;s+=`<path d="M${x} ${y}h34v34h-34z" fill="#E9F3DC" stroke="#C9D9B0" stroke-width=".6"/>`}
+ s+=`<ellipse cx="${90-g/2-14}" cy="70" rx="16" ry="32" fill="#9FCB7E" stroke="${LINE}"/><ellipse cx="${90+g/2+14}" cy="70" rx="16" ry="32" fill="#9FCB7E" stroke="${LINE}"/><ellipse cx="90" cy="70" rx="${g/2}" ry="${open?22:14}" fill="${open?'#FFFFF0':'#6E9A4E'}" stroke="${LINE}"/>`;
+ if(open)for(let i=0;i<4;i++)s+=`<circle cx="90" cy="70" r="3" fill="#9CCFD6"><animate attributeName="cy" values="70;8" dur="1.6s" begin="${i*.4}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.6s" begin="${i*.4}s" repeatCount="indefinite"/></circle>`;
+ return`<div class="fig"><svg viewBox="0 0 180 150" aria-hidden="true">${s}</svg><p><b>${cap}</b> ${txt}</p></div>`};
+ $('stoma').innerHTML=st(1,'Jar leaf:','pore stuck open, water escapes.')+st(0,'Hardened leaf:','pore closes when the air is dry.')})();
+/* ---------- 7. variegation ---------- */
+(function(){const grid=(f)=>{let s=`<rect width="180" height="150" fill="#FFFFF0"/>`;for(let i=0;i<48;i++){const x=(i%8)*21+6,y=Math.floor(i/8)*22+8;s+=`<rect x="${x}" y="${y}" width="20" height="21" fill="${f(i)}" stroke="${LINE}" stroke-width=".4"/>`}return s};
+ const tc=grid(i=>'#5E9A4E')+Array.from({length:48},(_,i)=>{const x=(i%8)*21+6,y=Math.floor(i/8)*22+8;return`<circle cx="${x+6+(i*7)%9}" cy="${y+7+(i*5)%8}" r="2.6" fill="#F1EEDA"/><circle cx="${x+14-(i*3)%6}" cy="${y+15-(i*4)%5}" r="1.8" fill="#F1EEDA"/>`}).join(''),ch=grid(i=>(i%8<3)?'#F6F4E8':'#4E8F45');
+ const cut=`<path d="M6 76H174M90 8V140" stroke="#E0574F" stroke-width="2" stroke-dasharray="5 4"/>`;
+ $('var').innerHTML=`<div class="fig"><svg viewBox="0 0 180 150" aria-hidden="true">${tc}${cut}</svg><p><b>Thai Constellation:</b> the speckle is in every cell's genes. Every piece still speckles.</p></div><div class="fig"><svg viewBox="0 0 180 150" aria-hidden="true">${ch}${cut}</svg><p><b>Albo:</b> white and green cells in patches. Cut small, pieces come out all one colour.</p></div>`})();
+/* boot */
+const css=document.createElement('style');css.textContent='@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}g[style*="pop"]{transform-box:fill-box;transform-origin:center}';document.head.appendChild(css);
+drawMult();drawDial(50);
+})();
+</script>
+<script src="/nav.js" defer></script>
+</body>
+</html>
