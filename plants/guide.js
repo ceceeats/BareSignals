@@ -6,7 +6,7 @@ const P=window.PZ;const {leaf,stem,node,roots,glass,pot,lbl}=P;const f1=P.f1;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const PARTS={
 node:['Node','The bump where a leaf joins the stem. Holds the sleeping buds: every new root and shoot starts here. No node, no new plant.'],
-aerial:['Aerial root','A root that grows in the air from a node. It grips bark (or your pole) and drinks humidity. Put it under water or soil and it becomes a normal root fast.'],
+aerial:['Aerial root','A root that grows in the air from a node. Some are short anchor roots that grip bark; others are long feeder roots that reach down for water. Guided into water or soil, it does not just switch: new branches grow adapted to the new place, while the old part may keep working or slowly fade.'],
 cata:['Cataphyll','The papery sheath wrapped around a new leaf. It protects the spear, then dries brown and falls off. Normal, not disease.'],
 grv:['New leaf, no cataphyll','Pothos has no cataphyll. Each new leaf pushes out of the grooved stalk (petiole) of the leaf before it. A brown papery sheath means you are looking at a philodendron.'],
 shth:['Leaf sheath','The winged base of the leaf stalk wraps the next leaf like a sleeve, then dries and falls off. Monstera has this sheath, not a philodendron-style cataphyll.'],

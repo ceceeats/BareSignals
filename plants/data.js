@@ -42,7 +42,7 @@ sp:"Medium-fast; slower than green pothos because of the white.",x:"Very white l
 idn:"Name on the screenshot ('Monstera epi marble var') matches Epipremnum pinnatum 'Marble' by leaf shape and early splits.",idc:"ci"},
 {id:"pothos",n:"Golden pothos",s:"Epipremnum aureum",aka:"Your name: Gold · Sirih gading ('ivory betel'), devil's ivy, money plant",fam:"Aroid",pr:"49rb/pot",d:1,li:"Low to bright",wa:"Thrives in water",gr:"Fast",pet:"Toxic",grp:["mine","aroid","easy","water","trailing","beginner","low light"],
 o:"Mo'orea in French Polynesia; now naturalised across the tropics including Bali, where it climbs palm trunks with leaves the size of a table.",
-st:"Called devil's ivy because it's almost impossible to kill and stays green in near darkness. It almost never flowers: a 2016 study found the gene that switches on flowering hormone production is turned off.",stc:"cv",
+st:"Called devil's ivy because it's almost impossible to kill and survives dim corners (though it only really grows in bright, indirect light). It almost never flowers: a 2016 study found the gene that switches on flowering hormone production is turned off.",stc:"cv",
 l:"Anything from low to bright indirect. More light gives more golden streaks.",so:"Any mix; Mix A is ideal. Happy in water forever.",
 w:"Let it dry halfway; it tells you with slight droop.",f:"Monthly, half strength. Rarely needs more.",r:"Weekly check, trim and re-plant cuttings into the same pot to make it bushier.",
 pp:"Cuttings in water, roots in 7 to 10 days. The fastest starter plant you can own.",sp:"Very fast: vines grow 30+ cm a month in Bali.",
@@ -199,7 +199,7 @@ oxalis:["Not an aroid: a wood sorrel from Brazil that grows from bulb-like rhizo
 
 /* Varieties: drawn leaves in one style. shape, base, pattern, pattern colour */
 window.VARS={
-monvar:[["Albo","split","#2E6B3A","sector","#F6F4E8","White in big random sectors. Chimera, unstable; yours (kode A/E/H)."],["Thai Constellation","split","#2E6B3A","marble","#F1E9C8","Cream speckles everywhere; tissue-culture, stable."],["Aurea","split","#2E6B3A","sector","#E8D35A","Yellow instead of white; rarer."],["Mint","split","#2E6B3A","marble","#BFE3C4","Pale mint marbling; very rare."]],
+monvar:[["Albo","split","#2E6B3A","sector","#F6F4E8","White in big random sectors. Chimera, unstable; yours (kode A/E/H)."],["Thai Constellation","split","#2E6B3A","marble","#F1E9C8","Cream speckles everywhere; tissue-cultured, generally far steadier than Albo (not proven unable to revert)."],["Aurea","split","#2E6B3A","sector","#E8D35A","Yellow instead of white; rarer."],["Mint","split","#2E6B3A","marble","#BFE3C4","Pale mint marbling; very rare."]],
 monstera:[["Deliciosa","split","#2E6B3A","","","The classic. Yours (110rb, King 350rb)."],["Borsigiana","split","#3F8A4A","","","Smaller, faster climber with a smooth petiole; often sold as the same plant."],["Juvenile","heart","#3F8A4A","","","Young leaves have no holes yet."]],
 adansonii:[["Wide form","holes","#3F8A4A","","","Rounder leaves, big holes. Yours."],["Narrow form","holesn","#3F8A4A","","","Longer leaves, smaller holes."],["Indonesian Marble","holes","#3F8A4A","marble","#E7F2D8","Mint marbling; native-name variety."]],
 epimarble:[["Marble","lance","#2E6B3A","marble","#F1F0E4","Yours."],["Green (Monstera sp. Peru look)","lance","#2E6B3A","","","The plain species."],["Cebu Blue","lance","#7FA89A","","","Silvery blue-green form of the same species."]],
@@ -284,7 +284,7 @@ window.GEAR=[
 
 /* v9: why each plant has its colour. [text, confidence] */
 window.COL={
-monvar:["A natural mutation in the growing tip: some cells can't make chlorophyll, so they grow white. It's unstable: shoots can go back to green or come out all white (and die). Not dyed, not invented; copied by cuttings.","cr"],
+monvar:["A natural mutation in the growing tip: some cells can't make chlorophyll, so they grow white. It's unstable: shoots can go back to green or come out all white (which usually starves). Not dyed, not invented; copied by cuttings.","cr"],
 monstera:["Plain green: the wild colour, chlorophyll only. The holes are its trick, not a colour.","cv"],
 adansonii:["Wild green. Its holes are natural; the white 'Albo' and cream 'Aurea' forms are mutations copied by cuttings.","cr"],
 epimarble:["The marbling is a natural mutation of Epipremnum pinnatum, kept alive by cuttings. Silver-grey forms like Cebu Blue are the same species with a different leaf surface.","ci"],

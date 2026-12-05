@@ -1,4 +1,5 @@
-/* Plants Learn v10 (2 Dec 2026): picture-first Learn. Every question opens to a drawing, then a short answer,
+/* Plants Learn v12 (5 Dec 2026): new group How roots work (9 picture questions: inside a root, root zones, brown roots, anchor vs feeder, new branches from old roots, hydropatterning, oxygen, taro air channels, attached-root experiment), research linked.
+   Plants Learn v10 (2 Dec 2026): picture-first Learn. Every question opens to a drawing, then a short answer,
    then the research, then the rule for each plant family. Style picker (A Botanical, B Soft, C Realistic) and
    a plant focus picker that redraws the pictures for one plant at a time. Families section = general knowledge template. */
 (function(){
@@ -71,6 +72,71 @@ outdoor:()=>{let b=sun(40,36);b+=`<path d="M70 40H310V60H70Z" fill="#E9D9B8"/>`;
 shamrock:()=>{let b=pot(40,130,80,46);b+=shamrock(80,110,.8,{folded:1});b+=lbl(80,196,'dry: folds + droops',{a:'middle',b:1});b+=arrow(140,120,190,120,'#7FA');b+=pot(210,130,80,46);b+=rhizome(250,150);b+=shamrock(250,104,.95);b+=P.drop(296,90);b+=lbl(250,196,'soak: back in days',{a:'middle',b:1});return T(320,206,b,'Shamrock revives after water')},
 velvet:()=>{let b=leaf({x:90,y:170,k:'heart',v:'velvet',s:1.1,sway:false});b+=zoom(240,80,54,100,100,`<rect x="180" y="20" width="120" height="120" fill="#3F4A26"/>${Array.from({length:30},(_,i)=>`<path d="M${186+(i%10)*12} ${70+Math.floor(i/10)*22}q6 -14 12 0z" fill="#6E7A3E" stroke="#C9B07A" stroke-width=".5"/>`).join('')}`);b+=lbl(240,150,'domed cells scatter light',{a:'middle',b:1});b+=lbl(240,162,'rubbing flattens them',{a:'middle',size:8});return T(320,180,b,'Velvet leaf cells')}};
 /* family pictures */
+/* v12: How roots work (review addendum, Phase 2) */
+Object.assign(SC,{
+rinside:()=>{const cx=100,cy=104;let b=`<circle cx="${cx}" cy="${cy}" r="72" fill="#F6EEDB" stroke="#B9A37A" stroke-width="1.4"/>`;
+ for(let a=0;a<360;a+=15){const r=a*Math.PI/180;b+=`<path d="M${(cx+72*Math.cos(r)).toFixed(1)} ${(cy+72*Math.sin(r)).toFixed(1)}L${(cx+84*Math.cos(r+.05)).toFixed(1)} ${(cy+84*Math.sin(r+.05)).toFixed(1)}" stroke="#D9C9A0" stroke-width="1.1"/>`}
+ [44,58].forEach(rr=>{for(let a=0;a<360;a+=rr==44?24:18){const r=a*Math.PI/180;b+=`<circle cx="${(cx+rr*Math.cos(r)).toFixed(1)}" cy="${(cy+rr*Math.sin(r)).toFixed(1)}" r="6" fill="#FBF5E6" stroke="#D2BE92" stroke-width=".7"/>`}});
+ b+=`<circle cx="${cx}" cy="${cy}" r="30" fill="#FBF6EA" stroke="#8A6A3A" stroke-width="2.4"/><circle cx="${cx}" cy="${cy}" r="25" fill="none" stroke="#7FA05A" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+ for(let k=0;k<5;k++){const a=k*72*Math.PI/180,a2=(k*72+36)*Math.PI/180;b+=`<circle cx="${(cx+13*Math.cos(a)).toFixed(1)}" cy="${(cy+13*Math.sin(a)).toFixed(1)}" r="4.5" fill="#9DB7D5" stroke="#5C7EA6" stroke-width=".7"/><circle cx="${(cx+13*Math.cos(a2)).toFixed(1)}" cy="${(cy+13*Math.sin(a2)).toFixed(1)}" r="3" fill="#E0B27E"/>`}
+ const L=[['SKIN + HAIRS','water and minerals in',[178,86]],['CORTEX','stores, passes water on',[150,96]],['ENDODERMIS','checkpoint: picks what enters',[129,98]],['PERICYCLE','new branch roots start here',[124,108]],['XYLEM','pipes: water up',[113,104]],['PHLOEM','sugar from the leaves',[100,92]]];
+ L.forEach(([t,s,to],i)=>{const y=24+i*29;b+=lbl(206,y,t,{b:1,to,c:i==4?'#3D628E':i==5?'#9A6532':undefined});b+=lbl(206,y+11,s,{size:8})});
+ b+=lbl(100,198,'young root, generalised, not to scale',{a:'middle',size:8});return T(340,206,b,'Cross-section of a young root: skin with root hairs, cortex, endodermis, pericycle, xylem and phloem')},
+rzones:()=>{let b='';const x=92;const band=(y1,y2,c)=>`<rect x="${x-8}" y="${y1}" width="16" height="${y2-y1}" fill="${c}" stroke="#B9A37A" stroke-width=".8"/>`;
+ b+=band(14,64,'#CDB283')+band(64,114,'#EADBB6')+band(114,148,'#F3E9CF')+band(148,166,'#FAF3E0');
+ b+=`<path d="M${x-8} 166Q${x-8} 186 ${x} 188Q${x+8} 186 ${x+8} 166Z" fill="#E7B98A" stroke="#B9A37A" stroke-width=".8"/>`;
+ for(let i=0;i<14;i++){const y=68+i*3.4,s=i%2?1:-1;b+=`<path d="M${x+8*s} ${y}l${(14+(i%3)*4)*s} ${-2+(i%2)*4}" stroke="#E2D2A8" stroke-width="1"/>`}
+ for(let i=0;i<8;i++)b+=`<circle cx="${x-4+(i%3)*4}" cy="${151+Math.floor(i/3)*5}" r="1.3" fill="#B9A37A"/>`;
+ const L=[[24,'MATURE PART','mostly a pipe now',[x+8,38]],[66,'ROOT HAIR ZONE','most water and minerals enter here',[x+24,88]],[112,'GROWING LONGER','cells stretch',[x+8,130]],[146,'MERISTEM','cells divide',[x+8,157]],[178,'ROOT CAP','shield + senses gravity',[x+8,178]]];
+ L.forEach(([y,t,s,to],i)=>{b+=lbl(138,y,t,{b:1,to,c:i==1?'#D8463C':undefined});b+=lbl(138,y+11,s,{size:8})});
+ return T(320,196,b,'Root zones from the tip up: cap, meristem, elongation, root hair zone, mature part')},
+rbrown:()=>{let b='';const seg=(x,c,tip,lab,sub)=>{let s=`<path d="M${x-7} 20L${x-7} 140Q${x-7} 156 ${x} 158Q${x+7} 156 ${x+7} 140L${x+7} 20Z" fill="${c}" stroke="#8C7A55" stroke-width="1"/>`;if(tip)s+=`<path d="M${x-7} 132Q${x-7} 156 ${x} 158Q${x+7} 156 ${x+7} 132Z" fill="#FFFDF5" stroke="#8C7A55" stroke-width="1"/>`;s+=lbl(x,176,lab,{a:'middle',b:1})+lbl(x,188,sub,{a:'middle',size:8});return s};
+ b+=seg(60,'#F3E9CF',1,'YOUNG','soaks water in')+seg(160,'#D9C29A',0,'MATURING','waxy layer forming')+seg(260,'#9C7A4C',0,'MATURE','a pipe, still carries');
+ b+=arrow(84,90,132,90,'#8C7A55')+arrow(184,90,232,90,'#8C7A55');
+ b+=lbl(160,10,'brown is age, not death: squeeze it',{a:'middle',b:1,c:'#D8463C'});return T(320,212,b,'An aerial root ageing from white to brown')},
+rtwo:()=>{const f=fk();let b=`<rect x="120" y="10" width="22" height="182" rx="4" fill="#C9B48A" stroke="#8C7A55"/>`;
+ b+=stem([[152,192],[150,120],[152,60],[150,12]],5);
+ [[150,120,24],[152,60,30]].forEach(([x,y,r],i)=>{b+=leaf({x,y,rot:r,k:f.k,v:f.v,s:.38,pet:12,seed:'rt'+i});b+=node(x,y)});
+ [[150,122],[152,62]].forEach(([x,y])=>{b+=`<path d="M${x-2} ${y+2}q-6 2 -9 9" stroke="#B59A6A" stroke-width="2.4" fill="none"/><path d="M${x-2} ${y+5}q-5 4 -9 12" stroke="#B59A6A" stroke-width="2" fill="none"/>`});
+ b+=`<path d="M154 124C176 140 182 170 186 196" stroke="#CDB283" stroke-width="3" fill="none"/><path d="M186 190q1 4 0 7" stroke="#F3E9CF" stroke-width="3"/>`;
+ b+=lbl(28,52,'ANCHOR ROOTS',{b:1,to:[140,66]});b+=lbl(28,63,'short, hug the bark',{size:8});
+ b+=lbl(204,150,'FEEDER ROOT',{b:1,to:[180,162]});b+=lbl(204,161,'long, heads down',{size:8});b+=lbl(204,172,'for water + soil',{size:8});
+ b+=lbl(28,180,'jobs can overlap;',{size:8});b+=lbl(28,191,'length alone is no proof',{size:8});return T(320,200,b,'Anchor roots grip the pole, a feeder root grows down')},
+rnew:()=>{let b=`<path d="M20 70C90 74 160 92 300 130" stroke="#9C7A4C" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+ [[110,82,8],[180,98,-6],[240,114,10]].forEach(([x,y,r],i)=>{b+=`<path d="M${x} ${y+4}q${r} 20 ${r*.4} ${34+i*6}" stroke="#F3E9CF" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="${x+r*.4}" cy="${y+38+i*6}" r="2.6" fill="#FFFDF5"/>`});
+ b+=zoom(70,150,38,110,82,`<circle cx="70" cy="150" r="30" fill="#D9C29A" stroke="#8C7A55"/><circle cx="70" cy="150" r="13" fill="#FBF6EA" stroke="#8A6A3A" stroke-width="1.6"/><path d="M70 150L70 112" stroke="#F3E9CF" stroke-width="7" stroke-linecap="round"/><circle cx="70" cy="150" r="4" fill="#7FA05A"/>`);
+ b+=lbl(150,40,'OLD BROWN ROOT',{b:1,to:[150,82]});b+=lbl(196,176,'NEW WHITE BRANCHES',{b:1,to:[228,150]});
+ b+=lbl(118,186,'starts deep inside, pushes out',{size:8});return T(320,208,b,'New white branch roots growing out of an old brown root')},
+rsense:()=>{let b=`<rect x="0" y="104" width="320" height="76" fill="#DCEEF6"/><rect x="0" y="20" width="320" height="84" fill="#FFFDF5"/>`;
+ b+=`<path d="M20 100H300" stroke="#E2D2A8" stroke-width="9" stroke-linecap="round"/>`;
+ [60,95,130,165,200,235,270].forEach((x,i)=>{b+=`<path d="M${x} 104q${i%2?4:-4} 16 ${i%2?2:-2} ${26+(i%3)*6}" stroke="#F3E9CF" stroke-width="3" fill="none" stroke-linecap="round"/>`});
+ b+=lbl(16,40,'AIR SIDE',{b:1});b+=lbl(16,52,'almost no branches',{size:8});b+=lbl(16,160,'WET SIDE',{b:1,c:'#2C6E7A'});b+=lbl(16,172,'branches form here',{size:8});
+ b+=lbl(160,14,'hydropatterning: maize, rice, Arabidopsis',{a:'middle',size:8});return T(320,186,b,'A root lying on a wet surface branches only on the wet side')},
+rair:()=>{let b='';
+ b+=jar(26,50,{w:100,h:120,lvl:112,inside:roots(76,150,{n:5,len:18,c:'#B89A6A'})+cutting(76,152,{s:.36,rot:0})});
+ b+=jar(186,50,{w:100,h:120,lvl:70,inside:roots(236,150,{n:5,len:18})+cutting(236,152,{s:.36,rot:0})+[0,1,2,3,4,5].map(i=>`<circle cx="${222+(i%3)*12}" cy="${158-i*13}" r="${2+(i%2)}" fill="#FFFFFF" stroke="#9BC3D6" stroke-width=".8"/>`).join('')});
+ b+=badge(76,38,false)+badge(236,38,true);
+ b+=lbl(76,188,'still, warm, filled to the top',{a:'middle',b:1});b+=lbl(76,200,'oxygen runs out: rot',{a:'middle',size:8});
+ b+=lbl(236,188,'fresh or bubbled, air gap',{a:'middle',b:1});b+=lbl(236,200,'roots can breathe',{a:'middle',size:8});return T(320,222,b,'Stagnant full water versus fresh water with bubbles and an air gap')},
+rtaro:()=>{let b='';const sec=(cx,holes)=>{let s=`<circle cx="${cx}" cy="86" r="56" fill="#F6EEDB" stroke="#B9A37A" stroke-width="1.2"/>`;
+  if(holes){for(let a=0;a<360;a+=30){const r=a*Math.PI/180;s+=`<ellipse cx="${(cx+36*Math.cos(r)).toFixed(1)}" cy="${(86+36*Math.sin(r)).toFixed(1)}" rx="9" ry="6" transform="rotate(${a} ${(cx+36*Math.cos(r)).toFixed(1)} ${(86+36*Math.sin(r)).toFixed(1)})" fill="#FFFFFF" stroke="#D2BE92" stroke-width=".7"/>`}}
+  else{[24,36,46].forEach(rr=>{for(let a=0;a<360;a+=360/(rr/2.6)){const r=a*Math.PI/180;s+=`<circle cx="${(cx+rr*Math.cos(r)).toFixed(1)}" cy="${(86+rr*Math.sin(r)).toFixed(1)}" r="5" fill="#FBF5E6" stroke="#D2BE92" stroke-width=".6"/>`}})}
+  s+=`<circle cx="${cx}" cy="86" r="13" fill="#FBF6EA" stroke="#8A6A3A" stroke-width="1.6"/>`;return s};
+ b+=sec(80,0)+sec(240,1);
+ b+=lbl(80,160,'PACKED CELLS',{a:'middle',b:1});b+=lbl(80,172,'most roots',{a:'middle',size:8});
+ b+=lbl(240,160,'AIR CHANNELS',{a:'middle',b:1,c:'#2C6E7A'});b+=lbl(240,172,'aerenchyma: oxygen travels down',{a:'middle',size:8});
+ b+=lbl(160,192,'taro made these in flooding; not every kind equally',{a:'middle',size:8});return T(320,212,b,'Root cross-sections: packed cells versus air channels')},
+rattach:()=>{const f=fk();let b=stem([[10,40],[90,44],[170,40],[250,46],[312,42]],5);
+ [[70,43],[170,40],[260,46]].forEach(([x,y],i)=>{b+=leaf({x:x+14,y,rot:-30+i*8,k:f.k,v:f.v,s:.3,pet:8,seed:'at'+i});b+=node(x,y)});
+ b+=`<path d="M70 46C68 80 72 110 70 140" stroke="#B59A6A" stroke-width="3" fill="none"/>`;
+ b+=`<path d="M170 43C168 70 172 96 170 120" stroke="#B59A6A" stroke-width="3" fill="none"/><ellipse cx="170" cy="104" rx="24" ry="30" fill="#A9B96E" stroke="#6E7F3E" stroke-width="1" opacity=".85"/>`;
+ for(let i=0;i<10;i++)b+=`<path d="M${154+(i%5)*7} ${86+Math.floor(i/5)*20}q3 4 6 0" stroke="#6E7F3E" stroke-width=".8" fill="none"/>`;
+ b+=`<path d="M260 49C258 80 262 106 260 136" stroke="#B59A6A" stroke-width="3" fill="none"/><rect x="248" y="112" width="24" height="44" rx="4" fill="#E3F3F6" fill-opacity=".6" stroke="#6E9BA8"/><rect x="249" y="124" width="22" height="31" fill="#BFE0EA" opacity=".7"/>`;
+ b+=lbl(70,164,'A',{a:'middle',b:1})+lbl(70,176,'leave it',{a:'middle',size:8});
+ b+=lbl(170,164,'B',{a:'middle',b:1})+lbl(170,176,'damp moss, loose',{a:'middle',size:8});
+ b+=lbl(260,174,'C',{a:'middle',b:1})+lbl(260,186,'tip in water',{a:'middle',size:8});
+ b+=lbl(130,202,'still attached: the mother keeps feeding all three',{a:'middle',size:8});return T(320,214,b,'Three aerial roots on one vine: left alone, wrapped in damp moss, tip in water')}
+});
 const FSC={
 vine:()=>{let b=vineScene({glow:1});b+=cut(92,VINE_Y+2,26);b+=lbl(160,40,'climbs and trails',{a:'middle',b:1});b+=lbl(160,160,'a node with a leaf = a new plant',{a:'middle',size:9});return T(320,176,b,'Vining aroids')},
 clump:()=>{let b=pot(110,130,100,50);[[140,-24],[160,0],[182,22]].forEach(([x,r],i)=>{b+=stem([[x,128],[x+r*.6,70]],4,'#7FA05A');b+=leaf({x:x+r*.6,y:70,rot:r,k:i==1?'round':'arrow',v:i==1?'silver':'dark',s:.38,seed:'cl'+i})});b+=corm(240,160,{rx:10,ry:8});b+=lbl(240,184,'pup or corm',{a:'middle',size:8,b:1});b+=lbl(160,198,'grows from the base: divide, don\'t snip',{a:'middle',b:1});return T(320,206,b,'Clumping aroids')},
@@ -99,13 +165,13 @@ const Q=[
 ['wilt','My cutting wilted. Will it come back?','Green comes back. Brown doesn\'t.','A cutting has no roots to drink yet. Once roots form, green leaves firm up.',null,'cr'],
 ['time','How long until roots?','1 to 4 weeks.','Warm Bali room: leafy cuttings 1 to 2 weeks, bare nodes 2 to 4, first new leaf 3 to 8.',['Pothos buds break in 2 to 3 weeks; rooting in 3 to 4.','UF/IFAS EP151','https://edis.ifas.ufl.edu/publication/EP151'],'cv'],
 ['smallbig','Why small leaves first, then bigger?','Roots first, size later.','Early leaves come out small while roots catch up. Climbing makes them bigger again.',['Growers who want big-leaf pothos take tip cuttings from plants grown up a pole.','UF/IFAS EP151','https://edis.ifas.ufl.edu/publication/EP151'],'cv'],
-['soil','When do I move it to soil?','Roots 3 to 5 cm. Or never.','Water roots and soil roots are built differently. Expect a week or two of sulking.',null,'ci'],
+['soil','When do I move it to soil?','Roots 3 to 5 cm. Or never.','Old water roots don\'t switch: some keep working, some fade, and new roots grow built for soil. Expect a week or two of sulking.',null,'ci'],
 ['layer','Can I root it still attached?','Yes: layering.','Pin a node onto damp soil or moss. It roots while the mother still feeds it.',['Monstera vines with aerial roots, buried 5 to 8 cm at the first node, root with high success.','UConn Home & Garden','https://homegarden.cahnr.uconn.edu/factsheets/monstera/'],'cr']]],
 ['Water life','Your glasses and vases.',[
 ['under','Can a pothos live fully underwater?','Roots under, leaves up.','Roots and nodes live underwater for years. Leaves need air.',null,'ci'],
 ['change','How often do I change the water?','Every 3 to 7 days.','Just converted: 1 to 3 days. Cloudy or smelly: now. Bali: never past 7 (mosquitoes).',null,'ci'],
 ['which','Which plants can live in water?','Pothos, philodendron, Syngonium.','Not the shamrock: its bulbs rot.',null,'cr'],
-['food','Do water plants need food?','Yes, once rooted.','Water has no minerals. Quarter-strength AB Mix every 2 to 3 weeks.',null,'cr'],
+['food','Do water plants need food?','Yes, once rooted.','Water has no minerals. Quarter-strength AB Mix every 2 to 3 weeks is a starting point; adjust to root size, warmth and how fast it grows.',null,'cr'],
 ['ab','How much AB Mix?','1.25 ml A + 1.25 ml B per litre.','That is quarter strength if the label says 5 ml each. Add them separately.',null,'cr'],
 ['granule','Blue granules in the vase?','Crumb in a big glass: fine. Granule in a vial: too strong.','Mutiara is not a full hydroponic feed. Size and water volume decide.',null,'cr']]],
 ['Roots','What is normal.',[
@@ -114,6 +180,16 @@ const Q=[
 ['hairs','Do root hairs grow back?','New ones, yes.','Each root hair lives days to weeks. The root tip makes fresh ones all the time.',['Root hairs work for days or weeks; new ones form continuously as the tip grows.','UC ANR','https://ucanr.edu/blog/nursery-and-flower-grower/article/take-closer-look-roots'],'cv'],
 ['burnt','Burnt-looking base at the aerial roots?','Usually an old scar.','Press it. Firm and unchanged: fine. Soft or black inside: trim to clean tissue.',null,'ci'],
 ['ear','Elephant ear base going soft?','Check the corm.','Keep the crown above water. Remove only mush. A firm corm regrows.',null,'ci']]],
+['How roots work','The science behind your glasses.',[
+['rinside','What is inside a root?','Skin, sponge, checkpoint, pipes.','Skin cells and their hairs take water in. The cortex stores and passes it on. The endodermis is a checkpoint that chooses what reaches the pipes. Just inside it, the pericycle is where new branch roots start. Xylem carries water up; phloem brings sugar down from the leaves. This is a young root in general; aroid roots vary in detail.',null,'cv'],
+['rzones','Which part of a root drinks?','Just behind the tip.','The cap shields the tip and senses gravity. Behind it cells divide, then stretch. The root hair zone, a little further back, takes in most water. Older parts mostly carry it. That is why a broken tip slows a root down.',['Root hairs work for days or weeks; new ones form continuously as the tip grows.','UC ANR','https://ucanr.edu/blog/nursery-and-flower-grower/article/take-closer-look-roots'],'cv'],
+['rbrown','Why do aerial roots go brown and hard?','Age, not death.','As a root matures it lays down suberin (a waxy waterproofing, the same stuff as cork) and lignin (a stiffener). Less water soaks in through its sides, but water still flows along it inside like a pipe. Brown and firm is normal. Brown and mushy, or skin that slides off, is rot.',['Suberin barriers in the root skin seal the old part of the root, so oxygen and water move along it instead of leaking out.','Breeding Science 2021 (review)','https://pmc.ncbi.nlm.nih.gov/articles/PMC7973497'],'cv'],
+['rtwo','Are all aerial roots the same?','Grippers and reachers.','Anchor roots are short and hug bark (or your pole). Feeder roots grow long and head down toward soil or water. Jobs overlap, and length alone does not prove which one you have. Velvet\'s node with five strands is most likely a cluster of grippers, with any long one acting as a reacher.',['Epipremnum climbs trees with a network of clasping aerial roots.','NParks Flora and Fauna Web','https://www.nparks.gov.sg/florafaunaweb/flora/1/3/1393'],'cr'],
+['rnew','Can an old brown root grow water roots?','Yes, from the inside.','New branch roots start deep inside an existing root and push out through it. So a firm brown root can sprout fresh white branches in water. That is why you keep firm old roots when moving a plant from soil to water: they carry water while the new ones grow.',null,'cv'],
+['rsense','Do roots know where the water is?','Yes, side by side.','A root touching a wet surface on one side grows its branches on that side, and hardly any on the air side. The plant makes and moves more auxin where it is wet. Shown in maize, rice and Arabidopsis young root tips; nobody has tested an old Micans root, so treat it as a good reason to try, not a promise.',['Lateral roots form on the side of the root touching water, steered by local auxin; seen in Arabidopsis, maize and rice.','Bao et al. 2014, PNAS','https://pmc.ncbi.nlm.nih.gov/articles/PMC4078807'],'cv'],
+['rair','Why do roots rot in water or soggy soil?','They suffocate.','Roots burn oxygen for energy, day and night. Still water holds little, warm water holds less, and microbes use it up. Waterlogged soil is the same: the air gaps fill with water. Change water often, leave an air gap, or add an aquarium bubbler.',['Roots need oxygen to grow and take up water; too little causes root asphyxiation and rot.','UC IPM, Aeration deficit','https://ipm.ucanr.edu/home-and-landscape/aeration-deficit/'],'cv'],
+['rtaro','Why can elephant ears sit in water?','Some build snorkels.','Taro (Colocasia) roots can form aerenchyma, air channels that carry oxygen down to the tips. Not every kind does it equally: in one test two taro types made them every time, three Hawaiian ones only sometimes. Alocasia is fussier: keep the crown above water.',['Under flooding, taro roots formed aerenchyma; consistently in two of five cultivars, occasionally in the others.','Abiko and Miyasaka 2020, J Plant Research','https://pubmed.ncbi.nlm.nih.gov/31720886'],'cv'],
+['rattach','Can I train Velvet\'s aerial roots into water before cutting?','Yes: the safe experiment.','Leave the vine whole, so the mother keeps feeding. Pick three similar nodes. A: leave alone. B: wrap loosely in damp sphagnum (damp, not dripping, not sealed). C: guide the living tip into a small tube of water. Check days 0, 3, 7, 14, 21: new white tips, length, new branches, any mush. Moisture first; add a rooting hormone later as a separate test, so you know what worked.',null,'ci']]],
 ['Bottles','What is in them.',[
 ['b1','Can I use vitamin B1 (Liquinox)?','Yes, as a dip.','The NAA inside is the rooting part. 1 to 2 ml per litre, not permanent vase water.',['Marble Queen cuttings dipped in 500 mg/L IBA (a cousin of NAA) rooted earlier with more roots.','Indonesian J. Applied Research, 2023','https://iojs.unida.ac.id/index.php/IJAR/article/view/360'],'cr'],
 ['taiwan','Why is the Taiwan one so popular?','No proof it\'s better.','Cheap, everywhere, and it holds a real rooting hormone, so people see results.',null,'ci'],

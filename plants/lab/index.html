@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- Plants Lab v2 (3 Dec 2026, built on v1, kept): real Commons photos in the corner of each drawing (tap to enlarge with caption and credit) and a Real labs gallery.
+<!-- Plants Lab v3 (5 Dec 2026, built on v2, kept): science corrections from the review addendum: hormone dial is the Skoog and Miller tobacco model, not a universal rule; callus is not blank cells; not every cell can regrow a plant; jar is very humid, not proven 100%; Thai Constellation stability reported, not proven at cell level; banana off-type rate labelled as bananas only. Design untouched.
+     Plants Lab v2 (3 Dec 2026, built on v1, kept): real Commons photos in the corner of each drawing (tap to enlarge with caption and credit) and a Real labs gallery.
      Plants Lab v1 (3 Dec 2026): tissue culture explained, phone first. Hero: one piece of leaf multiplying (interactive arithmetic);
      the hormone dial (Skoog and Miller 1957); five stages with drawings; what is in the jelly (MS 1962); cutting vs seed vs tissue culture;
      why plantlets die when deflasked (open stomata) and how to deflask; clone but not always (somaclonal variation, chimeras, Thai Constellation);
@@ -92,7 +93,7 @@ p{margin:5px 0}a{color:#5271FF}
 <div>
 <p class="kick" style="margin-top:12px">THE FASCINATING PART</p>
 <h2>One piece of leaf, a million plants</h2>
-<p class="lead">Almost every living cell in a plant still carries the instructions for the whole plant. Put a few of those cells in a sealed jar of sugar jelly, tell them with two hormones what to become, and they grow a new plant. Then each new shoot is cut up and does it again.</p>
+<p class="lead">Most living plant cells still carry the instructions for the whole plant, though only some tissues can actually be coaxed into regrowing one. Put a few of the right cells in a sealed jar of sugar jelly, tell them with two hormones what to become, and they grow a new plant. Then each new shoot is cut up and does it again.</p>
 <div class="big" id="cnt">1<small>plantlet · week 0</small></div>
 <p class="note" style="margin-top:8px"><span class="tag ta">arithmetic</span>Slide the cycles. Shoots per cycle and weeks per cycle vary by plant and lab; ×3 or ×5 every 5 weeks is an illustration, not a lab's real number. For a sense of scale: one orchid shoot tip gave several hundred plants in an early lab report, and Florida growers say more than half of tropical foliage crops are now made this way.</p>
 </div>
@@ -100,11 +101,11 @@ p{margin:5px 0}a{color:#5271FF}
 
 <p class="kick">THE HORMONE DIAL</p>
 <h2>Two hormones decide root or shoot</h2>
-<p class="lead">Auxin says <b>roots</b>. Cytokinin says <b>shoots</b>. Equal amounts make neither: just a lump of blank cells called callus. Same piece of tissue, only the ratio changes.</p>
+<p class="lead">Auxin says <b>roots</b>. Cytokinin says <b>shoots</b>. In the classic tobacco test, a middle ratio gave callus: a lump of fast-dividing cells. Same piece of tissue, only the ratio changed. In real labs the amounts, the tissue and the plant's own hormones matter as much as the ratio.</p>
 <div class="hero">
 <div><div class="stage" id="dial"></div>
 <div class="ctl"><label>AUXIN <input type="range" id="hr" min="0" max="100" value="50" aria-label="Auxin to cytokinin ratio"> CYTOKININ</label></div></div>
-<div class="card" style="margin-top:8px"><p id="dialtxt" style="font-size:15px"></p><p class="note"><span class="tag tv">verified</span>Skoog and Miller showed this on tobacco stem pieces in 1957: a high auxin to cytokinin ratio gave roots, a low one gave shoots, a middle one gave callus. Labs still steer every plant this way.</p></div>
+<div class="card" style="margin-top:8px"><p id="dialtxt" style="font-size:15px"></p><p class="note"><span class="tag tv">verified</span>Skoog and Miller showed this on tobacco stem pieces in 1957: a high auxin to cytokinin ratio gave roots, a low one gave shoots, a middle one gave callus. Labs still use the idea as a starting point, then tune doses plant by plant; it is a model from tobacco, not a rule for every species.</p></div>
 </div>
 
 <p class="kick">FIVE STAGES · SWIPE</p>
@@ -116,7 +117,7 @@ p{margin:5px 0}a{color:#5271FF}
 <div class="gal" id="gal"></div>
 
 <p class="kick">WHAT IS IN THE JELLY</p>
-<h2>A complete meal, so the plant does not have to work</h2>
+<h2>A complete meal, so the plantlet can lean on sugar</h2>
 <div class="hero">
 <div class="fig" id="jelly"></div>
 <div class="card" style="margin-top:8px">
@@ -156,9 +157,9 @@ p{margin:5px 0}a{color:#5271FF}
 <h2>Why Thai Constellation clones and Albo does not</h2>
 <div class="two" id="var"></div>
 <div class="card" style="margin-top:8px">
-<p style="font-size:14.5px"><b>Thai Constellation</b> was made in a tissue culture lab in Thailand and reached shops in 2020. Its cream is written into every cell, so every clone carries it and it does not fully revert.</p>
+<p style="font-size:14.5px"><b>Thai Constellation</b> was made in a tissue culture lab in Thailand and reached shops in 2020. Growers report every clone carries its speckle and it rarely reverts; whether the change sits in every cell hasn't been published.</p>
 <p style="font-size:14.5px"><b>Monstera Albo</b> is a chimera: white cells and green cells side by side in one plant. Cut it into tiny pieces and many pieces are all green or all white, so the pattern falls apart. Botanists call this chimeral segregation.</p>
-<p style="font-size:14.5px"><b>Somaclonal variation:</b> the stress of the jar can change the plant itself. The longer a line stays in culture and the more often it is cut up, the more off-types appear, especially from callus. In bananas, 6 to 38% of tissue culture plants have come out as off-types.</p>
+<p style="font-size:14.5px"><b>Somaclonal variation:</b> the stress of the jar can change the plant itself. The longer a line stays in culture and the more often it is cut up, the more off-types appear, especially from callus. In bananas, 6 to 38% of tissue culture plants have come out as off-types (a banana figure, not a prediction for aroids).</p>
 <p class="note"><span class="tag tr">reported</span>Thai Constellation origin per plant sellers and guides. <span class="tag tv">verified</span>Somaclonal variation and the banana range from published reviews.</p>
 </div>
 
@@ -181,7 +182,7 @@ p{margin:5px 0}a{color:#5271FF}
 <details><summary>Explant</summary><p>The piece cut from the mother plant to start a culture: a shoot tip, a bud, a bit of leaf or stem.</p></details>
 <details><summary>In vitro</summary><p>"In glass": inside the jar. Ex vitro means outside it, in real air.</p></details>
 <details><summary>Meristem</summary><p>The tiny growing point at a shoot tip. Its cells divide fastest and often carry no virus yet.</p></details>
-<details><summary>Callus</summary><p>A lump of blank, undecided cells. Can be pushed into roots or shoots, but is where most off-types start.</p></details>
+<details><summary>Callus</summary><p>A lump of fast-dividing cells, not organised into roots or shoots yet (and not all identical). Can be pushed into roots or shoots, but is where most off-types start.</p></details>
 <details><summary>Subculture</summary><p>Cutting the new shoots apart and moving them to fresh jelly. Each round multiplies the plants.</p></details>
 <details><summary>PLB</summary><p>Protocorm-like body: the little green bead orchids and some aroids form in culture. Each one can become a plant.</p></details>
 <details><summary>Deflask</summary><p>Taking plantlets out of the jar and hardening them to real air.</p></details>
@@ -248,7 +249,7 @@ function drawDial(v){const t=v/100;const root=Math.max(0,1-t*2.2),shoot=Math.max
  const lab=t<.36?'ROOTS':t>.64?'SHOOTS':'CALLUS';s+=`<text x="200" y="40" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" font-weight="600" letter-spacing="2" fill="#E0574F">${lab}</text>`;
  s+=`<rect x="40" y="60" width="320" height="10" fill="url(#gr)" stroke="${LINE}"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#F2C28A"/><stop offset="1" stop-color="#9FC79B"/></linearGradient></defs><path d="M${40+t*320} 56v18" stroke="${LINE}" stroke-width="3"/><text x="40" y="88" font-family="JetBrains Mono,monospace" font-size="9" fill="${INK}">MORE AUXIN</text><text x="360" y="88" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9" fill="${INK}">MORE CYTOKININ</text>`;
  $('dial').innerHTML=`<svg viewBox="0 0 400 400" role="img" aria-label="Tissue on jelly growing ${lab.toLowerCase()}">${s}</svg>`;
- $('dialtxt').innerHTML=t<.36?'<b>Mostly auxin:</b> the piece puts out roots. Labs use this in the last stage, so the plantlet can drink before it leaves the jar.':t>.64?'<b>Mostly cytokinin:</b> buds wake up and shoots pile up. This is the multiplication stage, where one shoot becomes a clump.':'<b>Balanced:</b> no roots, no shoots, just callus, a pale lump of cells that have forgotten what they were. Useful, but it is where most mutant off-types come from.'}
+ $('dialtxt').innerHTML=t<.36?'<b>Mostly auxin:</b> the piece puts out roots. Labs use this in the last stage, so the plantlet can drink before it leaves the jar.':t>.64?'<b>Mostly cytokinin:</b> buds wake up and shoots pile up. This is the multiplication stage, where one shoot becomes a clump.':'<b>In between:</b> often callus, a pale lump of fast-dividing cells that are not organised into roots or shoots yet. Useful, but it is where most off-types come from. (Tobacco model: other plants shift the balance point.)'}
 $('hr').oninput=e=>{drawDial(+e.target.value);$('dial').insertAdjacentHTML('beforeend',corner('callus','REAL CALLUS'))};
 /* ---------- 3. stages ---------- */
 const ST=[['0','Pick the mother','A healthy, pest-free plant, kept clean and dry for weeks before cutting.',s=>s+leaf(135,150,.95,-6,'#3F8A4A','m0')+`<path d="M80 150H190L182 182H88Z" fill="#D9A27A" stroke="${LINE}"/><path d="M160 60l40-24" stroke="#E0574F" stroke-width="1.6" stroke-dasharray="3 3"/><circle cx="135" cy="70" r="14" fill="none" stroke="#E0574F" stroke-width="1.6"/><text x="210" y="40" font-family="JetBrains Mono,monospace" font-size="9" fill="#E0574F">SHOOT TIP</text>`,'Bacteria and fungi hiding inside the tissue ruin the jar later.'],
@@ -259,7 +260,7 @@ const ST=[['0','Pick the mother','A healthy, pest-free plant, kept clean and dry
 $('stages').innerHTML=ST.map(([n,t,x,f,w])=>`<div class="st"><svg viewBox="0 0 270 200" aria-hidden="true">${f(`<rect width="270" height="200" fill="#FFFFF0"/>`)}</svg><div><em>STAGE ${n}</em><b>${t}</b><p>${x}</p><p class="w">${w}</p></div></div>`).join('');
 /* ---------- 4. jelly ---------- */
 (function(){let s=`<rect width="400" height="300" fill="#FFFFF0"/>`;s+=jar(130,50,140,210,(cx,t,b)=>tuft(cx,b,2.6,'j'));
- const P=[[150,230,'SUGAR 30 g','food instead of light',18,200],[250,215,'AGAR 7 g','seaweed jelly',282,170],[180,245,'SALTS 4.4 g','N, K, Ca, iron',18,262],[200,178,'HORMONES','mg amounts',282,110],[240,60,'SEALED LID','sterile, 100% humid',282,40]];
+ const P=[[150,230,'SUGAR 30 g','food instead of light',18,200],[250,215,'AGAR 7 g','seaweed jelly',282,170],[180,245,'SALTS 4.4 g','N, K, Ca, iron',18,262],[200,178,'HORMONES','mg amounts',282,110],[240,60,'SEALED LID','clean inside, very humid',282,40]];
  P.forEach(([x,y,a,b,lx,ly])=>{const right=lx>200;s+=`<path d="M${x} ${y}L${right?lx-4:lx+104} ${ly+5}" stroke="${LINE}" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="4.5" fill="none" stroke="${LINE}" stroke-width="1.3"/><circle cx="${x}" cy="${y}" r="1.5" fill="${LINE}"/><rect x="${lx}" y="${ly-4}" width="${a.length*6.4+8}" height="13" fill="#F7E7A8" stroke="${LINE}" stroke-width=".7"/><text x="${lx+4}" y="${ly+6}" class="pin" fill="${INK}">${a}</text><text x="${lx}" y="${ly+21}" font-family="Hanken Grotesk,sans-serif" font-size="10.5" fill="${INK}">${b}</text>`});
  $('jelly').innerHTML=`<svg viewBox="0 0 400 300" role="img" aria-label="A culture jar with its jelly ingredients labelled">${s}</svg>`})();
 /* ---------- 5. compare ---------- */
@@ -278,7 +279,7 @@ $('stages').innerHTML=ST.map(([n,t,x,f,w])=>`<div class="st"><svg viewBox="0 0 2
 (function(){const grid=(f)=>{let s=`<rect width="180" height="150" fill="#FFFFF0"/>`;for(let i=0;i<48;i++){const x=(i%8)*21+6,y=Math.floor(i/8)*22+8;s+=`<rect x="${x}" y="${y}" width="20" height="21" fill="${f(i)}" stroke="${LINE}" stroke-width=".4"/>`}return s};
  const tc=grid(i=>'#5E9A4E')+Array.from({length:48},(_,i)=>{const x=(i%8)*21+6,y=Math.floor(i/8)*22+8;return`<circle cx="${x+6+(i*7)%9}" cy="${y+7+(i*5)%8}" r="2.6" fill="#F1EEDA"/><circle cx="${x+14-(i*3)%6}" cy="${y+15-(i*4)%5}" r="1.8" fill="#F1EEDA"/>`}).join(''),ch=grid(i=>(i%8<3)?'#F6F4E8':'#4E8F45');
  const cut=`<path d="M6 76H174M90 8V140" stroke="#E0574F" stroke-width="2" stroke-dasharray="5 4"/>`;
- $('var').innerHTML=`<div class="fig"><svg viewBox="0 0 180 150" aria-hidden="true">${tc}${cut}</svg><p><b>Thai Constellation:</b> the speckle is in every cell's genes. Every piece still speckles.</p></div><div class="fig"><svg viewBox="0 0 180 150" aria-hidden="true">${ch}${cut}</svg><p><b>Albo:</b> white and green cells in patches. Cut small, pieces come out all one colour.</p></div>`})();
+ $('var').innerHTML=`<div class="fig"><svg viewBox="0 0 180 150" aria-hidden="true">${tc}${cut}</svg><p><b>Thai Constellation:</b> the speckle is reported to come through in every piece.</p></div><div class="fig"><svg viewBox="0 0 180 150" aria-hidden="true">${ch}${cut}</svg><p><b>Albo:</b> white and green cells in patches. Cut small, pieces come out all one colour.</p></div>`})();
 /* boot */
 const css=document.createElement('style');css.textContent='@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}g[style*="pop"]{transform-box:fill-box;transform-origin:center}';document.head.appendChild(css);
 drawMult();drawDial(50);

@@ -59,7 +59,7 @@ function cleanArt(){let s=`<rect width="340" height="150" fill="#FFFFF4"/>`;
 function careArt(){const A={light:lightArt,water:waterArt,root:rootArt};document.querySelectorAll('[data-anim]').forEach(d=>{const f=A[d.dataset.anim];if(f&&!d.dataset.v11){d.innerHTML=f();d.dataset.v11=1}});
  document.querySelectorAll('figure.dg svg').forEach(sv=>{if(/Spray bottle/.test(sv.getAttribute('aria-label')||'')&&!sv.dataset.v11){const w=document.createElement('div');w.innerHTML=cleanArt();const n=w.firstChild;n.dataset.v11=1;sv.replaceWith(n)}})}
 /* ---------- Darwin tree ---------- */
-const TR=['Land plants',[{n:'Mosses',x:'Mosses (Bryophyta): no roots and no veins. The oldest land-plant branch on this tree.'},{n:'Ferns',x:'Ferns: veins but no seeds; they spread by spores. Boston fern, bird\'s nest fern.'},
+const TR=['Land plants',[{n:'Mosses',x:'Mosses (Bryophyta): no true roots (only root-like rhizoids) and no veins. They branched off early, but today\'s mosses are not ancestors or less evolved: they have been evolving just as long.'},{n:'Ferns',x:'Ferns: veins but no seeds; they spread by spores. Boston fern, bird\'s nest fern.'},
  ['Seed plants',[{n:'Conifers and cycads',x:'Gymnosperms: seeds without a fruit around them. Pines, cycads.'},
   ['Flowering plants',[{n:'Peperomia',x:'Peperomia (pepper family, Piperaceae): an older branch near magnolias, not a succulent and not an aroid.'},
    ['Monocots',[
