@@ -1,4 +1,5 @@
-/* Plants Learn v12 (5 Dec 2026): new group How roots work (9 picture questions: inside a root, root zones, brown roots, anchor vs feeder, new branches from old roots, hydropatterning, oxygen, taro air channels, attached-root experiment), research linked.
+/* Plants Learn v13 (6 Dec 2026): new group Nodes and buds (11 picture questions: node anatomy, meristems, apical dominance and the sugar finding, cutting the tip, why pothos won't bush, rooted leaves that never grow, leaf-only plants, how a cut makes roots, Skoog-Miller auxin:cytokinin, routes without a node, waking a bud), research linked.
+   Plants Learn v12 (5 Dec 2026): new group How roots work (9 picture questions: inside a root, root zones, brown roots, anchor vs feeder, new branches from old roots, hydropatterning, oxygen, taro air channels, attached-root experiment), research linked.
    Plants Learn v10 (2 Dec 2026): picture-first Learn. Every question opens to a drawing, then a short answer,
    then the research, then the rule for each plant family. Style picker (A Botanical, B Soft, C Realistic) and
    a plant focus picker that redraws the pictures for one plant at a time. Families section = general knowledge template. */
@@ -137,6 +138,104 @@ rattach:()=>{const f=fk();let b=stem([[10,40],[90,44],[170,40],[250,46],[312,42]
  b+=lbl(260,174,'C',{a:'middle',b:1})+lbl(260,186,'tip in water',{a:'middle',size:8});
  b+=lbl(130,202,'still attached: the mother keeps feeding all three',{a:'middle',size:8});return T(320,214,b,'Three aerial roots on one vine: left alone, wrapped in damp moss, tip in water')}
 });
+/* v13: Nodes, buds and regeneration (audit priority 1) */
+const bud=(x,y,o)=>{o=o||{};const s=o.s||1;return`<g transform="translate(${x} ${y}) rotate(${o.rot||0}) scale(${s})"><path d="M0 0C-4 -2 -5 -8 0 -13C5 -8 4 -2 0 0Z" fill="${o.awake?'#9CCB6A':'#C9D9A0'}" stroke="#5E7F3A" stroke-width=".9"/><path d="M0 -1C-1 -5 -1 -8 0 -11" stroke="#5E7F3A" stroke-width=".6" fill="none"/></g>`};
+const zz=(x,y)=>`<text x="${x}" y="${y}" font-size="8" font-weight="700" fill="#8A93A8" font-family="ui-sans-serif,system-ui,sans-serif">z<tspan dy="-4" font-size="6">z</tspan></text>`;
+const dish=(cx,cy,inner)=>`<ellipse cx="${cx}" cy="${cy}" rx="44" ry="30" fill="#F4F8F2" stroke="#9DB8BF" stroke-width="1.2"/><ellipse cx="${cx}" cy="${cy-2}" rx="38" ry="24" fill="#EAF1DC" stroke="#C9D6B5" stroke-width=".7"/>${inner}`;
+const blob=(cx,cy)=>`<path d="M${cx-14} ${cy+6}C${cx-18} ${cy-6} ${cx-6} ${cy-12} ${cx} ${cy-8}C${cx+8} ${cy-13} ${cx+18} ${cy-4} ${cx+13} ${cy+6}C${cx+8} ${cy+11} ${cx-8} ${cy+11} ${cx-14} ${cy+6}Z" fill="#E9E2B8" stroke="#B5A86A" stroke-width=".8"/>`;
+Object.assign(SC,{
+nnode:()=>{const f=fk();let b=stem([[10,150],[90,128],[170,112],[250,98],[312,90]],6);
+ b+=leaf({x:170,y:110,rot:-10,k:f.k,v:f.v,s:.5,pet:26,seed:'nn'});b+=node(170,113,{nub:true});b+=bud(178,108,{rot:30});
+ b+=node(90,129,{nub:false,c:'#B59E66'});b+=`<path d="M86 124q4 -5 9 -1" stroke="#7A6440" stroke-width="1.4" fill="none"/>`;b+=bud(96,124,{rot:30,s:.8});
+ b+=node(250,99,{nub:true});b+=bud(256,94,{rot:30,s:.8});
+ b+=`<path d="M100 146L160 128" stroke="#2F3A2F" stroke-width=".8"/><path d="M100 141v10M160 123v10" stroke="#2F3A2F" stroke-width=".8"/>`;
+ b+=lbl(18,20,'NODE',{b:1,to:[165,116]});b+=lbl(18,31,'the packed part: bud, root start, leaf base',{size:8});
+ b+=lbl(212,38,'AXILLARY BUD',{b:1,to:[180,102],c:'#4F7A2E'});b+=lbl(212,49,'a sleeping shoot in the',{size:8});b+=lbl(212,59,'angle above the leaf',{size:8});
+ b+=lbl(110,170,'INTERNODE',{b:1,to:[130,138]});b+=lbl(110,181,'just pipe: no bud, no roots',{size:8});
+ b+=lbl(18,84,'LEAF SCAR',{b:1,to:[90,126]});b+=lbl(18,95,'leaf gone, bud still there',{size:8});
+ b+=lbl(214,140,'ROOT START',{b:1,to:[172,124]});b+=lbl(214,151,'aerial root nub',{size:8});
+ return T(320,192,b,'A vine stem labelled: node, internode, axillary bud, leaf scar and root start')},
+nmeri:()=>{const f=fk();let b=pot(40,140,90,46);b+=stem([[85,134],[86,100],[82,66],[86,36]],5);
+ [[86,100,-34],[82,66,30]].forEach(([x,y,r],i)=>{b+=leaf({x,y,rot:r,k:f.k,v:f.v,s:.34,pet:10,seed:'nm'+i});b+=node(x,y,{nub:false});b+=bud(x+(r<0?5:-5),y-3,{rot:r<0?30:-30,s:.7})});
+ b+=leaf({x:86,y:36,rot:4,k:f.k,v:f.v,s:.2,young:true,seed:'nmt'});
+ b+=`<circle cx="86" cy="30" r="9" fill="none" stroke="#F2A93B" stroke-width="1.6" stroke-dasharray="3 2"><animate attributeName="r" values="8;11;8" dur="2.4s" repeatCount="indefinite"/></circle>`;
+ b+=zoom(236,92,58,86,30,`<rect x="176" y="32" width="122" height="122" fill="#F3F7E6"/>${Array.from({length:36},(_,i)=>{const cx=186+(i%6)*20,cy=42+Math.floor(i/6)*20,d=(i==14||i==21);return`<rect x="${cx-9}" y="${cy-9}" width="18" height="18" rx="4" fill="${d?'#DDEEC4':'#EEF5DF'}" stroke="#A9C27E" stroke-width=".8"/>${d?`<path d="M${cx} ${cy-8}V${cy+8}" stroke="#6E9A3E" stroke-width="1.2"/>`:`<circle cx="${cx}" cy="${cy}" r="2.6" fill="#C9B07A"/>`}`}).join('')}`);
+ b+=lbl(236,166,'MERISTEM',{a:'middle',b:1});b+=lbl(236,177,'tiny cells that keep dividing',{a:'middle',size:8});
+ b+=lbl(10,20,'SHOOT TIP',{b:1,to:[80,30]});b+=lbl(10,62,'BUDS',{b:1,to:[78,96]});b+=lbl(10,73,'spare tips',{size:8});
+ b+=lbl(10,200,'root tips have one too',{size:8});return T(320,208,b,'A potted plant with its shoot tip meristem zoomed in: small dividing cells')},
+napical:()=>{const f=fk();let b=stem([[10,130],[80,120],[150,112],[220,100],[290,84]],5);
+ [[80,120],[150,112],[220,100]].forEach(([x,y],i)=>{b+=leaf({x,y,rot:-14+i*4,k:f.k,v:f.v,s:.34+i*.04,pet:14,seed:'na'+i});b+=node(x,y+1);b+=bud(x+6,y-4,{rot:30,s:.7});b+=zz(x+12,y-10)});
+ b+=leaf({x:292,y:84,rot:30,k:f.k,v:f.v,s:.22,young:true,seed:'nat'});b+=`<circle cx="292" cy="82" r="10" fill="none" stroke="#F2A93B" stroke-width="1.6" stroke-dasharray="3 2"><animate attributeName="r" values="9;12;9" dur="2.4s" repeatCount="indefinite"/></circle>`;
+ [[40,146,100,138],[120,138,180,128],[200,126,262,110]].forEach(([a,c,d,e])=>b+=arrow(a,c,d,e,'#E2A43A'));
+ b+=lbl(160,166,'SUGAR PULLED TO THE GROWING TIP',{a:'middle',b:1,c:'#B07A1E'});b+=lbl(160,177,'buds below get too little to start',{a:'middle',size:8});
+ b+=lbl(310,40,'TIP IN CHARGE',{a:'end',b:1,to:[288,74]});b+=lbl(310,51,'plus auxin flowing down',{a:'end',size:8});
+ b+=lbl(14,40,'SIDE BUDS',{b:1,to:[86,110]});b+=lbl(14,51,'asleep, not dead',{size:8});
+ return T(320,188,b,'Apical dominance: the growing tip pulls sugar and keeps side buds asleep')},
+ncut:()=>{const f=fk();let b='';const v=(ox,after)=>{let s=stem([[ox,170],[ox+6,130],[ox+2,92],[ox+8,54]],5);
+  [[ox+6,130],[ox+2,92]].forEach(([x,y],i)=>{s+=leaf({x,y,rot:i?28:-30,k:f.k,v:f.v,s:.3,pet:10,seed:'nc'+ox+i});s+=node(x,y)});
+  if(!after){s+=stem([[ox+8,54],[ox+4,26]],5);s+=node(ox+8,54);s+=leaf({x:ox+4,y:26,rot:-10,k:f.k,v:f.v,s:.22,young:true,seed:'nct'});s+=cut(ox+6,46,26,90);s+=bud(ox+14,90,{rot:30,s:.7});s+=bud(ox,126,{rot:-30,s:.7})}
+  else{s+=`<path d="M${ox+3} 50h10" stroke="#8C6A3A" stroke-width="2.4"/>`;s+=stem([[ox+8,90],[ox+26,64],[ox+34,40]],4);s+=leaf({x:ox+34,y:40,rot:20,k:f.k,v:f.v,s:.24,young:true,seed:'ncn'});s+=bud(ox,126,{rot:-30,s:.7});s+=zz(ox-10,118)}
+  return s};
+ b+=v(60,0)+v(214,1);b+=arrow(120,110,180,110,'#7FA');
+ b+=lbl(66,192,'cut above a node',{a:'middle',b:1});b+=lbl(232,192,'2 to 3 weeks: top bud wakes',{a:'middle',b:1});
+ b+=lbl(214,14,'NEW SHOOT',{b:1,to:[244,46],c:'#4F7A2E'});b+=lbl(96,22,'cut here',{b:1,c:'#D8463C'});return T(320,216,b,'Cutting off the tip wakes the bud just below the cut')},
+nbushy:()=>{const f=fk();let b=pot(28,140,74,42);b+=stem([[65,134],[72,100],[110,80],[150,98],[176,140]],4);
+ [[72,100],[110,80],[150,98]].forEach(([x,y],i)=>{b+=leaf({x,y,rot:-20+i*30,k:f.k,v:f.v,s:.24,pet:8,seed:'nb'+i});b+=node(x,y,{nub:false})});
+ b+=lbl(65,196,'1 cutting = 1 long vine',{a:'middle',b:1});
+ b+=pot(206,140,90,42);[[-34,0],[-18,1],[0,2],[18,3],[34,4]].forEach(([dx,i])=>{const x=251+dx;b+=stem([[x,134],[x+dx*.3,104]],3.4);b+=leaf({x:x+dx*.3,y:104,rot:dx*.9,k:f.k,v:f.v,s:.22,pet:8,seed:'nbb'+i})});
+ b+=lbl(251,196,'5 cuttings = full pot',{a:'middle',b:1});b+=badge(251,30,true);
+ b+=lbl(160,26,'side buds rarely wake on their own',{a:'middle',size:8});return T(320,220,b,'One cutting makes a single vine; several cuttings in one pot make it full')},
+nblind:()=>{const f=fk();let b='';
+ b+=stem([[60,120],[60,88]],5)+node(60,116,{glow:1})+leaf({x:60,y:88,rot:6,k:f.k,v:f.v,s:.3,pet:8,seed:'bl1'})+roots(60,120,{n:4,len:22})+stem([[64,114],[78,92]],3)+leaf({x:78,y:92,rot:30,k:f.k,v:f.v,s:.16,young:true,seed:'bl1n'});
+ b+=badge(60,30,true)+lbl(60,176,'NODE + LEAF',{a:'middle',b:1})+lbl(60,187,'roots and a new shoot',{a:'middle',size:8});
+ b+=leaf({x:160,y:110,rot:0,k:'oval',v:'plain',s:.42,pet:22,seed:'bl2'})+roots(160,112,{n:5,len:24});
+ b+=badge(160,30,false)+lbl(160,176,'LEAF, NO NODE',{a:'middle',b:1})+lbl(160,187,'roots, never a shoot',{a:'middle',size:8});
+ b+=stem([[260,124],[260,84]],5)+`<path d="M255 124h10" stroke="#8C6A3A" stroke-width="2"/>`+lbl(282,106,'no bud',{size:8});
+ b+=badge(260,30,false)+lbl(260,176,'BARE INTERNODE',{a:'middle',b:1})+lbl(260,187,'usually rots',{a:'middle',size:8});
+ return T(320,212,b,'A node cutting grows; a leaf without a node only roots; a bare internode rots')},
+nleaf:()=>{let b='';
+ b+=leaf({x:52,y:96,rot:0,k:'round',v:'silver',s:.6,sway:false,seed:'lb'});[[44,74],[60,60],[40,52]].forEach(([x,y],i)=>b+=leaf({x,y,rot:-20+i*20,k:'round',v:'plain',s:.12,young:true,seed:'lbp'+i}));
+ b+=lbl(52,120,'BEGONIA',{a:'middle',b:1})+lbl(52,131,'cut veins',{a:'middle',size:8})+badge(52,18,true);
+ b+=`<rect x="114" y="62" width="16" height="44" rx="3" fill="#5E8A4A" stroke="#3C5E2E"/><path d="M116 70h12M116 80h12M116 90h12" stroke="#C9D9A0" stroke-width="1.4"/>`+roots(122,106,{n:4,len:14})+`<path d="M132 104q6 -14 3 -30" stroke="#6FA84E" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+ b+=lbl(124,130,'SNAKE PLANT',{a:'middle',b:1})+lbl(124,141,'leaf piece',{a:'middle',size:8})+badge(124,40,true);
+ b+=leaf({x:196,y:100,rot:-20,k:'round',v:'plain',s:.34,pet:20,sway:false,seed:'av'})+[0,1].map(i=>leaf({x:186+i*14,y:104,rot:-20+i*40,k:'round',v:'plain',s:.1,young:true,seed:'avp'+i})).join('')+roots(194,106,{n:4,len:12});
+ b+=lbl(198,130,'VIOLET',{a:'middle',b:1})+lbl(198,141,'leaf stalk',{a:'middle',size:8})+badge(196,40,true);
+ b+=leaf({x:276,y:110,rot:0,k:fk().k=='oval'?'heart':fk().k,v:fk().v,s:.4,pet:16,sway:false,seed:'ar'})+roots(276,112,{n:4,len:18});
+ b+=lbl(276,130,'POTHOS, HOYA',{a:'middle',b:1})+lbl(276,141,'roots only',{a:'middle',size:8})+badge(276,40,false);
+ b+=lbl(160,168,'only some plants can build a new bud from a leaf',{a:'middle',size:8});return T(320,190,b,'Begonia, snake plant and African violet grow new plants from a leaf; pothos and hoya leaves only root')},
+nroot:()=>{let b='';const st5=[['0 h','cut|',0],['hours','wound|seals',1],['days 1 to 3','auxin|pools',2],['days 3 to 10','root starts|inside',3],['weeks 1 to 4','roots|out',4]];
+ st5.forEach(([t,s,i])=>{const x=34+i*63;b+=stem([[x,40],[x,110]],6);b+=node(x,104,{nub:false});
+  if(i==0)b+=`<path d="M${x-9} 112h18" stroke="#D8463C" stroke-width="2"/>`;
+  if(i>=1)b+=`<rect x="${x-4}" y="109" width="8" height="4" rx="2" fill="#E9DDB0" stroke="#B5A86A" stroke-width=".6"/>`;
+  if(i==2)for(let k=0;k<7;k++)b+=`<circle cx="${x-3+(k%3)*3}" cy="${92+Math.floor(k/3)*6}" r="1.5" fill="#F2A93B"/>`;
+  if(i==3)[[-3,100],[3,96],[-2,106]].forEach(([dx,y])=>b+=`<ellipse cx="${x+dx}" cy="${y}" rx="2.2" ry="1.4" fill="#F3E9CF" stroke="#B9A37A" stroke-width=".6"/>`);
+  if(i==4)b+=roots(x,106,{n:4,len:28,grow:1});
+  b+=lbl(x,152,t,{a:'middle',b:1});s.split('|').forEach((w,j)=>b+=lbl(x,163+j*10,w,{a:'middle',size:8}));if(i<4)b+=arrow(x+12,74,x+48,74,'#C9C9B8')});
+ b+=lbl(160,20,'induction (cells switch jobs) → formation (roots grow)',{a:'middle',size:8});return T(320,196,b,'From cut to roots: wound seals, auxin pools, root starts form, roots emerge')},
+nratio:()=>{let b='';
+ b+=dish(56,90,blob(56,92)+roots(56,98,{n:6,len:18,spread:120}));b+=dish(160,90,blob(160,88)+blob(152,96)+blob(170,96));
+ b+=dish(264,90,blob(264,96)+[[-10,-20],[0,10],[10,20]].map(([dx,r],i)=>stem([[264+dx,90],[264+dx*1.4,74]],2.4)+leaf({x:264+dx*1.4,y:74,rot:r,k:'heart',v:'plain',s:.12,young:true,seed:'rt'+i})).join(''));
+ b+=lbl(56,140,'MORE AUXIN',{a:'middle',b:1})+lbl(56,151,'roots',{a:'middle',size:8});
+ b+=lbl(160,140,'BALANCED',{a:'middle',b:1})+lbl(160,151,'callus (a cell lump)',{a:'middle',size:8});
+ b+=lbl(264,140,'MORE CYTOKININ',{a:'middle',b:1})+lbl(264,151,'shoots',{a:'middle',size:8});
+ b+=`<path d="M20 170L300 176L300 178L20 184Z" fill="#E2A43A" opacity=".85"/><path d="M20 190L300 184L300 198L20 192Z" fill="#7FA05A" opacity=".85"/>`;
+ b+=lbl(24,166,'AUXIN',{b:1,c:'#B07A1E'})+lbl(24,206,'CYTOKININ',{b:1,c:'#4F7A2E'});
+ b+=lbl(160,40,'Skoog and Miller, 1957: tobacco stem tissue',{a:'middle',size:8});return T(320,218,b,'Three dishes: high auxin makes roots, balance makes callus, high cytokinin makes shoots')},
+nroutes:()=>{let b='';const tile=(x,y,t,s,art)=>`<rect x="${x}" y="${y}" width="100" height="96" rx="4" fill="#FFFFF4" stroke="#E3E0BF"/>${art}${lbl(x+50,y+80,t,{a:'middle',b:1})}${lbl(x+50,y+90,s,{a:'middle',size:7})}`;
+ b+=tile(6,6,'DIVISION','split a clump',pot(26,46,60,26)+leaf({x:44,y:40,rot:-20,k:'round',v:'silver',s:.2,sway:false,seed:'d1'})+leaf({x:68,y:40,rot:20,k:'round',v:'silver',s:.2,sway:false,seed:'d2'})+`<path d="M56 14v58" stroke="#E0574F" stroke-dasharray="3 2"/>`);
+ b+=tile(110,6,'CORMELS','Alocasia baby bulbs',corm(150,44,{rx:16,ry:12})+corm(174,56,{rx:6,ry:5})+corm(132,58,{rx:5,ry:4})+stem([[150,34],[150,18]],3,'#7FA05A'));
+ b+=tile(214,6,'PUPS','offshoots at the base',pot(234,46,60,26)+leaf({x:256,y:40,rot:-6,k:'arrow',v:'dark',s:.24,sway:false,seed:'p1'})+leaf({x:282,y:42,rot:20,k:'arrow',v:'dark',s:.12,young:true,seed:'p2'}));
+ b+=tile(6,108,'RUNNERS','roots where it touches',stem([[16,160],[96,160]],2,'#8FB04A')+[30,80].map((x,i)=>roots(x,162,{n:3,len:10})+leaf({x,y:160,rot:0,k:'round',v:'plain',s:.12,pet:16,sway:false,seed:'rn'+i})).join(''));
+ b+=tile(110,108,'LEAF PIECES','begonia, snake plant',leaf({x:160,y:170,rot:0,k:'round',v:'silver',s:.4,sway:false,seed:'lp'})+leaf({x:150,y:142,rot:-20,k:'round',v:'plain',s:.08,young:true,seed:'lpp'}));
+ b+=tile(214,108,'TISSUE CULTURE','a few cells in a jar',`<rect x="246" y="122" width="36" height="46" rx="4" fill="#EEF6F7" stroke="#9DB8BF"/><rect x="247" y="152" width="34" height="15" fill="#F1EAC6"/>`+stem([[264,152],[264,138]],2)+leaf({x:264,y:138,rot:10,k:'heart',v:'plain',s:.1,young:true,seed:'tc'}));
+ return T(320,224,b,'Six ways to make a plant without a node cutting: division, cormels, pups, runners, leaf pieces, tissue culture')},
+nwake:()=>{const f=fk();let b='';
+ b+=stem([[40,170],[40,60]],5)+node(40,110)+bud(46,106,{rot:30,s:.8,awake:1})+cut(40,98,22,90)+lbl(40,186,'A · cut above it',{a:'middle',b:1})+badge(40,40,true);
+ b+=`<rect x="100" y="132" width="110" height="20" rx="4" fill="#B9A37A" opacity=".5"/>`+stem([[96,128],[214,128]],5)+[120,160,200].map((x,i)=>node(x,129,{nub:false})+roots(x,131,{n:3,len:10})+bud(x+5,124,{rot:30,s:.7,awake:i==1})).join('')+`<path d="M152 120l8 10l8-10" stroke="#8C8C8C" stroke-width="2" fill="none"/>`;
+ b+=lbl(156,186,'B · pin it flat on damp mix',{a:'middle',b:1})+badge(156,96,true);
+ b+=stem([[270,170],[270,60]],5)+node(270,110)+bud(276,106,{rot:30,s:.8})+`<circle cx="278" cy="102" r="6" fill="#F6E7A8" opacity=".8"/>`+lbl(270,186,'C · bud paste',{a:'middle',b:1})+`<g transform="translate(270 40)"><circle r="9" fill="#E2A43A"/><text y="3.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="ui-sans-serif,system-ui,sans-serif">?</text></g>`;
+ b+=lbl(160,18,'light and warmth help all three',{a:'middle',size:8});return T(320,210,b,'Three ways to wake a bud: cut above it, pin the vine flat, or bud paste with mixed results')}
+});
 const FSC={
 vine:()=>{let b=vineScene({glow:1});b+=cut(92,VINE_Y+2,26);b+=lbl(160,40,'climbs and trails',{a:'middle',b:1});b+=lbl(160,160,'a node with a leaf = a new plant',{a:'middle',size:9});return T(320,176,b,'Vining aroids')},
 clump:()=>{let b=pot(110,130,100,50);[[140,-24],[160,0],[182,22]].forEach(([x,r],i)=>{b+=stem([[x,128],[x+r*.6,70]],4,'#7FA05A');b+=leaf({x:x+r*.6,y:70,rot:r,k:i==1?'round':'arrow',v:i==1?'silver':'dark',s:.38,seed:'cl'+i})});b+=corm(240,160,{rx:10,ry:8});b+=lbl(240,184,'pup or corm',{a:'middle',size:8,b:1});b+=lbl(160,198,'grows from the base: divide, don\'t snip',{a:'middle',b:1});return T(320,206,b,'Clumping aroids')},
@@ -147,6 +246,9 @@ dracaena:()=>{let b=cane(80,40,110);b+=lbl(80,30,'TOP ↑',{a:'middle',b:1,c:'#D
 runner:()=>{let b=stem([[20,150],[300,150]],2,'#8FB04A');[[60],[160],[260]].forEach(([x],i)=>{b+=roots(x,152,{n:4,len:14,grow:i==1});[-30,0,30].forEach((r,j)=>b+=leaf({x,y:150,rot:r,k:'round',v:'plain',s:.16,pet:60,seed:'rn'+i+j}))});b+=lbl(160,40,'runners root at each node',{a:'middle',b:1});return T(320,172,b,'Runners')}};
 /* ---------- content ---------- */
 const BY={
+napical:{pothos:'One tip leads; side buds rarely wake while it grows.',philo:'Same: one leading tip per vine.',monstera:'One growing point per stem; cut the top and a bud below takes over.',syngo:'Bushy when young, vines later; pinch to keep it compact.',hoya:'Pinch soft tips if you like; never cut the flower spurs.',anthurium:'One crown; new crowns come as pups at the base.',alocasia:'One central growing point; new plants come from corms and pups.',oxalis:'Each bulb makes its own leaves; no tip to pinch.',spider:'Branches easily; pinching works well.',dracaena:'A cut cane sprouts new shoots just under the cut.'},
+ncut:{pothos:'Usually one new shoot, from the bud just under the cut.',philo:'Usually one or two shoots near the cut.',monstera:'The stump below wakes a bud; the top becomes a cutting.',hoya:'New growth comes from the nodes below the cut.',spider:'Several shoots; it fills in fast.',dracaena:'Often 1 to 3 shoots near the cut.'},
+nroutes:{pothos:'Node cuttings or layering.',monstera:'Node cuttings, air layering.',anthurium:'Division, or a top cut with aerial roots.',alocasia:'Cormels and pups.',oxalis:'Split the bulbs.',spider:'Any stem piece with nodes.',dracaena:'Cane pieces; snake plant leaf sections.',hoya:'Stem cuttings; a leaf alone roots but stalls.'},
 where:{pothos:'1 cm under any node with a leaf.',philo:'Same as pothos. Micans: soft brush only.',monstera:'Under a node with an aerial root. No node, no plant.',syngo:'Under a node. Milky sap: rinse hands.',hoya:'Below the 2nd or 3rd node. White sap is normal.',anthurium:'Top cut with 2 to 3 aerial roots, or divide.',alocasia:'Don\'t snip stems: split corms or pups.',oxalis:'Don\'t snip: split the bulb clump.',spider:'Anywhere; 2 to 3 nodes a piece.',dracaena:'Cane in 5 to 10 cm pieces. Mark the top.'},
 far:{pothos:'About 1 cm each side.',philo:'About 1 cm each side.',monstera:'Thick stem: 7 to 12 cm below the node (UConn).',syngo:'About 1 cm each side.',hoya:'1 cm below the lowest node.',spider:'Anywhere between nodes.',dracaena:'Length matters less than keeping the top up.'},
 len:{pothos:'1 node is enough; 2 to 3 for a fuller pot.',philo:'1 node is enough.',monstera:'1 node, 1 to 2 leaves.',syngo:'1 to 2 nodes.',hoya:'2 to 3 nodes, lowest leaves off.',spider:'2 to 3 nodes.',dracaena:'Any cane piece with buds.'},
@@ -190,6 +292,18 @@ const Q=[
 ['rair','Why do roots rot in water or soggy soil?','They suffocate.','Roots burn oxygen for energy, day and night. Still water holds little, warm water holds less, and microbes use it up. Waterlogged soil is the same: the air gaps fill with water. Change water often, leave an air gap, or add an aquarium bubbler.',['Roots need oxygen to grow and take up water; too little causes root asphyxiation and rot.','UC IPM, Aeration deficit','https://ipm.ucanr.edu/home-and-landscape/aeration-deficit/'],'cv'],
 ['rtaro','Why can elephant ears sit in water?','Some build snorkels.','Taro (Colocasia) roots can form aerenchyma, air channels that carry oxygen down to the tips. Not every kind does it equally: in one test two taro types made them every time, three Hawaiian ones only sometimes. Alocasia is fussier: keep the crown above water.',['Under flooding, taro roots formed aerenchyma; consistently in two of five cultivars, occasionally in the others.','Abiko and Miyasaka 2020, J Plant Research','https://pubmed.ncbi.nlm.nih.gov/31720886'],'cv'],
 ['rattach','Can I train Velvet\'s aerial roots into water before cutting?','Yes: the safe experiment.','Leave the vine whole, so the mother keeps feeding. Pick three similar nodes. A: leave alone. B: wrap loosely in damp sphagnum (damp, not dripping, not sealed). C: guide the living tip into a small tube of water. Check days 0, 3, 7, 14, 21: new white tips, length, new branches, any mush. Moisture first; add a rooting hormone later as a separate test, so you know what worked.',null,'ci']]],
+['Nodes and buds','Where new growth comes from.',[
+['nnode','What is a node, really?','A packed toolkit.','A node is where a leaf joins the stem. Tucked in the angle above that leaf sits an axillary bud: a whole spare shoot, folded up and asleep. The same spot holds the cells that make aerial roots. The stretch between two nodes, the internode, is mostly plumbing. When a leaf falls, its scar usually keeps the bud, so a leafless node can still grow.',['A leaf-bud cutting is a leaf, its stalk and a short piece of stem carrying the bud in the leaf angle.','UF/IFAS MG108','https://ask.ifas.ufl.edu/publication/MG108'],'cv'],
+['nmeri','What is a meristem?','The growth engine.','Plants grow from a few patches of tiny cells that keep dividing: the meristems. One sits at the shoot tip, one in every bud, one at every root tip. Everything else is built by those cells and then stops dividing. A cutting grows because it carries meristems with it, or can make new ones.',null,'cv'],
+['napical','Why does my vine only grow from the tip?','The tip hogs the sugar.','This is apical dominance. A growing tip is a strong sink: it pulls in sugar, so buds lower down get too little to start. Auxin from the tip flowing down the stem helps keep them waiting. For almost a century auxin alone got the credit; a 2014 study showed sugar moves first, and the buds start before auxin levels even change.',['After the tip was removed, sugar reached the side buds and they started growing up to 24 hours before stem auxin changed.','Mason et al. 2014, PNAS','https://pmc.ncbi.nlm.nih.gov/articles/PMC4000805'],'cv'],
+['ncut','What happens when I cut the tip off?','The bud below takes over.','Remove the tip and the sugar goes to the buds instead. Usually the bud just under the cut wakes first; on pothos expect about one new shoot. Growers see buds break in 2 to 3 weeks.',['Single-node pothos cuttings: buds break in 2 to 3 weeks, roots in 3 to 4.','UF/IFAS EP151','https://edis.ifas.ufl.edu/publication/EP151'],'cr'],
+['nbushy','Why won\'t my pothos get bushy?','It barely branches. Plant more cuttings.','Pothos is famously stubborn about side shoots. Florida growers sprayed it with a bud-waking hormone three weeks running: the side buds swelled, none grew. Pinching gives you one fresh vine, not a bush. The full pots in shops are several cuttings planted together. Do the same: root 4 to 6 and pot them as one.',['Golden pothos sprayed with a cytokinin (PBA) weekly: some side buds swelled, none grew out.','UF/IFAS MREC research report','https://mrec.ifas.ufl.edu/Foliage/Resrpts/rh_90_12.htm'],'cv'],
+['nblind','Roots, but no new leaf. Why?','No bud came with it.','A leaf on its own, or a leaf whose node was damaged, has no bud to grow a shoot. It can root and stay green for months, but it will never become a plant. A bare internode has neither bud nor root starts, so it usually rots. Always check for the node.',['Some plants produce roots from a leaf cutting but fail to produce new stems and leaves.','University of Illinois Extension','https://www.extension.illinois.edu/houseplants/propagation'],'cv'],
+['nleaf','Which plants grow from a leaf alone?','Begonia, snake plant, African violet, peperomia.','These can build brand-new buds from leaf tissue, usually at a cut vein or the base of the leaf stalk. Aroids (pothos, philodendron, Monstera) and Hoya can\'t: their leaves root, then stall.',['Only a limited number of species form new plants from leaf cuttings; plantlets come from wounded main veins or the leaf base.','UF/IFAS Plant Propagation','https://propg.ifas.ufl.edu/05-cuttings/02-types/05-cuttingtypes-leaf.html'],'cv'],
+['nroot','How does a cut stem know to make roots?','The wound and auxin tell it.','Cutting is a wound and a cut-off. Within hours the wound seals. Auxin, which normally flows down the stem toward the roots, now has nowhere to go and pools at the base. That signal reprograms nearby cells into root starts (induction); then they divide and push out (formation). The leaf feeds the whole job with sugar.',['Root formation in cuttings has two phases: induction, where high auxin reprograms competent cells, then formation, where root primordia develop and emerge.','Frontiers in Plant Science 2022 (editorial)','https://pmc.ncbi.nlm.nih.gov/articles/PMC8918941'],'cv'],
+['nratio','How do labs make shoots or roots on demand?','By tuning two hormones.','In 1957 Skoog and Miller grew tobacco tissue on jelly and changed two hormones. More auxin: roots. More cytokinin: shoots. In between: a lump of undifferentiated cells called callus. Every tissue-culture lab still works from this rule. See the Lab page for how it is done with aroids.',['A high auxin to cytokinin ratio induces roots, a low one shoots, an intermediate one callus.','HortScience 23(3), 1988','https://journals.ashs.org/downloadpdf/view/journals/hortsci/23/3/article-p515.pdf'],'cv'],
+['nroutes','Can I make a plant without a node?','Yes, by other routes.','Clumpers are divided. Alocasia makes cormels, small bulbs around the mother corm. Many plants throw pups or runners that already have their own bud. A few grow from leaf pieces. Tissue culture starts from a tiny piece of a bud. Each route still needs a meristem, or tissue that can make one.',['Types of cuttings: tip, subterminal, leaf-bud, root and leaf cuttings, plus division and specialised organs like bulbs and corms.','UF/IFAS MG108','https://ask.ifas.ufl.edu/publication/MG108'],'cv'],
+['nwake','Can I wake a sleeping bud on purpose?','Cut above it, or pin it down.','Most reliable: cut the stem just above the bud. Second: lay the vine flat on damp mix with nodes touching; they root, and some buds start. Bud paste (cytokinin) is hit and miss on aroids. Warmth and bright shade make every method work faster.',null,'ci']]],
 ['Bottles','What is in them.',[
 ['b1','Can I use vitamin B1 (Liquinox)?','Yes, as a dip.','The NAA inside is the rooting part. 1 to 2 ml per litre, not permanent vase water.',['Marble Queen cuttings dipped in 500 mg/L IBA (a cousin of NAA) rooted earlier with more roots.','Indonesian J. Applied Research, 2023','https://iojs.unida.ac.id/index.php/IJAR/article/view/360'],'cr'],
 ['taiwan','Why is the Taiwan one so popular?','No proof it\'s better.','Cheap, everywhere, and it holds a real rooting hormone, so people see results.',null,'ci'],
